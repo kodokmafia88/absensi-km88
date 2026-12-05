@@ -1,18 +1,18 @@
 {
-  "name": "app-km88",
-  "version": "1.0.0",
-  "description": "Aplikasi Absensi dan Jobdesk Karyawan",
-  "main": "main.js",
-  "scripts": {
-    "start": "electron ."
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "devDependencies": {
-    "electron": "^33.0.0",
-    "better-sqlite3": "^13.2.0",
-    "bcryptjs": "^3.0.2"
-  }
+  "framework": null,
+  "buildCommand": "echo skip",
+  "outputDirectory": "src",
+  "installCommand": "echo skip",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/src/$1" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    }
+  ]
 }
