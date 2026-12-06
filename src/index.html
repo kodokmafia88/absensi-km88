@@ -235,46 +235,5 @@ document.addEventListener('contextmenu', function(e) {
 
 loadKaryawanLogin();
 </script>
-
-<!-- ANTI CTRL+U + ANTI INSPECT -->
-<script>
-// 1. Disable Ctrl+U (View Source)
-document.addEventListener('keydown', function(e) {
-  // Ctrl+U
-  if (e.ctrlKey && e.key === 'u') { e.preventDefault(); return false; }
-  // Ctrl+Shift+I (DevTools)
-  if (e.ctrlKey && e.shiftKey && e.key === 'I') { e.preventDefault(); return false; }
-  // Ctrl+Shift+J (Console)
-  if (e.ctrlKey && e.shiftKey && e.key === 'J') { e.preventDefault(); return false; }
-  // Ctrl+Shift+C (Inspect Element)
-  if (e.ctrlKey && e.shiftKey && e.key === 'C') { e.preventDefault(); return false; }
-  // F12 (DevTools)
-  if (e.key === 'F12') { e.preventDefault(); return false; }
-  // Ctrl+S (Save)
-  if (e.ctrlKey && e.key === 's') { e.preventDefault(); return false; }
-});
-
-// 2. Disable Right-Click (Opsional - hapus blok ini kalau mau right-click tetap bisa)
-document.addEventListener('contextmenu', function(e) {
-  e.preventDefault();
-  return false;
-});
-
-// 3. Deteksi DevTools (kalau DevTools kebuka, redirect ke halaman lain)
-(function() {
-  const threshold = 160;
-  const check = function() {
-    if (
-      window.outerWidth - window.innerWidth > threshold ||
-      window.outerHeight - window.innerHeight > threshold
-    ) {
-      // DevTools kebuka - bisa redirect atau tampilkan peringatan
-      document.body.innerHTML = '<div style="display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;background:#0f172a;color:white;text-align:center;padding:20px;"><div><h1 style="font-size:48px;margin-bottom:20px;">⛔ Akses Ditolak</h1><p style="font-size:18px;color:#94a3b8;">Developer Tools terdeteksi. Halaman ditutup untuk keamanan.</p></div></div>';
-    }
-  };
-  setInterval(check, 1000);
-})();
-</script>
-
 </body>
 </html>
