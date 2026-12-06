@@ -25,7 +25,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 @keyframes pulse-urgent { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); } 50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); } }
 .pulse-urgent { animation: pulse-urgent 2s infinite; }
 
-/* Mobile: hide desktop-only sections */
 @media (max-width: 768px) {
   .desktop-only { display: none !important; }
 }
@@ -33,7 +32,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 </head>
 <body class="bg-main text-main min-h-screen">
 <div class="max-w-5xl mx-auto p-4 md:p-8">
-  <!-- HEADER -->
   <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 md:mb-6 bg-card p-4 rounded-2xl shadow-sm border border-color transition-colors gap-3">
     <div>
       <h1 class="text-xl md:text-2xl font-bold text-main">Dashboard Karyawan</h1>
@@ -47,10 +45,8 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
     </div>
   </div>
 
-  <!-- NOTIFIKASI -->
   <div id="notifContainer" class="space-y-2 md:space-y-3 mb-4 md:mb-6"></div>
 
-  <!-- KARTU ABSENSI -->
   <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl md:rounded-3xl shadow-lg p-6 md:p-8 mb-6 md:mb-8 text-white relative overflow-hidden">
     <div class="absolute top-0 right-0 w-48 md:w-64 h-48 md:h-64 bg-white opacity-5 rounded-full -mr-10 md:-mr-20 -mt-10 md:-mt-20 blur-2xl"></div>
     <div class="absolute bottom-0 left-0 w-32 md:w-48 h-32 md:h-48 bg-white opacity-5 rounded-full -ml-5 md:-ml-10 -mb-5 md:-mb-10 blur-xl"></div>
@@ -76,7 +72,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       </div>
     </div>
 
-    <!-- TOMBOL DESKTOP (Absen Masuk, Istirahat, Keluar) -->
     <div id="tombolDesktop" class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 mt-6 md:mt-10 relative z-10 desktop-only">
       <button id="btnMasuk" onclick="absenMasuk()" class="bg-white text-blue-700 hover:bg-blue-50 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">✅ Absen Masuk</button>
       <button id="btnIstirahat" onclick="openModalIstirahat()" class="bg-yellow-400 text-yellow-900 hover:bg-yellow-300 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden flex items-center justify-center gap-2">☕ Istirahat</button>
@@ -84,14 +79,12 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <button id="btnKeluar" onclick="absenKeluar()" class="bg-orange-500 text-white hover:bg-orange-400 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">🏁 Absen Keluar</button>
     </div>
 
-    <!-- TOMBOL MOBILE (OFF DAY & IZIN only) -->
     <div id="tombolMobile" class="grid grid-cols-2 gap-3 md:gap-4 mt-6 md:mt-10 relative z-10">
       <button onclick="openModalOffDay()" class="bg-purple-500 text-white hover:bg-purple-600 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">🏖️ OFF DAY</button>
       <button onclick="openModalIzin()" class="bg-orange-500 text-white hover:bg-orange-600 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">📝 IZIN</button>
     </div>
   </div>
 
-  <!-- STATISTIK JOBDESK (Desktop Only) -->
   <div class="desktop-only grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4 mb-6 md:mb-8">
     <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color p-3 md:p-5 text-center transition-colors">
       <div class="text-muted text-[10px] md:text-xs font-semibold mb-1 uppercase tracking-wider">Total</div>
@@ -115,7 +108,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
     </div>
   </div>
 
-  <!-- JOBDESK (Desktop Only) -->
   <div class="desktop-only bg-card rounded-2xl md:rounded-3xl shadow-sm border border-color p-4 md:p-8 transition-colors">
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 md:mb-6 gap-3 md:gap-4">
       <h2 class="font-bold text-lg md:text-xl text-main">📋 Jobdesk Saya</h2>
@@ -131,7 +123,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL ISTIRAHAT -->
 <div id="modalIstirahat" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl p-6 md:p-8 w-full max-w-[400px]">
     <h3 class="font-bold text-xl md:text-2xl text-main mb-2">Istirahat Sebentar</h3>
@@ -144,7 +135,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL OFF DAY -->
 <div id="modalOffDay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl p-6 md:p-8 w-full max-w-[400px]">
     <h3 class="font-bold text-xl md:text-2xl text-main mb-2">🏖️ Off Day</h3>
@@ -156,7 +146,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL IZIN -->
 <div id="modalIzin" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl p-6 md:p-8 w-full max-w-[400px]">
     <h3 class="font-bold text-xl md:text-2xl text-main mb-2">📝 Izin</h3>
@@ -174,7 +163,7 @@ const supabaseUrl = 'https://upwuakrzoiinwpgeeiyh.supabase.co';
 const supabaseKey = 'sb_publishable_je89Iq2LMg1CVdpL2FD6Cw_23b81oEO';
 const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 const session = JSON.parse(localStorage.getItem('session'));
-if (!session || session.role !== 'karyawan') location.href = '../index.html';
+if (!session || session.role !== 'karyawan') location.href = '/index.html';
 document.getElementById('namaUser').textContent = session.nama;
 
 function gantiTema(t){document.body.className='bg-main text-main min-h-screen';if(t!=='light')document.body.classList.add('theme-'+t);localStorage.setItem('appTheme',t);}
@@ -206,7 +195,6 @@ function closeModalIstirahat(){document.getElementById('modalIstirahat').classLi
 async function prosesIstirahat(){const alasan=document.getElementById('inAlasan').value.trim();if(!alasan)return alert('Isi alasan istirahatnya dulu!');const today=new Date().toISOString().split('T')[0];const {error}=await _supabase.from('absensi').update({status:'istirahat',keterangan:alasan}).eq('karyawan_id',session.id).eq('tanggal',today);if(error)alert('Gagal: '+error.message);else{alert('☕ Selamat istirahat!');closeModalIstirahat();loadStatus();}}
 async function selesaiIstirahat(){const today=new Date().toISOString().split('T')[0];const {error}=await _supabase.from('absensi').update({status:'hadir',keterangan:null}).eq('karyawan_id',session.id).eq('tanggal',today);if(error)alert('Gagal: '+error.message);else{alert('🏃‍♂️ Selamat bekerja kembali!');loadStatus();}}
 
-// OFF DAY
 function openModalOffDay(){document.getElementById('modalOffDay').classList.remove('hidden');document.getElementById('modalOffDay').classList.add('flex');}
 function closeModalOffDay(){document.getElementById('modalOffDay').classList.add('hidden');document.getElementById('modalOffDay').classList.remove('flex');}
 async function prosesOffDay(){
@@ -215,7 +203,6 @@ async function prosesOffDay(){
   if(error)alert('Gagal: '+error.message);else{alert('🏖️ Off day tercatat!');closeModalOffDay();}
 }
 
-// IZIN
 function openModalIzin(){document.getElementById('inAlasanIzin').value='';document.getElementById('modalIzin').classList.remove('hidden');document.getElementById('modalIzin').classList.add('flex');}
 function closeModalIzin(){document.getElementById('modalIzin').classList.add('hidden');document.getElementById('modalIzin').classList.remove('flex');}
 async function prosesIzin(){
@@ -279,14 +266,13 @@ async function ubahStatus(id,status){const now=new Date().toISOString();let upda
 function setFilter(f){filterStatus=f;['semua','antrian','proses','revisi','selesai'].forEach(s=>{const btn=document.getElementById('f-'+s);if(s===f)btn.className=`filter-btn flex-1 md:flex-none px-2 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all bg-card shadow-sm text-blue-500`;else btn.className=`filter-btn flex-1 md:flex-none px-2 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all text-muted hover:text-main`;});loadJobdesk();}
 
 async function loadStatistik(){const {data}=await _supabase.from('jobdesk').select('status').eq('karyawan_id',session.id);const list=data||[];document.getElementById('statTotal').textContent=list.length;document.getElementById('statAntrian').textContent=list.filter(j=>j.status==='antrian').length;document.getElementById('statProses').textContent=list.filter(j=>j.status==='proses').length;document.getElementById('statRevisi').textContent=list.filter(j=>j.status==='revisi').length;document.getElementById('statSelesai').textContent=list.filter(j=>j.status==='selesai').length;}
-function logout(){localStorage.removeItem('session');location.href='../index.html';}
+function logout(){localStorage.removeItem('session');location.href='/index.html';}
 
 loadStatus();
 loadJobdesk();
 loadStatistik();
 loadPengumuman();
 </script>
-
 <!-- ANTI CTRL+U + ANTI INSPECT -->
 <script>
 // 1. Disable Ctrl+U (View Source)
@@ -326,6 +312,5 @@ document.addEventListener('contextmenu', function(e) {
   setInterval(check, 1000);
 })();
 </script>
-
 </body>
 </html>
