@@ -2,8 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-<meta name="googlebot" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Login - Absensi App</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -11,21 +10,21 @@
 <style>
 body { font-family: 'Inter', sans-serif; }
 .bg-image {
-background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop');
-background-size: cover;
-background-position: center;
-background-attachment: fixed;
+  background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 .glass-panel {
-background: rgba(255, 255, 255, 0.90);
-backdrop-filter: blur(20px);
--webkit-backdrop-filter: blur(20px);
-border: 1px solid rgba(255, 255, 255, 0.5);
-box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 body.dark .glass-panel {
-background: rgba(15, 23, 42, 0.85);
-border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .text-judul { color: #0f172a !important; }
 .text-sub { color: #475569 !important; }
@@ -35,165 +34,183 @@ input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:active{
--webkit-box-shadow: 0 0 0 30px white inset !important;
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
 }
 body.dark input:-webkit-autofill {
--webkit-box-shadow: 0 0 0 30px #1e293b inset !important;
--webkit-text-fill-color: white !important;
+  -webkit-box-shadow: 0 0 0 30px #1e293b inset !important;
+  -webkit-text-fill-color: white !important;
 }
 .animate-fade-in { animation: fadeIn 0.5s ease-out; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* Fix untuk mobile agar tidak zoom saat klik input */
+@media (max-width: 600px) {
+  input, select, textarea { font-size: 16px !important; }
+}
 </style>
 </head>
 <body class="bg-image h-screen flex items-center justify-center relative overflow-hidden transition-colors duration-300" id="bodyTheme">
-<div class="absolute inset-0 bg-black/30 transition-colors duration-300" id="bgOverlay"></div>
-<div class="absolute top-6 right-6 z-20">
-<select id="themeSelector" onchange="gantiTema(this.value)" class="bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 shadow-sm outline-none cursor-pointer font-medium">
-<option value="light">☀️ Light (Kaca)</option>
-<option value="dark">🌙 Dark (Kaca)</option>
-</select>
+<div class="absolute inset-0 bg-black/40 transition-colors duration-300" id="bgOverlay"></div>
+
+<!-- Theme Selector (Posisi di atas kanan, aman di mobile) -->
+<div class="absolute top-4 right-4 z-20">
+  <select id="themeSelector" onchange="gantiTema(this.value)" class="bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 shadow-sm outline-none cursor-pointer font-medium">
+    <option value="light">☀️ Light</option>
+    <option value="dark">🌙 Dark</option>
+  </select>
 </div>
-<div class="glass-panel rounded-3xl p-10 w-[440px] animate-fade-in relative z-10 transition-colors duration-300" id="loginCard">
-<div class="text-center mb-8">
-<div class="w-16 h-16 bg-blue-600 rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-lg shadow-blue-500/30">
-<span class="text-3xl">🏢</span>
+
+<!-- Login Card (Responsive Width) -->
+<div class="glass-panel rounded-2xl sm:rounded-3xl p-6 sm:p-10 w-[92%] max-w-[420px] animate-fade-in relative z-10 transition-colors duration-300" id="loginCard">
+  
+  <div class="text-center mb-6 sm:mb-8">
+    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-600 rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-lg shadow-blue-500/30">
+      <span class="text-2xl sm:text-3xl">🏢</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-judul tracking-tight transition-colors">Absensi App</h1>
+    <p class="text-sub mt-2 text-xs sm:text-sm transition-colors">Silakan masuk ke akun Anda</p>
+  </div>
+
+  <!-- Tab Switcher -->
+  <div class="flex mb-6 bg-slate-300/50 dark:bg-slate-700/50 p-1.5 rounded-xl">
+    <button id="tabAdmin" onclick="switchTab('admin')" class="flex-1 py-2.5 rounded-lg font-bold text-sm transition-all bg-white dark:bg-slate-800 shadow-sm text-blue-700 dark:text-blue-400">Admin</button>
+    <button id="tabKaryawan" onclick="switchTab('karyawan')" class="flex-1 py-2.5 rounded-lg font-bold text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Karyawan</button>
+  </div>
+
+  <!-- FORM ADMIN -->
+  <div id="formAdmin" class="space-y-4">
+    <div>
+      <input id="username" placeholder="Username" class="w-full bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder-slate-500 text-sm sm:text-base">
+    </div>
+    <div>
+      <input id="password" type="password" placeholder="Password" class="w-full bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder-slate-500 text-sm sm:text-base">
+    </div>
+    <button onclick="loginAdmin()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-xl font-bold shadow-lg shadow-blue-600/30 transition-all transform hover:-translate-y-0.5 mt-2 text-sm sm:text-base">Login Admin</button>
+  </div>
+
+  <!-- FORM KARYAWAN -->
+  <div id="formKaryawan" class="hidden space-y-4">
+    <div>
+      <label class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5 block">Pilih Nama</label>
+      <select id="pilihKaryawan" class="w-full bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-green-500 outline-none transition-all cursor-pointer text-sm sm:text-base"></select>
+    </div>
+    <div>
+      <label class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5 block">Masukkan PIN</label>
+      <input id="pinKaryawan" type="password" placeholder="Contoh: 123456" class="w-full bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-green-500 outline-none transition-all placeholder-slate-500 text-sm sm:text-base">
+    </div>
+    <button onclick="loginKaryawan()" class="w-full bg-green-500 hover:bg-green-600 text-white py-3.5 rounded-xl font-bold shadow-lg shadow-green-500/30 transition-all transform hover:-translate-y-0.5 mt-2 text-sm sm:text-base">Absen Sekarang</button>
+  </div>
+
+  <div class="mt-6 sm:mt-8 pt-6 border-t border-slate-300 dark:border-slate-600 text-center">
+    <p class="text-[10px] sm:text-xs font-medium text-slate-600 dark:text-slate-400">
+      &copy; <span id="tahunSekarang"></span> Dibuat oleh <span class="font-bold text-slate-900 dark:text-white">SEO KM88</span>
+    </p>
+  </div>
 </div>
-<h1 class="text-3xl font-extrabold text-judul tracking-tight transition-colors">Absensi App</h1>
-<p class="text-sub mt-2 text-sm transition-colors">Silakan masuk ke akun Anda</p>
-</div>
-<div class="flex mb-6 bg-slate-300/50 dark:bg-slate-700/50 p-1.5 rounded-xl">
-<button id="tabAdmin" onclick="switchTab('admin')" class="flex-1 py-2.5 rounded-lg font-bold text-sm transition-all bg-white dark:bg-slate-800 shadow-sm text-blue-700 dark:text-blue-400">Admin</button>
-<button id="tabKaryawan" onclick="switchTab('karyawan')" class="flex-1 py-2.5 rounded-lg font-bold text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Karyawan</button>
-</div>
-<div id="formAdmin" class="space-y-4">
-<div>
-<input id="username" placeholder="Username" class="w-full bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder-slate-500">
-</div>
-<div>
-<input id="password" type="password" placeholder="Password" class="w-full bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder-slate-500">
-</div>
-<button onclick="loginAdmin()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-xl font-bold shadow-lg shadow-blue-600/30 transition-all transform hover:-translate-y-0.5 mt-2">Login Admin</button>
-</div>
-<div id="formKaryawan" class="hidden space-y-4">
-<div>
-<div class="flex justify-between items-center mb-1.5">
-<label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Pilih Nama</label>
-<button onclick="loadKaryawanLogin()" class="text-xs font-bold text-green-600 dark:text-green-400 hover:underline">🔄 Refresh</button>
-</div>
-<select id="pilihKaryawan" class="w-full bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-green-500 outline-none transition-all cursor-pointer"></select>
-</div>
-<div>
-<label class="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5 block">Masukkan PIN</label>
-<input id="pinKaryawan" type="password" placeholder="Contoh: 123456" class="w-full bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-green-500 outline-none transition-all placeholder-slate-500">
-</div>
-<button onclick="loginKaryawan()" class="w-full bg-green-500 hover:bg-green-600 text-white py-3.5 rounded-xl font-bold shadow-lg shadow-green-500/30 transition-all transform hover:-translate-y-0.5 mt-2">Absen Sekarang</button>
-</div>
-<div class="mt-8 pt-6 border-t border-slate-300 dark:border-slate-600 text-center">
-<p class="text-xs font-medium text-slate-600 dark:text-slate-400">
-&copy; <span id="tahunSekarang"></span> Dibuat oleh <span class="font-bold text-slate-900 dark:text-white">SEO KM88</span>
-</p>
-</div>
-</div>
+
 <script>
+// ==========================================
+// KONEKSI KE SUPABASE
+// ==========================================
 const supabaseUrl = 'https://upwuakrzoiinwpgeeiyh.supabase.co';
 const supabaseKey = 'sb_publishable_je89Iq2LMg1CVdpL2FD6Cw_23b81oEO';
 const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
 document.getElementById('tahunSekarang').textContent = new Date().getFullYear();
+
+// ==========================================
+// FITUR GANTI TEMA
+// ==========================================
 function gantiTema(tema) {
-const body = document.getElementById('bodyTheme');
-const overlay = document.getElementById('bgOverlay');
-if (tema === 'dark') {
-body.classList.add('dark');
-document.documentElement.classList.add('dark');
-overlay.className = 'absolute inset-0 bg-black/60 transition-colors duration-300';
-} else {
-body.classList.remove('dark');
-document.documentElement.classList.remove('dark');
-overlay.className = 'absolute inset-0 bg-black/30 transition-colors duration-300';
-}
-localStorage.setItem('appTheme', tema);
+  const body = document.getElementById('bodyTheme');
+  const overlay = document.getElementById('bgOverlay');
+  if (tema === 'dark') {
+    body.classList.add('dark');
+    document.documentElement.classList.add('dark');
+    overlay.className = 'absolute inset-0 bg-black/60 transition-colors duration-300';
+  } else {
+    body.classList.remove('dark');
+    document.documentElement.classList.remove('dark');
+    overlay.className = 'absolute inset-0 bg-black/40 transition-colors duration-300';
+  }
+  localStorage.setItem('appTheme', tema);
 }
 const savedTheme = localStorage.getItem('appTheme') || 'light';
 document.getElementById('themeSelector').value = savedTheme;
 gantiTema(savedTheme);
+
+// ==========================================
+// LOAD DATA KARYAWAN
+// ==========================================
 async function loadKaryawanLogin() {
-try {
-const { data, error } = await _supabase
-.from('karyawan')
-.select('id, nama, jabatan, status')
-.order('nama', { ascending: true });
-if (error) throw error;
-const list = (data || []).filter(k => !k.status || k.status === 'aktif');
-console.log('📊 Jumlah karyawan:', list.length);
-if (list.length === 0) {
-document.getElementById('pilihKaryawan').innerHTML = '<option value="">-- pilih nama (DATA KOSONG) --</option>';
-return;
+  try {
+    const { data, error } = await _supabase
+      .from('karyawan')
+      .select('id, nama, jabatan')
+      .eq('status', 'aktif')
+      .order('nama', { ascending: true });
+    if (error) throw error;
+    const list = data || [];
+    document.getElementById('pilihKaryawan').innerHTML =
+      '<option value="">-- pilih nama --</option>' +
+      list.map(k => `<option value="${k.id}" class="text-black dark:text-white">${k.nama} (${k.jabatan || '-'})</option>`).join('');
+  } catch (err) {
+    console.error("Gagal load karyawan:", err.message);
+  }
 }
-document.getElementById('pilihKaryawan').innerHTML =
-'<option value="">-- pilih nama --</option>' +
-list.map(k => `<option value="${k.id}" class="text-black dark:text-white">${k.nama} (${k.jabatan || '-'})</option>`).join('');
-} catch (err) {
-console.error("Gagal load karyawan:", err.message);
-document.getElementById('pilihKaryawan').innerHTML = '<option value="">-- pilih nama --</option>';
-alert('Gagal ambil data dari Supabase!\n\nError: ' + err.message);
-}
-}
+
+// ==========================================
+// TAB SWITCHER
+// ==========================================
 function switchTab(tab) {
-const isAdmin = tab === 'admin';
-document.getElementById('formAdmin').classList.toggle('hidden', !isAdmin);
-document.getElementById('formKaryawan').classList.toggle('hidden', isAdmin);
-const tabAdmin = document.getElementById('tabAdmin');
-const tabKaryawan = document.getElementById('tabKaryawan');
-if(isAdmin) {
-tabAdmin.className = "flex-1 py-2.5 rounded-lg font-bold text-sm transition-all bg-white dark:bg-slate-800 shadow-sm text-blue-700 dark:text-blue-400";
-tabKaryawan.className = "flex-1 py-2.5 rounded-lg font-bold text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
-} else {
-tabAdmin.className = "flex-1 py-2.5 rounded-lg font-bold text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
-tabKaryawan.className = "flex-1 py-2.5 rounded-lg font-bold text-sm transition-all bg-white dark:bg-slate-800 shadow-sm text-green-600 dark:text-green-400";
+  const isAdmin = tab === 'admin';
+  document.getElementById('formAdmin').classList.toggle('hidden', !isAdmin);
+  document.getElementById('formKaryawan').classList.toggle('hidden', isAdmin);
+  const tabAdmin = document.getElementById('tabAdmin');
+  const tabKaryawan = document.getElementById('tabKaryawan');
+  if(isAdmin) {
+    tabAdmin.className = "flex-1 py-2.5 rounded-lg font-bold text-sm transition-all bg-white dark:bg-slate-800 shadow-sm text-blue-700 dark:text-blue-400";
+    tabKaryawan.className = "flex-1 py-2.5 rounded-lg font-bold text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+  } else {
+    tabAdmin.className = "flex-1 py-2.5 rounded-lg font-bold text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+    tabKaryawan.className = "flex-1 py-2.5 rounded-lg font-bold text-sm transition-all bg-white dark:bg-slate-800 shadow-sm text-green-600 dark:text-green-400";
+  }
 }
-}
+
+// ==========================================
+// LOGIN ADMIN
+// ==========================================
 async function loginAdmin() {
-const username = document.getElementById('username').value.trim();
-const password = document.getElementById('password').value.trim();
-if(!username || !password) return alert('Isi username dan password!');
-const { data, error } = await _supabase
-.from('admin')
-.select('*');
-if (error) {
-console.error(error);
-return alert('Koneksi ke database gagal!');
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+  if(!username || !password) return alert('Isi username dan password!');
+  const { data, error } = await _supabase.from('admin').select('*');
+  if (error) return alert('Koneksi database error!');
+  const foundAdmin = data.find(a => a.username === username && a.password === password);
+  if (!foundAdmin) return alert('Username atau Password salah!');
+  localStorage.setItem('session', JSON.stringify({ id: foundAdmin.id, nama: foundAdmin.nama, role: 'admin' }));
+  location.href = 'pages/dashboard-admin.html';
 }
-const foundAdmin = data.find(a => a.username === username && a.password === password);
-if (!foundAdmin) {
-return alert('Username atau Password salah!');
-}
-localStorage.setItem('session', JSON.stringify({ id: foundAdmin.id, nama: foundAdmin.nama, role: 'admin' }));
-location.href = 'pages/dashboard-admin.html';
-}
+
+// ==========================================
+// LOGIN KARYAWAN
+// ==========================================
 async function loginKaryawan() {
-const karyawan_id = document.getElementById('pilihKaryawan').value;
-const pin = document.getElementById('pinKaryawan').value.trim();
-if (!karyawan_id) return alert('Pilih nama dulu');
-if (!pin) return alert('Masukkan PIN kamu');
-const { data, error } = await _supabase
-.from('karyawan')
-.select('*')
-.eq('id', karyawan_id);
-if (error || !data || data.length === 0) {
-return alert('Data karyawan tidak ditemukan!');
+  const karyawan_id = document.getElementById('pilihKaryawan').value;
+  const pin = document.getElementById('pinKaryawan').value.trim();
+  if (!karyawan_id) return alert('Pilih nama dulu');
+  if (!pin) return alert('Masukkan PIN kamu');
+  const { data, error } = await _supabase.from('karyawan').select('*').eq('id', karyawan_id);
+  if (error || !data || data.length === 0) return alert('Data karyawan tidak ditemukan!');
+  if (data[0].pin !== pin) return alert('PIN salah!');
+  localStorage.setItem('session', JSON.stringify({ id: data[0].id, nama: data[0].nama, jabatan: data[0].jabatan, role: 'karyawan' }));
+  location.href = 'pages/absensi-karyawan.html';
 }
-if (data[0].pin !== pin) {
-return alert('PIN salah!');
-}
-localStorage.setItem('session', JSON.stringify({ id: data[0].id, nama: data[0].nama, jabatan: data[0].jabatan, role: 'karyawan' }));
-location.href = 'pages/absensi-karyawan.html';
-}
-document.getElementById('password').addEventListener('keypress', function (e) {
-if (e.key === 'Enter') loginAdmin();
-});
-document.getElementById('pinKaryawan').addEventListener('keypress', function (e) {
-if (e.key === 'Enter') loginKaryawan();
-});
+
+// Fitur tekan Enter
+document.getElementById('password').addEventListener('keypress', function (e) { if (e.key === 'Enter') loginAdmin(); });
+document.getElementById('pinKaryawan').addEventListener('keypress', function (e) { if (e.key === 'Enter') loginKaryawan(); });
+
 loadKaryawanLogin();
 </script>
 </body>
