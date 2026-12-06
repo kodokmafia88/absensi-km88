@@ -2,14 +2,13 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Dashboard Admin</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 body { font-family: 'Inter', sans-serif; transition: background-color 0.3s; }
-::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
@@ -20,208 +19,105 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 .bg-main{background-color:var(--bg-main)} .bg-card{background-color:var(--bg-card);border-color:var(--border-color)}
 .text-main{color:var(--text-main)} .text-muted{color:var(--text-muted)}
 .divide-color{border-color:var(--border-color)} .border-color{border-color:var(--border-color)}
-
-/* Mobile sidebar animation */
-.sidebar-overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 30;
-  opacity: 0; pointer-events: none; transition: opacity 0.3s;
-}
-.sidebar-overlay.active { opacity: 1; pointer-events: auto; }
-.sidebar-mobile {
-  position: fixed; top: 0; left: 0; bottom: 0; width: 280px; z-index: 40;
-  transform: translateX(-100%); transition: transform 0.3s ease;
-}
-.sidebar-mobile.active { transform: translateX(0); }
-
-/* Table horizontal scroll */
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
-/* Modal mobile full screen */
-@media (max-width: 640px) {
-  .modal-mobile { width: 100% !important; max-width: 100% !important; height: 100vh !important; max-height: 100vh !important; border-radius: 0 !important; }
-  .modal-mobile-inner { padding: 1rem !important; overflow-y: auto; }
-}
 </style>
 </head>
 <body class="bg-main text-main min-h-screen">
-
-<!-- MOBILE SIDEBAR OVERLAY -->
-<div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
-
-<!-- SIDEBAR MOBILE (fixed, slide in) -->
-<aside id="sidebarMobile" class="sidebar-mobile bg-slate-900 text-slate-300 flex flex-col shadow-2xl">
-  <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800">
-    <span class="text-xl font-bold text-white tracking-wide">🏢 Admin<span class="text-blue-500">Panel</span></span>
-    <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white text-2xl">✕</button>
-  </div>
-  <nav class="flex-1 py-4 space-y-1 overflow-y-auto">
-    <a href="#" onclick="showPage('statistik');toggleSidebar()" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">📊</span><span class="font-medium">Statistik</span></a>
-    <a href="#" onclick="showPage('absensi');toggleSidebar()" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">🕒</span><span class="font-medium">Data Absensi</span></a>
-    <a href="#" onclick="showPage('karyawan');toggleSidebar()" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">👥</span><span class="font-medium">Karyawan</span></a>
-    <a href="#" onclick="showPage('jobdesk');toggleSidebar()" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">📋</span><span class="font-medium">Jobdesk</span></a>
-    <a href="#" onclick="showPage('pengumuman');toggleSidebar()" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">📢</span><span class="font-medium">Pengumuman</span></a>
-  </nav>
-  <div class="p-4 border-t border-slate-800">
-    <button onclick="logout()" class="w-full bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white font-semibold py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-2"><span>🚪</span> Logout</button>
-  </div>
-</aside>
-
-<!-- DESKTOP SIDEBAR (hidden on mobile) -->
-<aside class="hidden md:flex w-64 bg-slate-900 text-slate-300 flex-col shadow-2xl z-20 fixed h-screen">
-  <div class="h-16 flex items-center px-6 border-b border-slate-800">
-    <span class="text-xl font-bold text-white tracking-wide">🏢 Admin<span class="text-blue-500">Panel</span></span>
-  </div>
-  <nav class="flex-1 py-4 space-y-1 overflow-y-auto">
-    <a href="#" onclick="showPage('statistik')" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">📊</span><span class="font-medium">Statistik</span></a>
-    <a href="#" onclick="showPage('absensi')" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">🕒</span><span class="font-medium">Data Absensi</span></a>
-    <a href="#" onclick="showPage('karyawan')" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">👥</span><span class="font-medium">Karyawan</span></a>
-    <a href="#" onclick="showPage('jobdesk')" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">📋</span><span class="font-medium">Jobdesk</span></a>
-    <a href="#" onclick="showPage('pengumuman')" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">📢</span><span class="font-medium">Pengumuman</span></a>
-  </nav>
-  <div class="p-4 border-t border-slate-800">
-    <button onclick="logout()" class="w-full bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white font-semibold py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-2"><span>🚪</span> Logout</button>
-  </div>
-</aside>
-
-<!-- MAIN CONTENT -->
-<main class="md:ml-64 min-h-screen bg-main transition-colors">
-  <!-- MOBILE TOP BAR -->
-  <div class="md:hidden sticky top-0 z-10 bg-card border-b border-color px-4 py-3 flex items-center justify-between">
-    <button onclick="toggleSidebar()" class="text-main text-2xl p-1">☰</button>
-    <span class="font-bold text-main">🏢 AdminPanel</span>
-    <div class="text-xs font-medium text-main bg-slate-500/10 px-3 py-1.5 rounded-full">
-      <span id="clockMobile">00:00</span>
+<div class="flex h-screen overflow-hidden">
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col shadow-2xl z-20">
+    <div class="h-16 flex items-center px-6 border-b border-slate-800">
+      <span class="text-xl font-bold text-white tracking-wide">🏢 Admin<span class="text-blue-500">Panel</span></span>
     </div>
-  </div>
-
-  <div class="p-4 md:p-8 max-w-6xl mx-auto">
-    <!-- HEADER -->
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-8 gap-4">
-      <div>
-        <h2 id="sapaanAdmin" class="text-xl md:text-2xl font-bold text-main tracking-tight transition-colors">Halo!</h2>
-        <h3 id="pageTitle" class="text-2xl md:text-3xl font-bold text-main tracking-tight transition-colors mt-1">Statistik Hari Ini</h3>
-        <p class="text-sm md:text-base text-muted mt-1 transition-colors">Pantau aktivitas dan performa karyawan secara real-time.</p>
-      </div>
-      <div class="hidden md:flex items-center gap-4">
-        <select id="themeSelector" onchange="gantiTema(this.value)" class="bg-card border border-color text-main text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 shadow-sm outline-none">
-          <option value="light">☀️ Light</option><option value="dark">🌙 Dark</option><option value="emerald">🌿 Emerald</option><option value="gold">🌟 Gold</option>
-        </select>
-        <div class="text-sm font-medium text-main bg-card border border-color px-4 py-2 rounded-full shadow-sm transition-colors"><span id="clockAdmin">00:00:00</span></div>
-      </div>
+    <nav class="flex-1 py-4 space-y-1">
+      <a href="#" onclick="showPage('statistik')" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">📊</span><span class="font-medium">Statistik</span></a>
+      <a href="#" onclick="showPage('absensi')" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">🕒</span><span class="font-medium">Data Absensi</span></a>
+      <a href="#" onclick="showPage('karyawan')" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">👥</span><span class="font-medium">Karyawan</span></a>
+      <a href="#" onclick="showPage('jobdesk')" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">📋</span><span class="font-medium">Jobdesk</span></a>
+      <a href="#" onclick="showPage('pengumuman')" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">📢</span><span class="font-medium">Pengumuman</span></a>
+      <a href="#" onclick="showPage('izin')" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span class="text-lg">🏖️</span><span class="font-medium">Izin & Off Day</span></a>
+    </nav>
+    <div class="p-4 border-t border-slate-800">
+      <button onclick="logout()" class="w-full bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white font-semibold py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-2"><span>🚪</span> Logout</button>
     </div>
+  </aside>
+  <main class="flex-1 overflow-y-auto bg-main p-8 transition-colors">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex justify-between items-end mb-8">
+        <div>
+          <h2 id="sapaanAdmin" class="text-2xl font-bold text-main tracking-tight transition-colors">Halo!</h2>
+          <h3 id="pageTitle" class="text-3xl font-bold text-main tracking-tight transition-colors mt-1">Statistik Hari Ini</h3>
+          <p class="text-muted mt-1 transition-colors">Pantau aktivitas dan performa karyawan secara real-time.</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <select id="themeSelector" onchange="gantiTema(this.value)" class="bg-card border border-color text-main text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2.5 shadow-sm outline-none">
+            <option value="light">☀️ Light</option><option value="dark">🌙 Dark</option><option value="emerald">🌿 Emerald</option><option value="gold">🌟 Gold</option>
+          </select>
+          <div class="text-sm font-medium text-main bg-card border border-color px-4 py-2 rounded-full shadow-sm transition-colors"><span id="clockAdmin">00:00:00</span></div>
+        </div>
+      </div>
 
-    <!-- STATISTIK -->
-    <section id="page-statistik" class="animate-fade-in">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mb-6 md:mb-8">
-        <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color transition-colors"><p class="text-xs md:text-sm font-medium text-muted mb-1">Total Karyawan</p><h3 id="statTotal" class="text-2xl md:text-4xl font-extrabold text-main">0</h3></div>
-        <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color transition-colors"><p class="text-xs md:text-sm font-medium text-muted mb-1">Hadir Hari Ini</p><h3 id="statHadir" class="text-2xl md:text-4xl font-extrabold text-green-600">0</h3></div>
-        <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color transition-colors"><p class="text-xs md:text-sm font-medium text-muted mb-1">Belum Absen</p><h3 id="statBelum" class="text-2xl md:text-4xl font-extrabold text-orange-500">0</h3></div>
-        <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color transition-colors"><p class="text-xs md:text-sm font-medium text-muted mb-1">Sudah Pulang</p><h3 id="statPulang" class="text-2xl md:text-4xl font-extrabold text-indigo-600">0</h3></div>
-      </div>
-      <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color overflow-hidden transition-colors">
-        <div class="p-4 md:p-6 border-b border-color"><h3 class="font-bold text-base md:text-lg text-main">Aktivitas Hari Ini</h3></div>
-        <div class="table-scroll">
-          <table class="w-full text-left text-sm min-w-[600px]">
-            <thead class="bg-slate-500/10 text-muted font-medium border-b border-color">
-              <tr><th class="px-4 md:px-6 py-3 md:py-4">Nama Karyawan</th><th class="px-4 md:px-6 py-3 md:py-4">Jabatan</th><th class="px-4 md:px-6 py-3 md:py-4">Jam Masuk</th><th class="px-4 md:px-6 py-3 md:py-4">Jam Keluar</th><th class="px-4 md:px-6 py-3 md:py-4">Status</th></tr>
-            </thead>
-            <tbody id="tblHariIni" class="divide-y divide-color"></tbody>
-          </table>
+      <section id="page-statistik" class="animate-fade-in">
+        <div class="grid grid-cols-4 gap-6 mb-8">
+          <div class="bg-card rounded-2xl p-6 shadow-sm border border-color transition-colors"><p class="text-sm font-medium text-muted mb-1">Total Karyawan</p><h3 id="statTotal" class="text-4xl font-extrabold text-main">0</h3></div>
+          <div class="bg-card rounded-2xl p-6 shadow-sm border border-color transition-colors"><p class="text-sm font-medium text-muted mb-1">Hadir Hari Ini</p><h3 id="statHadir" class="text-4xl font-extrabold text-green-600">0</h3></div>
+          <div class="bg-card rounded-2xl p-6 shadow-sm border border-color transition-colors"><p class="text-sm font-medium text-muted mb-1">Belum Absen</p><h3 id="statBelum" class="text-4xl font-extrabold text-orange-500">0</h3></div>
+          <div class="bg-card rounded-2xl p-6 shadow-sm border border-color transition-colors"><p class="text-sm font-medium text-muted mb-1">Sudah Pulang</p><h3 id="statPulang" class="text-4xl font-extrabold text-indigo-600">0</h3></div>
         </div>
-      </div>
-    </section>
+        <div class="bg-card rounded-2xl shadow-sm border border-color overflow-hidden transition-colors">
+          <div class="p-6 border-b border-color"><h3 class="font-bold text-lg text-main">Aktivitas Hari Ini</h3></div>
+          <div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted font-medium border-b border-color"><tr><th class="px-6 py-4">Nama Karyawan</th><th class="px-6 py-4">Jabatan</th><th class="px-6 py-4">Jam Masuk</th><th class="px-6 py-4">Jam Keluar</th><th class="px-6 py-4">Status</th></tr></thead><tbody id="tblHariIni" class="divide-y divide-color"></tbody></table></div>
+        </div>
+      </section>
 
-    <!-- ABSENSI -->
-    <section id="page-absensi" class="hidden animate-fade-in">
-      <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color p-3 md:p-4 mb-4 md:mb-6 flex flex-col md:flex-row gap-3 md:gap-4 items-stretch md:items-end transition-colors">
-        <div class="flex-1"><label class="text-xs md:text-sm font-medium text-muted mb-1 block">Dari Tanggal</label><input type="date" id="filterDari" class="w-full bg-main border border-color text-main rounded-lg px-3 md:px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none"></div>
-        <div class="flex-1"><label class="text-xs md:text-sm font-medium text-muted mb-1 block">Sampai Tanggal</label><input type="date" id="filterSampai" class="w-full bg-main border border-color text-main rounded-lg px-3 md:px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none"></div>
-        <button onclick="loadAbsensi()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-6 py-2 rounded-lg font-medium shadow-sm transition-all text-sm md:text-base">Filter</button>
-        <button onclick="exportCSV()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 md:px-6 py-2 rounded-lg font-medium shadow-sm transition-all text-sm md:text-base">Export CSV</button>
-      </div>
-      <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color overflow-hidden transition-colors">
-        <div class="table-scroll">
-          <table class="w-full text-left text-sm min-w-[600px]">
-            <thead class="bg-slate-500/10 text-muted font-medium border-b border-color">
-              <tr><th class="px-4 md:px-6 py-3 md:py-4">Tanggal</th><th class="px-4 md:px-6 py-3 md:py-4">Nama</th><th class="px-4 md:px-6 py-3 md:py-4">Masuk</th><th class="px-4 md:px-6 py-3 md:py-4">Keluar</th><th class="px-4 md:px-6 py-3 md:py-4">Status</th></tr>
-            </thead>
-            <tbody id="tblAbsensi" class="divide-y divide-color"></tbody>
-          </table>
+      <section id="page-absensi" class="hidden animate-fade-in">
+        <div class="bg-card rounded-2xl shadow-sm border border-color p-4 mb-6 flex gap-4 items-end transition-colors">
+          <div><label class="text-sm font-medium text-muted mb-1 block">Dari Tanggal</label><input type="date" id="filterDari" class="bg-card border border-color text-main rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none"></div>
+          <div><label class="text-sm font-medium text-muted mb-1 block">Sampai Tanggal</label><input type="date" id="filterSampai" class="bg-card border border-color text-main rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none"></div>
+          <button onclick="loadAbsensi()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium shadow-sm transition-all">Filter Data</button>
+          <button onclick="exportCSV()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-lg font-medium shadow-sm transition-all ml-auto">Export CSV</button>
         </div>
-      </div>
-    </section>
+        <div class="bg-card rounded-2xl shadow-sm border border-color overflow-hidden transition-colors"><div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted font-medium border-b border-color"><tr><th class="px-6 py-4">Tanggal</th><th class="px-6 py-4">Nama</th><th class="px-6 py-4">Masuk</th><th class="px-6 py-4">Keluar</th><th class="px-6 py-4">Status</th></tr></thead><tbody id="tblAbsensi" class="divide-y divide-color"></tbody></table></div></div>
+      </section>
 
-    <!-- KARYAWAN -->
-    <section id="page-karyawan" class="hidden animate-fade-in">
-      <div class="flex justify-end mb-3 md:mb-4">
-        <button onclick="openModalKaryawan()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-semibold shadow-md transition-all flex items-center gap-2 text-sm md:text-base">
-          <span>+</span> <span class="hidden sm:inline">Tambah Karyawan</span><span class="sm:hidden">Tambah</span>
-        </button>
-      </div>
-      <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color overflow-hidden transition-colors">
-        <div class="table-scroll">
-          <table class="w-full text-left text-sm min-w-[700px]">
-            <thead class="bg-slate-500/10 text-muted font-medium border-b border-color">
-              <tr><th class="px-4 md:px-6 py-3 md:py-4">Nama</th><th class="px-4 md:px-6 py-3 md:py-4">Jabatan</th><th class="px-4 md:px-6 py-3 md:py-4">Departemen</th><th class="px-4 md:px-6 py-3 md:py-4">Email</th><th class="px-4 md:px-6 py-3 md:py-4">Status</th><th class="px-4 md:px-6 py-3 md:py-4 text-center">Aksi</th></tr>
-            </thead>
-            <tbody id="tblKaryawan" class="divide-y divide-color"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+      <section id="page-karyawan" class="hidden animate-fade-in">
+        <div class="flex justify-end mb-4"><button onclick="openModalKaryawan()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-semibold shadow-md transition-all flex items-center gap-2"><span>+</span> Tambah Karyawan</button></div>
+        <div class="bg-card rounded-2xl shadow-sm border border-color overflow-hidden transition-colors"><div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted font-medium border-b border-color"><tr><th class="px-6 py-4">Nama</th><th class="px-6 py-4">Jabatan</th><th class="px-6 py-4">Departemen</th><th class="px-6 py-4">Email</th><th class="px-6 py-4">Status</th><th class="px-6 py-4 text-center">Aksi</th></tr></thead><tbody id="tblKaryawan" class="divide-y divide-color"></tbody></table></div></div>
+      </section>
 
-    <!-- JOBDESK -->
-    <section id="page-jobdesk" class="hidden animate-fade-in">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 md:mb-6 gap-3 md:gap-4">
-        <div class="flex flex-wrap bg-card p-1.5 rounded-xl shadow-sm border border-color transition-colors w-full md:w-auto">
-          <button onclick="setFilterJobdesk('semua')" id="fj-semua" class="flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm">Semua</button>
-          <button onclick="setFilterJobdesk('antrian')" id="fj-antrian" class="flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main">Antrian</button>
-          <button onclick="setFilterJobdesk('proses')" id="fj-proses" class="flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main">Proses</button>
-          <button onclick="setFilterJobdesk('revisi')" id="fj-revisi" class="flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main">Revisi</button>
-          <button onclick="setFilterJobdesk('selesai')" id="fj-selesai" class="flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main">Selesai</button>
+      <section id="page-jobdesk" class="hidden animate-fade-in">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+          <div class="flex bg-card p-1.5 rounded-xl shadow-sm border border-color transition-colors">
+            <button onclick="setFilterJobdesk('semua')" id="fj-semua" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm">Semua</button>
+            <button onclick="setFilterJobdesk('antrian')" id="fj-antrian" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all text-muted hover:text-main">Antrian</button>
+            <button onclick="setFilterJobdesk('proses')" id="fj-proses" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all text-muted hover:text-main">Proses</button>
+            <button onclick="setFilterJobdesk('revisi')" id="fj-revisi" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all text-muted hover:text-main">Revisi</button>
+            <button onclick="setFilterJobdesk('selesai')" id="fj-selesai" class="px-5 py-2 rounded-lg text-sm font-semibold transition-all text-muted hover:text-main">Selesai</button>
+          </div>
+          <button onclick="openModalJobdesk()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-semibold shadow-md transition-all flex items-center gap-2"><span>+</span> Tambah Jobdesk</button>
         </div>
-        <button onclick="openModalJobdesk()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-semibold shadow-md transition-all flex items-center gap-2 text-sm md:text-base w-full md:w-auto justify-center">
-          <span>+</span> <span class="hidden sm:inline">Tambah Jobdesk</span><span class="sm:hidden">Jobdesk</span>
-        </button>
-      </div>
-      <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color overflow-hidden transition-colors">
-        <div class="table-scroll">
-          <table class="w-full text-left text-sm min-w-[800px]">
-            <thead class="bg-slate-500/10 text-muted font-medium border-b border-color">
-              <tr><th class="px-4 md:px-6 py-3 md:py-4">Karyawan</th><th class="px-4 md:px-6 py-3 md:py-4">Judul</th><th class="px-4 md:px-6 py-3 md:py-4">Deadline</th><th class="px-4 md:px-6 py-3 md:py-4">Status</th><th class="px-4 md:px-6 py-3 md:py-4">Waktu</th><th class="px-4 md:px-6 py-3 md:py-4 text-center">Aksi</th></tr>
-            </thead>
-            <tbody id="tblJobdesk" class="divide-y divide-color"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+        <div class="bg-card rounded-2xl shadow-sm border border-color overflow-hidden transition-colors"><div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted font-medium border-b border-color"><tr><th class="px-6 py-4">Karyawan</th><th class="px-6 py-4">Judul</th><th class="px-6 py-4">Deadline</th><th class="px-6 py-4">Status</th><th class="px-6 py-4">Waktu</th><th class="px-6 py-4 text-center">Aksi</th></tr></thead><tbody id="tblJobdesk" class="divide-y divide-color"></tbody></table></div></div>
+      </section>
 
-    <!-- PENGUMUMAN -->
-    <section id="page-pengumuman" class="hidden animate-fade-in">
-      <div class="flex justify-end mb-3 md:mb-4">
-        <button onclick="openModalPengumuman()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-semibold shadow-md transition-all flex items-center gap-2 text-sm md:text-base w-full md:w-auto justify-center">
-          <span>📢</span> <span class="hidden sm:inline">Tulis Pengumuman</span><span class="sm:hidden">Pengumuman</span>
-        </button>
-      </div>
-      <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color overflow-hidden transition-colors">
-        <div class="p-4 md:p-6 border-b border-color"><h3 class="font-bold text-base md:text-lg text-main">Daftar Pengumuman</h3><p class="text-xs md:text-sm text-muted mt-1">Pengumuman akan muncul di dashboard karyawan.</p></div>
-        <div class="table-scroll">
-          <table class="w-full text-left text-sm min-w-[700px]">
-            <thead class="bg-slate-500/10 text-muted font-medium border-b border-color">
-              <tr><th class="px-4 md:px-6 py-3 md:py-4">Waktu</th><th class="px-4 md:px-6 py-3 md:py-4">Judul</th><th class="px-4 md:px-6 py-3 md:py-4">Tipe</th><th class="px-4 md:px-6 py-3 md:py-4">Isi</th><th class="px-4 md:px-6 py-3 md:py-4 text-center">Aksi</th></tr>
-            </thead>
-            <tbody id="tblPengumuman" class="divide-y divide-color"></tbody>
-          </table>
+      <section id="page-pengumuman" class="hidden animate-fade-in">
+        <div class="flex justify-end mb-4"><button onclick="openModalPengumuman()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-semibold shadow-md transition-all flex items-center gap-2"><span>📢</span> Tulis Pengumuman</button></div>
+        <div class="bg-card rounded-2xl shadow-sm border border-color overflow-hidden transition-colors"><div class="p-6 border-b border-color"><h3 class="font-bold text-lg text-main">Daftar Pengumuman</h3></div><div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted font-medium border-b border-color"><tr><th class="px-6 py-4">Waktu</th><th class="px-6 py-4">Judul</th><th class="px-6 py-4">Tipe</th><th class="px-6 py-4">Isi</th><th class="px-6 py-4 text-center">Aksi</th></tr></thead><tbody id="tblPengumuman" class="divide-y divide-color"></tbody></table></div></div>
+      </section>
+
+      <section id="page-izin" class="hidden animate-fade-in">
+        <div class="bg-card rounded-2xl shadow-sm border border-color p-4 mb-6 flex gap-4 items-end transition-colors">
+          <div><label class="text-sm font-medium text-muted mb-1 block">Dari Tanggal</label><input type="date" id="filterIzinDari" class="bg-card border border-color text-main rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none"></div>
+          <div><label class="text-sm font-medium text-muted mb-1 block">Sampai Tanggal</label><input type="date" id="filterIzinSampai" class="bg-card border border-color text-main rounded-lg px-4 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none"></div>
+          <button onclick="loadIzin()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium shadow-sm transition-all">Filter</button>
         </div>
-      </div>
-    </section>
-  </div>
-</main>
+        <div class="bg-card rounded-2xl shadow-sm border border-color overflow-hidden transition-colors"><div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted font-medium border-b border-color"><tr><th class="px-6 py-4">Tanggal</th><th class="px-6 py-4">Nama</th><th class="px-6 py-4">Tipe</th><th class="px-6 py-4">Keterangan</th><th class="px-6 py-4 text-center">Aksi</th></tr></thead><tbody id="tblIzin" class="divide-y divide-color"></tbody></table></div></div>
+      </section>
+    </div>
+  </main>
+</div>
 
 <!-- MODAL KARYAWAN -->
 <div id="modalKaryawan" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-2 md:p-4">
-  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[450px] modal-mobile">
-    <div class="modal-mobile-inner p-6 md:p-8">
+  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[450px]">
+    <div class="p-6 md:p-8">
       <div class="flex justify-between items-center mb-4 md:mb-6">
         <h3 id="titleModalKaryawan" class="font-bold text-xl md:text-2xl text-main">Tambah Karyawan</h3>
         <button onclick="closeModalKaryawan()" class="md:hidden text-main text-2xl">✕</button>
@@ -241,10 +137,30 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
+<!-- MODAL EDIT PIN -->
+<div id="modalEditPin" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[400px]">
+    <div class="p-6 md:p-8">
+      <div class="flex justify-between items-center mb-4 md:mb-6">
+        <h3 class="font-bold text-xl md:text-2xl text-main">✏️ Edit PIN</h3>
+        <button onclick="closeModalEditPin()" class="md:hidden text-main text-2xl">✕</button>
+      </div>
+      <div class="space-y-4">
+        <div><label class="text-sm font-medium text-muted mb-1 block">Nama Karyawan</label><input id="editPinNama" readonly class="w-full bg-slate-500/10 border border-color text-muted rounded-xl px-4 py-2.5 text-sm"></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">PIN Baru</label><input id="inPinBaru" type="password" placeholder="Masukkan PIN baru" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-blue-500 outline-none text-sm"></div>
+      </div>
+      <div class="flex justify-end gap-3 mt-6">
+        <button onclick="closeModalEditPin()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 hover:bg-slate-500/30 text-main font-semibold transition-all text-sm">Batal</button>
+        <button onclick="simpanPinBaru()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md transition-all text-sm">Simpan PIN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL JOBDESK -->
 <div id="modalJobdesk" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-2 md:p-4">
-  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] modal-mobile">
-    <div class="modal-mobile-inner p-6 md:p-8">
+  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px]">
+    <div class="p-6 md:p-8">
       <div class="flex justify-between items-center mb-4 md:mb-6">
         <h3 id="titleModalJobdesk" class="font-bold text-xl md:text-2xl text-main">Buat Jobdesk</h3>
         <button onclick="closeModalJobdesk()" class="md:hidden text-main text-2xl">✕</button>
@@ -268,8 +184,8 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 
 <!-- MODAL PENGUMUMAN -->
 <div id="modalPengumuman" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-2 md:p-4">
-  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] modal-mobile">
-    <div class="modal-mobile-inner p-6 md:p-8">
+  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px]">
+    <div class="p-6 md:p-8">
       <div class="flex justify-between items-center mb-4 md:mb-6">
         <h3 class="font-bold text-xl md:text-2xl text-main">📢 Tulis Pengumuman</h3>
         <button onclick="closeModalPengumuman()" class="md:hidden text-main text-2xl">✕</button>
@@ -294,72 +210,74 @@ const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 const session = JSON.parse(localStorage.getItem('session'));
 if (!session || session.role !== 'admin') location.href = '../index.html';
 
-// SAPAAN
 function updateSapaan(){const j=new Date().getHours();let s="Halo";if(j>=4&&j<11)s="Selamat Pagi";else if(j>=11&&j<15)s="Selamat Siang";else if(j>=15&&j<18)s="Selamat Sore";else s="Selamat Malam";document.getElementById('sapaanAdmin').textContent=`${s}, ${session.nama}! 👋`;}
 updateSapaan();
-
-// TEMA
 function gantiTema(t){document.body.className='bg-main text-main min-h-screen';if(t!=='light')document.body.classList.add('theme-'+t);localStorage.setItem('appTheme',t);}
 const savedTheme=localStorage.getItem('appTheme')||'light';document.getElementById('themeSelector').value=savedTheme;gantiTema(savedTheme);
+setInterval(()=>{document.getElementById('clockAdmin').textContent=new Date().toLocaleTimeString('id-ID');},1000);
 
-// JAM
-function updateClock(){const now=new Date().toLocaleTimeString('id-ID');const short=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});const c1=document.getElementById('clockAdmin');const c2=document.getElementById('clockMobile');if(c1)c1.textContent=now;if(c2)c2.textContent=short;}
-setInterval(updateClock,1000);updateClock();
-
-// SIDEBAR MOBILE
-function toggleSidebar(){
-  document.getElementById('sidebarMobile').classList.toggle('active');
-  document.getElementById('sidebarOverlay').classList.toggle('active');
-}
-
-// NAVIGASI
 let filterJobdeskStatus='semua';
 function showPage(name){
-  ['statistik','absensi','karyawan','jobdesk','pengumuman'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
+  ['statistik','absensi','karyawan','jobdesk','pengumuman','izin'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
   document.getElementById('page-'+name).classList.remove('hidden');
-  const t={statistik:'Statistik Hari Ini',absensi:'Riwayat Absensi',karyawan:'Manajemen Karyawan',jobdesk:'Manajemen Jobdesk',pengumuman:'Pengumuman Karyawan'};
+  const t={statistik:'Statistik Hari Ini',absensi:'Riwayat Absensi',karyawan:'Manajemen Karyawan',jobdesk:'Manajemen Jobdesk',pengumuman:'Pengumuman Karyawan',izin:'Izin & Off Day'};
   document.getElementById('pageTitle').textContent=t[name];
-  if(name==='statistik')loadStatistik();if(name==='absensi')loadAbsensi();if(name==='karyawan')loadKaryawan();if(name==='jobdesk')loadJobdesk();if(name==='pengumuman')loadPengumuman();
+  if(name==='statistik')loadStatistik();if(name==='absensi')loadAbsensi();if(name==='karyawan')loadKaryawan();if(name==='jobdesk')loadJobdesk();if(name==='pengumuman')loadPengumuman();if(name==='izin')loadIzin();
 }
 
-// STATISTIK
 async function loadStatistik(){
   const today=new Date().toISOString().split('T')[0];
   const {data:kar}=await _supabase.from('karyawan').select('id').eq('status','aktif');
   const total=kar?kar.length:0;document.getElementById('statTotal').textContent=total;
   const {data:ab}=await _supabase.from('absensi').select('*, karyawan(nama, jabatan)').eq('tanggal',today);
   let hadir=0,pulang=0,html='';
-  (ab||[]).forEach(r=>{if(r.jam_masuk)hadir++;if(r.jam_keluar)pulang++;let st=r.status||'Belum absen',bc='bg-slate-500/20 text-muted';if(r.jam_masuk&&!r.jam_keluar){st='Bekerja';bc='bg-green-500/20 text-green-500';}if(r.status==='istirahat'){st='Istirahat';bc='bg-yellow-500/20 text-yellow-500';}if(r.jam_keluar){st='Pulang';bc='bg-indigo-500/20 text-indigo-400';}const ket=r.keterangan?`<div class="text-xs text-muted mt-1 font-normal">${r.keterangan}</div>`:'';html+=`<tr class="hover:bg-slate-500/5 transition-colors"><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main">${r.karyawan?.nama||'Unknown'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted">${r.karyawan?.jabatan||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4"><span class="text-green-500 font-medium">${r.jam_masuk||'-'}</span></td><td class="px-4 md:px-6 py-3 md:py-4"><span class="text-orange-500 font-medium">${r.jam_keluar||'-'}</span></td><td class="px-4 md:px-6 py-3 md:py-4"><span class="inline-flex flex-col items-start px-2 md:px-3 py-1 rounded-full text-xs font-semibold ${bc}">${st} ${ket}</span></td></tr>`;});
+  (ab||[]).forEach(r=>{if(r.jam_masuk)hadir++;if(r.jam_keluar)pulang++;let st=r.status||'Belum absen',bc='bg-slate-500/20 text-muted';if(r.jam_masuk&&!r.jam_keluar){st='Bekerja';bc='bg-green-500/20 text-green-500';}if(r.status==='istirahat'){st='Istirahat';bc='bg-yellow-500/20 text-yellow-500';}if(r.jam_keluar){st='Pulang';bc='bg-indigo-500/20 text-indigo-400';}const ket=r.keterangan?`<div class="text-xs text-muted mt-1 font-normal">${r.keterangan}</div>`:'';html+=`<tr class="hover:bg-slate-500/5 transition-colors"><td class="px-6 py-4 font-semibold text-main">${r.karyawan?.nama||'Unknown'}</td><td class="px-6 py-4 text-muted">${r.karyawan?.jabatan||'-'}</td><td class="px-6 py-4"><span class="text-green-500 font-medium">${r.jam_masuk||'-'}</span></td><td class="px-6 py-4"><span class="text-orange-500 font-medium">${r.jam_keluar||'-'}</span></td><td class="px-6 py-4"><span class="inline-flex flex-col items-start px-3 py-1 rounded-full text-xs font-semibold ${bc}">${st} ${ket}</span></td></tr>`;});
   document.getElementById('statHadir').textContent=hadir;document.getElementById('statBelum').textContent=total-hadir;document.getElementById('statPulang').textContent=pulang;
-  document.getElementById('tblHariIni').innerHTML=html||`<tr><td colspan="5" class="px-6 py-8 text-center text-muted">Belum ada aktivitas hari ini.</td></tr>`;
+  document.getElementById('tblHariIni').innerHTML=html||`<tr><td colspan="5" class="px-6 py-4 text-center text-muted">Belum ada aktivitas hari ini.</td></tr>`;
 }
 
-// ABSENSI
 async function loadAbsensi(){
   const d=document.getElementById('filterDari').value||'2000-01-01',s=document.getElementById('filterSampai').value||'2100-01-01';
   const {data}=await _supabase.from('absensi').select('*, karyawan(nama)').gte('tanggal',d).lte('tanggal',s).order('tanggal',{ascending:false});
-  document.getElementById('tblAbsensi').innerHTML=(data||[]).map(r=>`<tr class="hover:bg-slate-500/5 transition-colors"><td class="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap text-muted text-xs md:text-sm">${r.tanggal}</td><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main">${r.karyawan?.nama||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-green-500">${r.jam_masuk||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-orange-500">${r.jam_keluar||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted capitalize">${r.status}</td></tr>`).join('');
+  document.getElementById('tblAbsensi').innerHTML=(data||[]).map(r=>`<tr class="hover:bg-slate-500/5 transition-colors"><td class="px-6 py-4 whitespace-nowrap text-muted">${r.tanggal}</td><td class="px-6 py-4 font-semibold text-main">${r.karyawan?.nama||'-'}</td><td class="px-6 py-4 text-green-500">${r.jam_masuk||'-'}</td><td class="px-6 py-4 text-orange-500">${r.jam_keluar||'-'}</td><td class="px-6 py-4 text-muted capitalize">${r.status}</td></tr>`).join('');
 }
 window.exportCSV=async()=>{const d=document.getElementById('filterDari').value||'2000-01-01',s=document.getElementById('filterSampai').value||'2100-01-01';const {data}=await _supabase.from('absensi').select('*, karyawan(nama)').gte('tanggal',d).lte('tanggal',s);const csv='Tanggal,Nama,Jam Masuk,Jam Keluar,Status\n'+(data||[]).map(r=>`${r.tanggal},${r.karyawan?.nama||''},${r.jam_masuk||''},${r.jam_keluar||''},${r.status}`).join('\n');const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`absensi_${d}_${s}.csv`;a.click();};
 
-// KARYAWAN
 async function loadKaryawan(){
   const {data}=await _supabase.from('karyawan').select('*').order('nama',{ascending:true});
-  document.getElementById('tblKaryawan').innerHTML=(data||[]).map(k=>`<tr class="hover:bg-slate-500/5 transition-colors"><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main">${k.nama}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted">${k.jabatan||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted">${k.departemen||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted">${k.email||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4"><span class="px-2 md:px-3 py-1 rounded-full text-xs font-semibold ${k.status==='aktif'?'bg-green-500/20 text-green-500':'bg-slate-500/20 text-muted'}">${k.status}</span></td><td class="px-4 md:px-6 py-3 md:py-4 text-center"><button onclick="hapusKaryawan(${k.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Hapus</button></td></tr>`).join('');
+  document.getElementById('tblKaryawan').innerHTML=(data||[]).map(k=>`<tr class="hover:bg-slate-500/5 transition-colors"><td class="px-6 py-4 font-semibold text-main">${k.nama}</td><td class="px-6 py-4 text-muted">${k.jabatan||'-'}</td><td class="px-6 py-4 text-muted">${k.departemen||'-'}</td><td class="px-6 py-4 text-muted">${k.email||'-'}</td><td class="px-6 py-4"><span class="px-3 py-1 rounded-full text-xs font-semibold ${k.status==='aktif'?'bg-green-500/20 text-green-500':'bg-slate-500/20 text-muted'}">${k.status}</span></td><td class="px-6 py-4 text-center flex justify-center gap-2"><button onclick="openModalEditPin(${k.id},'${k.nama}')" class="text-blue-500 hover:text-blue-700 bg-blue-500/10 hover:bg-blue-500/20 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Edit PIN</button><button onclick="hapusKaryawan(${k.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Hapus</button></td></tr>`).join('');
 }
 function openModalKaryawan(){document.getElementById('modalKaryawan').classList.remove('hidden');document.getElementById('modalKaryawan').classList.add('flex');document.getElementById('titleModalKaryawan').textContent='Tambah Karyawan';}
 function closeModalKaryawan(){document.getElementById('modalKaryawan').classList.add('hidden');document.getElementById('modalKaryawan').classList.remove('flex');['inNama','inJabatan','inDept','inEmail','inPin'].forEach(i=>document.getElementById(i).value='');}
 async function simpanKaryawan(){const nama=document.getElementById('inNama').value.trim(),pin=document.getElementById('inPin').value.trim();if(!nama||!pin)return alert('Nama dan PIN wajib diisi!');const {error}=await _supabase.from('karyawan').insert([{nama,jabatan:document.getElementById('inJabatan').value.trim(),departemen:document.getElementById('inDept').value.trim(),email:document.getElementById('inEmail').value.trim(),pin,status:'aktif'}]);if(error)return alert('Gagal: '+error.message);alert('✅ Berhasil ditambahkan');closeModalKaryawan();loadKaryawan();}
 async function hapusKaryawan(id){if(!confirm('Yakin hapus karyawan ini?'))return;await _supabase.from('karyawan').delete().eq('id',id);loadKaryawan();}
 
-// JOBDESK
+let editPinKaryawanId=null;
+function openModalEditPin(id,nama){
+  editPinKaryawanId=id;
+  document.getElementById('editPinNama').value=nama;
+  document.getElementById('inPinBaru').value='';
+  document.getElementById('modalEditPin').classList.remove('hidden');
+  document.getElementById('modalEditPin').classList.add('flex');
+}
+function closeModalEditPin(){document.getElementById('modalEditPin').classList.add('hidden');document.getElementById('modalEditPin').classList.remove('flex');editPinKaryawanId=null;}
+async function simpanPinBaru(){
+  const pinBaru=document.getElementById('inPinBaru').value.trim();
+  if(!pinBaru)return alert('PIN baru wajib diisi!');
+  const {error}=await _supabase.from('karyawan').update({pin:pinBaru}).eq('id',editPinKaryawanId);
+  if(error)return alert('Gagal: '+error.message);
+  alert('✅ PIN berhasil diubah!');
+  closeModalEditPin();
+  loadKaryawan();
+}
+
 async function loadJobdesk(){
   const {data}=await _supabase.from('jobdesk').select('*, karyawan(nama, jabatan)').order('created_at',{ascending:false});
   const f=filterJobdeskStatus==='semua'?data:(data||[]).filter(j=>j.status===filterJobdeskStatus);
-  if(!f||f.length===0){document.getElementById('tblJobdesk').innerHTML=`<tr><td colspan="6" class="px-6 py-8 md:py-10 text-center text-muted font-medium">Belum ada jobdesk.</td></tr>`;return;}
-  document.getElementById('tblJobdesk').innerHTML=f.map(j=>{const bc={antrian:'bg-yellow-500/20 text-yellow-500 border-yellow-500/30',proses:'bg-blue-500/20 text-blue-500 border-blue-500/30',revisi:'bg-orange-500/20 text-orange-500 border-orange-500/30',selesai:'bg-green-500/20 text-green-500 border-green-500/30'}[j.status]||'bg-slate-500/20 text-muted';const ub=j.prioritas==='urgent'?`<span class="bg-red-500/20 text-red-500 border border-red-500/30 px-2 py-0.5 rounded text-[10px] font-bold ml-2">🔥 URGENT</span>`:'';return `<tr class="hover:bg-slate-500/5 transition-colors"><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main text-xs md:text-sm">${j.karyawan?.nama||'Unknown'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted text-xs md:text-sm flex items-center">${j.judul} ${ub}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted text-xs md:text-sm">${j.deadline||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4"><span class="px-2 md:px-3 py-1 rounded-full text-xs font-semibold border ${bc}">${j.status}</span></td><td class="px-4 md:px-6 py-3 md:py-4 text-xs text-muted">${j.tanggal_mulai?`Mulai:<br>${new Date(j.tanggal_mulai).toLocaleTimeString('id-ID')}`:'-'}${j.tanggal_selesai?`<br>Selesai:<br>${new Date(j.tanggal_selesai).toLocaleTimeString('id-ID')}`:''}</td><td class="px-4 md:px-6 py-3 md:py-4 text-center flex justify-center gap-1 md:gap-2 flex-wrap">${j.status==='selesai'?`<button onclick="revisiJobdesk(${j.id})" class="text-orange-500 hover:text-orange-700 bg-orange-500/10 hover:bg-orange-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Revisi</button>`:''}<button onclick="editJobdesk(${j.id})" class="text-blue-500 hover:text-blue-700 bg-blue-500/10 hover:bg-blue-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Edit</button><button onclick="hapusJobdesk(${j.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Hapus</button></td></tr>`;}).join('');
+  if(!f||f.length===0){document.getElementById('tblJobdesk').innerHTML=`<tr><td colspan="6" class="px-6 py-10 text-center text-muted font-medium">Belum ada jobdesk.</td></tr>`;return;}
+  document.getElementById('tblJobdesk').innerHTML=f.map(j=>{const bc={antrian:'bg-yellow-500/20 text-yellow-500 border-yellow-500/30',proses:'bg-blue-500/20 text-blue-500 border-blue-500/30',revisi:'bg-orange-500/20 text-orange-500 border-orange-500/30',selesai:'bg-green-500/20 text-green-500 border-green-500/30'}[j.status]||'bg-slate-500/20 text-muted';const ub=j.prioritas==='urgent'?`<span class="bg-red-500/20 text-red-500 border border-red-500/30 px-2 py-0.5 rounded text-[10px] font-bold ml-2">🔥 URGENT</span>`:'';return `<tr class="hover:bg-slate-500/5 transition-colors"><td class="px-6 py-4 font-semibold text-main">${j.karyawan?.nama||'Unknown'}</td><td class="px-6 py-4 text-muted flex items-center">${j.judul} ${ub}</td><td class="px-6 py-4 text-muted">${j.deadline||'-'}</td><td class="px-6 py-4"><span class="px-3 py-1 rounded-full text-xs font-semibold border ${bc}">${j.status}</span></td><td class="px-6 py-4 text-xs text-muted">${j.tanggal_mulai?`Mulai: <br>${new Date(j.tanggal_mulai).toLocaleTimeString('id-ID')}`:'-'}${j.tanggal_selesai?`<br>Selesai: <br>${new Date(j.tanggal_selesai).toLocaleTimeString('id-ID')}`:''}</td><td class="px-6 py-4 text-center flex justify-center gap-2">${j.status==='selesai'?`<button onclick="revisiJobdesk(${j.id})" class="text-orange-500 hover:text-orange-700 bg-orange-500/10 hover:bg-orange-500/20 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Revisi</button>`:''}<button onclick="editJobdesk(${j.id})" class="text-blue-500 hover:text-blue-700 bg-blue-500/10 hover:bg-blue-500/20 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Edit</button><button onclick="hapusJobdesk(${j.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Hapus</button></td></tr>`;}).join('');
 }
-function setFilterJobdesk(s){filterJobdeskStatus=s;['semua','antrian','proses','revisi','selesai'].forEach(x=>{const b=document.getElementById('fj-'+x);b.className=x===s?"flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm":"flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main";});loadJobdesk();}
+function setFilterJobdesk(s){filterJobdeskStatus=s;['semua','antrian','proses','revisi','selesai'].forEach(x=>{const b=document.getElementById('fj-'+x);b.className=x===s?"px-5 py-2 rounded-lg text-sm font-semibold transition-all bg-blue-600 text-white shadow-sm":"px-5 py-2 rounded-lg text-sm font-semibold transition-all text-muted hover:text-main";});loadJobdesk();}
 async function revisiJobdesk(id){if(!confirm('Kembalikan jobdesk ini untuk direvisi?'))return;await _supabase.from('jobdesk').update({status:'revisi',tanggal_selesai:null}).eq('id',id);loadJobdesk();}
 
 let editJobdeskId=null;
@@ -372,7 +290,6 @@ async function editJobdesk(id){
   editJobdeskId=id;document.getElementById('titleModalJobdesk').textContent='✏️ Edit Jobdesk';
   document.getElementById('modalJobdesk').classList.remove('hidden');document.getElementById('modalJobdesk').classList.add('flex');
 }
-
 async function openModalJobdesk(){
   const {data}=await _supabase.from('karyawan').select('id, nama').eq('status','aktif');
   if(!data||data.length===0)return alert('Tambah karyawan dulu!');
@@ -393,16 +310,15 @@ async function simpanJobdesk(){
 }
 async function hapusJobdesk(id){if(!confirm('Yakin hapus jobdesk?'))return;await _supabase.from('jobdesk').delete().eq('id',id);loadJobdesk();}
 
-// PENGUMUMAN
 async function loadPengumuman(){
   const {data}=await _supabase.from('pengumuman').select('*').order('created_at',{ascending:false});
   const list=data||[];
-  if(list.length===0){document.getElementById('tblPengumuman').innerHTML=`<tr><td colspan="5" class="px-6 py-8 md:py-10 text-center text-muted font-medium">Belum ada pengumuman.</td></tr>`;return;}
+  if(list.length===0){document.getElementById('tblPengumuman').innerHTML=`<tr><td colspan="5" class="px-6 py-10 text-center text-muted font-medium">Belum ada pengumuman.</td></tr>`;return;}
   document.getElementById('tblPengumuman').innerHTML=list.map(p=>{
     const tipeBadge={info:'bg-blue-500/20 text-blue-500 border-blue-500/30',warning:'bg-yellow-500/20 text-yellow-500 border-yellow-500/30',urgent:'bg-red-500/20 text-red-500 border-red-500/30'}[p.tipe]||'bg-slate-500/20 text-muted';
     const tipeLabel={info:'ℹ️ Info',warning:'⚠️ Warning',urgent:'🚨 Urgent'}[p.tipe]||p.tipe;
     const waktu=new Date(p.created_at).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-    return `<tr class="hover:bg-slate-500/5 transition-colors"><td class="px-4 md:px-6 py-3 md:py-4 text-xs text-muted whitespace-nowrap">${waktu}</td><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main">${p.judul}</td><td class="px-4 md:px-6 py-3 md:py-4"><span class="px-2 md:px-3 py-1 rounded-full text-xs font-semibold border ${tipeBadge}">${tipeLabel}</span></td><td class="px-4 md:px-6 py-3 md:py-4 text-muted max-w-xs truncate">${p.isi}</td><td class="px-4 md:px-6 py-3 md:py-4 text-center"><button onclick="hapusPengumuman(${p.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Hapus</button></td></tr>`;
+    return `<tr class="hover:bg-slate-500/5 transition-colors"><td class="px-6 py-4 text-xs text-muted whitespace-nowrap">${waktu}</td><td class="px-6 py-4 font-semibold text-main">${p.judul}</td><td class="px-6 py-4"><span class="px-3 py-1 rounded-full text-xs font-semibold border ${tipeBadge}">${tipeLabel}</span></td><td class="px-6 py-4 text-muted max-w-xs truncate">${p.isi}</td><td class="px-6 py-4 text-center"><button onclick="hapusPengumuman(${p.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Hapus</button></td></tr>`;
   }).join('');
 }
 function openModalPengumuman(){document.getElementById('inJudulPengumuman').value='';document.getElementById('inIsiPengumuman').value='';document.getElementById('inTipePengumuman').value='info';document.getElementById('modalPengumuman').classList.remove('hidden');document.getElementById('modalPengumuman').classList.add('flex');}
@@ -414,6 +330,19 @@ async function simpanPengumuman(){
   if(error)return alert('Gagal: '+error.message);alert('📢 Pengumuman terkirim!');closeModalPengumuman();loadPengumuman();
 }
 async function hapusPengumuman(id){if(!confirm('Yakin hapus pengumuman?'))return;await _supabase.from('pengumuman').delete().eq('id',id);loadPengumuman();}
+
+async function loadIzin(){
+  const d=document.getElementById('filterIzinDari').value||'2000-01-01',s=document.getElementById('filterIzinSampai').value||'2100-01-01';
+  const {data}=await _supabase.from('log_izin').select('*, karyawan(nama)').gte('tanggal',d).lte('tanggal',s).order('tanggal',{ascending:false});
+  const list=data||[];
+  if(list.length===0){document.getElementById('tblIzin').innerHTML=`<tr><td colspan="5" class="px-6 py-10 text-center text-muted font-medium">Belum ada data izin.</td></tr>`;return;}
+  document.getElementById('tblIzin').innerHTML=list.map(p=>{
+    const tipeBadge=p.tipe==='off_day'?'bg-purple-500/20 text-purple-500 border-purple-500/30':'bg-orange-500/20 text-orange-500 border-orange-500/30';
+    const tipeLabel=p.tipe==='off_day'?'🏖️ Off Day':'📝 Izin';
+    return `<tr class="hover:bg-slate-500/5 transition-colors"><td class="px-6 py-4 text-xs text-muted whitespace-nowrap">${p.tanggal}</td><td class="px-6 py-4 font-semibold text-main">${p.karyawan?.nama||'Unknown'}</td><td class="px-6 py-4"><span class="px-3 py-1 rounded-full text-xs font-semibold border ${tipeBadge}">${tipeLabel}</span></td><td class="px-6 py-4 text-muted">${p.keterangan||'-'}</td><td class="px-6 py-4 text-center"><button onclick="hapusIzin(${p.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Hapus</button></td></tr>`;
+  }).join('');
+}
+async function hapusIzin(id){if(!confirm('Yakin hapus data izin ini?'))return;await _supabase.from('log_izin').delete().eq('id',id);loadIzin();}
 
 function logout(){localStorage.removeItem('session');location.href='../index.html';}
 loadStatistik();
