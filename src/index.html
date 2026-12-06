@@ -43,7 +43,6 @@ body.dark input:-webkit-autofill {
 .animate-fade-in { animation: fadeIn 0.5s ease-out; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-/* Fix untuk mobile agar tidak zoom saat klik input */
 @media (max-width: 600px) {
   input, select, textarea { font-size: 16px !important; }
 }
@@ -52,7 +51,6 @@ body.dark input:-webkit-autofill {
 <body class="bg-image h-screen flex items-center justify-center relative overflow-hidden transition-colors duration-300" id="bodyTheme">
 <div class="absolute inset-0 bg-black/40 transition-colors duration-300" id="bgOverlay"></div>
 
-<!-- Theme Selector (Posisi di atas kanan, aman di mobile) -->
 <div class="absolute top-4 right-4 z-20">
   <select id="themeSelector" onchange="gantiTema(this.value)" class="bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 shadow-sm outline-none cursor-pointer font-medium">
     <option value="light">☀️ Light</option>
@@ -60,7 +58,6 @@ body.dark input:-webkit-autofill {
   </select>
 </div>
 
-<!-- Login Card (Responsive Width) -->
 <div class="glass-panel rounded-2xl sm:rounded-3xl p-6 sm:p-10 w-[92%] max-w-[420px] animate-fade-in relative z-10 transition-colors duration-300" id="loginCard">
   
   <div class="text-center mb-6 sm:mb-8">
@@ -71,13 +68,11 @@ body.dark input:-webkit-autofill {
     <p class="text-sub mt-2 text-xs sm:text-sm transition-colors">Silakan masuk ke akun Anda</p>
   </div>
 
-  <!-- Tab Switcher -->
   <div class="flex mb-6 bg-slate-300/50 dark:bg-slate-700/50 p-1.5 rounded-xl">
     <button id="tabAdmin" onclick="switchTab('admin')" class="flex-1 py-2.5 rounded-lg font-bold text-sm transition-all bg-white dark:bg-slate-800 shadow-sm text-blue-700 dark:text-blue-400">Admin</button>
     <button id="tabKaryawan" onclick="switchTab('karyawan')" class="flex-1 py-2.5 rounded-lg font-bold text-sm transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">Karyawan</button>
   </div>
 
-  <!-- FORM ADMIN -->
   <div id="formAdmin" class="space-y-4">
     <div>
       <input id="username" placeholder="Username" class="w-full bg-white/80 dark:bg-slate-900/80 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-blue-500 outline-none transition-all placeholder-slate-500 text-sm sm:text-base">
@@ -88,7 +83,6 @@ body.dark input:-webkit-autofill {
     <button onclick="loginAdmin()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-xl font-bold shadow-lg shadow-blue-600/30 transition-all transform hover:-translate-y-0.5 mt-2 text-sm sm:text-base">Login Admin</button>
   </div>
 
-  <!-- FORM KARYAWAN -->
   <div id="formKaryawan" class="hidden space-y-4">
     <div>
       <label class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5 block">Pilih Nama</label>
@@ -109,18 +103,12 @@ body.dark input:-webkit-autofill {
 </div>
 
 <script>
-// ==========================================
-// KONEKSI KE SUPABASE
-// ==========================================
 const supabaseUrl = 'https://upwuakrzoiinwpgeeiyh.supabase.co';
 const supabaseKey = 'sb_publishable_je89Iq2LMg1CVdpL2FD6Cw_23b81oEO';
 const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 
 document.getElementById('tahunSekarang').textContent = new Date().getFullYear();
 
-// ==========================================
-// FITUR GANTI TEMA
-// ==========================================
 function gantiTema(tema) {
   const body = document.getElementById('bodyTheme');
   const overlay = document.getElementById('bgOverlay');
@@ -139,9 +127,6 @@ const savedTheme = localStorage.getItem('appTheme') || 'light';
 document.getElementById('themeSelector').value = savedTheme;
 gantiTema(savedTheme);
 
-// ==========================================
-// LOAD DATA KARYAWAN
-// ==========================================
 async function loadKaryawanLogin() {
   try {
     const { data, error } = await _supabase
@@ -159,9 +144,6 @@ async function loadKaryawanLogin() {
   }
 }
 
-// ==========================================
-// TAB SWITCHER
-// ==========================================
 function switchTab(tab) {
   const isAdmin = tab === 'admin';
   document.getElementById('formAdmin').classList.toggle('hidden', !isAdmin);
@@ -178,18 +160,45 @@ function switchTab(tab) {
 }
 
 // ==========================================
-// LOGIN ADMIN
+// LOGIN ADMIN (VERSI HASHED PASSWORD)
 // ==========================================
 async function loginAdmin() {
   const username = document.getElementById('username').value.trim();
   const password = document.getElementById('password').value.trim();
+  
   if(!username || !password) return alert('Isi username dan password!');
-  const { data, error } = await _supabase.from('admin').select('*');
-  if (error) return alert('Koneksi database error!');
-  const foundAdmin = data.find(a => a.username === username && a.password === password);
-  if (!foundAdmin) return alert('Username atau Password salah!');
-  localStorage.setItem('session', JSON.stringify({ id: foundAdmin.id, nama: foundAdmin.nama, role: 'admin' }));
-  location.href = 'pages/dashboard-admin.html';
+
+  const { data: isValid, error } = await _supabase.rpc('check_admin_password', {
+    p_username: username,
+    p_password: password
+  });
+
+  if (error) {
+    console.error(error);
+    return alert('Terjadi kesalahan sistem.');
+  }
+
+  if (!isValid) {
+    return alert('Username atau Password salah!');
+  }
+
+  const { data: adminData } = await _supabase
+    .from('admin')
+    .select('id, nama, username')
+    .eq('username', username)
+    .single();
+
+  if (adminData) {
+    localStorage.setItem('session', JSON.stringify({ 
+      id: adminData.id, 
+      nama: adminData.nama, 
+      username: adminData.username,
+      role: 'admin' 
+    }));
+    location.href = 'pages/dashboard-admin.html';
+  } else {
+    alert('Data admin tidak ditemukan!');
+  }
 }
 
 // ==========================================
@@ -207,9 +216,22 @@ async function loginKaryawan() {
   location.href = 'pages/absensi-karyawan.html';
 }
 
-// Fitur tekan Enter
 document.getElementById('password').addEventListener('keypress', function (e) { if (e.key === 'Enter') loginAdmin(); });
 document.getElementById('pinKaryawan').addEventListener('keypress', function (e) { if (e.key === 'Enter') loginKaryawan(); });
+
+// ANTI CTRL+U + ANTI INSPECT
+document.addEventListener('keydown', function(e) {
+  if (e.ctrlKey && e.key === 'u') { e.preventDefault(); return false; }
+  if (e.ctrlKey && e.shiftKey && e.key === 'I') { e.preventDefault(); return false; }
+  if (e.ctrlKey && e.shiftKey && e.key === 'J') { e.preventDefault(); return false; }
+  if (e.ctrlKey && e.shiftKey && e.key === 'C') { e.preventDefault(); return false; }
+  if (e.key === 'F12') { e.preventDefault(); return false; }
+  if (e.ctrlKey && e.key === 's') { e.preventDefault(); return false; }
+});
+document.addEventListener('contextmenu', function(e) {
+  e.preventDefault();
+  return false;
+});
 
 loadKaryawanLogin();
 </script>
