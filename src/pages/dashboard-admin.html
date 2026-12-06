@@ -21,16 +21,11 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 .text-main{color:var(--text-main)} .text-muted{color:var(--text-muted)}
 .divide-color{border-color:var(--border-color)} .border-color{border-color:var(--border-color)}
 
-/* Mobile sidebar */
 .sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:30;opacity:0;pointer-events:none;transition:opacity 0.3s}
 .sidebar-overlay.active{opacity:1;pointer-events:auto}
 .sidebar-mobile{position:fixed;top:0;left:0;bottom:0;width:280px;z-index:40;transform:translateX(-100%);transition:transform 0.3s ease}
 .sidebar-mobile.active{transform:translateX(0)}
-
-/* Table scroll */
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-
-/* Modal mobile */
 @media(max-width:640px){
   .modal-mobile{width:100%!important;max-width:100%!important;height:100vh!important;max-height:100vh!important;border-radius:0!important}
   .modal-mobile-inner{padding:1rem!important;overflow-y:auto}
@@ -39,10 +34,8 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 </head>
 <body class="bg-main text-main min-h-screen">
 
-<!-- MOBILE SIDEBAR OVERLAY -->
 <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-<!-- SIDEBAR MOBILE -->
 <aside id="sidebarMobile" class="sidebar-mobile bg-slate-900 text-slate-300 flex flex-col shadow-2xl">
   <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800">
     <span class="text-xl font-bold text-white">🏢 Admin<span class="text-blue-500">Panel</span></span>
@@ -61,7 +54,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </aside>
 
-<!-- DESKTOP SIDEBAR -->
 <aside class="hidden md:flex w-64 bg-slate-900 text-slate-300 flex-col shadow-2xl z-20 fixed h-screen">
   <div class="h-16 flex items-center px-6 border-b border-slate-800">
     <span class="text-xl font-bold text-white">🏢 Admin<span class="text-blue-500">Panel</span></span>
@@ -79,9 +71,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </aside>
 
-<!-- MAIN CONTENT -->
 <main class="md:ml-64 min-h-screen bg-main transition-colors">
-  <!-- MOBILE TOP BAR -->
   <div class="md:hidden sticky top-0 z-10 bg-card border-b border-color px-4 py-3 flex items-center justify-between">
     <button onclick="toggleSidebar()" class="text-main text-2xl p-1">☰</button>
     <span class="font-bold text-main">🏢 AdminPanel</span>
@@ -89,7 +79,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 
   <div class="p-4 md:p-8 max-w-6xl mx-auto">
-    <!-- HEADER -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-8 gap-4">
       <div>
         <h2 id="sapaanAdmin" class="text-xl md:text-2xl font-bold text-main tracking-tight">Halo!</h2>
@@ -104,7 +93,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       </div>
     </div>
 
-    <!-- STATISTIK -->
     <section id="page-statistik" class="animate-fade-in">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mb-6 md:mb-8">
         <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color"><p class="text-xs md:text-sm font-medium text-muted mb-1">Total Karyawan</p><h3 id="statTotal" class="text-2xl md:text-4xl font-extrabold text-main">0</h3></div>
@@ -118,7 +106,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       </div>
     </section>
 
-    <!-- ABSENSI -->
     <section id="page-absensi" class="hidden animate-fade-in">
       <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color p-3 md:p-4 mb-4 md:mb-6 flex flex-col md:flex-row gap-3 items-stretch md:items-end">
         <div class="flex-1"><label class="text-xs md:text-sm font-medium text-muted mb-1 block">Dari Tanggal</label><input type="date" id="filterDari" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm outline-none"></div>
@@ -129,7 +116,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm min-w-[600px]"><thead class="bg-slate-500/10 text-muted font-medium border-b border-color"><tr><th class="px-4 md:px-6 py-3 md:py-4">Tanggal</th><th class="px-4 md:px-6 py-3 md:py-4">Nama</th><th class="px-4 md:px-6 py-3 md:py-4">Masuk</th><th class="px-4 md:px-6 py-3 md:py-4">Keluar</th><th class="px-4 md:px-6 py-3 md:py-4">Status</th></tr></thead><tbody id="tblAbsensi" class="divide-y divide-color"></tbody></table></div></div>
     </section>
 
-    <!-- KARYAWAN -->
     <section id="page-karyawan" class="hidden animate-fade-in">
       <div class="flex justify-end mb-3 md:mb-4">
         <button onclick="openModalKaryawan()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-semibold shadow-md flex items-center gap-2 text-sm md:text-base">
@@ -139,9 +125,9 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm min-w-[700px]"><thead class="bg-slate-500/10 text-muted font-medium border-b border-color"><tr><th class="px-4 md:px-6 py-3 md:py-4">Nama</th><th class="px-4 md:px-6 py-3 md:py-4">Jabatan</th><th class="px-4 md:px-6 py-3 md:py-4">Departemen</th><th class="px-4 md:px-6 py-3 md:py-4">Email</th><th class="px-4 md:px-6 py-3 md:py-4">Status</th><th class="px-4 md:px-6 py-3 md:py-4 text-center">Aksi</th></tr></thead><tbody id="tblKaryawan" class="divide-y divide-color"></tbody></table></div></div>
     </section>
 
-    <!-- JOBDESK -->
     <section id="page-jobdesk" class="hidden animate-fade-in">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 md:mb-6 gap-3">
+      <!-- FILTER STATUS -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-3">
         <div class="flex flex-wrap bg-card p-1.5 rounded-xl shadow-sm border border-color w-full md:w-auto">
           <button onclick="setFilterJobdesk('semua')" id="fj-semua" class="flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold bg-blue-600 text-white shadow-sm">Semua</button>
           <button onclick="setFilterJobdesk('antrian')" id="fj-antrian" class="flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold text-muted">Antrian</button>
@@ -153,10 +139,42 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
           <span>+</span> <span class="hidden sm:inline">Tambah Jobdesk</span><span class="sm:hidden">Jobdesk</span>
         </button>
       </div>
+
+      <!-- FILTER TANGGAL (BARU!) -->
+      <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color p-3 md:p-4 mb-4 md:mb-6">
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-end">
+          <div class="flex-1">
+            <label class="text-xs md:text-sm font-medium text-muted mb-1 block">📅 Filter Periode</label>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setFilterTanggal('today')" id="ft-today" class="ft-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-500/10 text-main hover:bg-slate-500/20">Hari Ini</button>
+              <button onclick="setFilterTanggal('yesterday')" id="ft-yesterday" class="ft-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-500/10 text-main hover:bg-slate-500/20">Kemarin</button>
+              <button onclick="setFilterTanggal('7days')" id="ft-7days" class="ft-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-500/10 text-main hover:bg-slate-500/20">7 Hari</button>
+              <button onclick="setFilterTanggal('30days')" id="ft-30days" class="ft-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-500/10 text-main hover:bg-slate-500/20">30 Hari</button>
+              <button onclick="setFilterTanggal('custom')" id="ft-custom" class="ft-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-500/10 text-main hover:bg-slate-500/20">Custom</button>
+              <button onclick="setFilterTanggal('all')" id="ft-all" class="ft-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-blue-600 text-white shadow-sm">Semua</button>
+            </div>
+          </div>
+          <!-- Custom Date Range (muncul kalau pilih Custom) -->
+          <div id="customDateRange" class="hidden flex-col md:flex-row gap-2 flex-1">
+            <div class="flex-1">
+              <label class="text-xs md:text-sm font-medium text-muted mb-1 block">Dari</label>
+              <input type="date" id="filterTanggalDari" onchange="applyTanggalFilter()" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm outline-none">
+            </div>
+            <div class="flex-1">
+              <label class="text-xs md:text-sm font-medium text-muted mb-1 block">Sampai</label>
+              <input type="date" id="filterTanggalSampai" onchange="applyTanggalFilter()" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm outline-none">
+            </div>
+          </div>
+        </div>
+        <div id="aktifFilterInfo" class="mt-3 text-xs text-muted hidden">
+          <span class="font-semibold text-blue-500">📌 Filter Aktif:</span> <span id="filterInfoText"></span>
+          <button onclick="setFilterTanggal('all')" class="ml-2 text-red-500 hover:text-red-700 font-semibold">✕ Reset</button>
+        </div>
+      </div>
+
       <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm min-w-[800px]"><thead class="bg-slate-500/10 text-muted font-medium border-b border-color"><tr><th class="px-4 md:px-6 py-3 md:py-4">Karyawan</th><th class="px-4 md:px-6 py-3 md:py-4">Judul</th><th class="px-4 md:px-6 py-3 md:py-4">Deadline</th><th class="px-4 md:px-6 py-3 md:py-4">Status</th><th class="px-4 md:px-6 py-3 md:py-4">Waktu</th><th class="px-4 md:px-6 py-3 md:py-4 text-center">Aksi</th></tr></thead><tbody id="tblJobdesk" class="divide-y divide-color"></tbody></table></div></div>
     </section>
 
-    <!-- PENGUMUMAN -->
     <section id="page-pengumuman" class="hidden animate-fade-in">
       <div class="flex justify-end mb-3 md:mb-4">
         <button onclick="openModalPengumuman()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-5 py-2 md:py-2.5 rounded-xl font-semibold shadow-md flex items-center gap-2 text-sm md:text-base w-full md:w-auto justify-center">
@@ -169,7 +187,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       </div>
     </section>
 
-    <!-- IZIN & OFF DAY -->
     <section id="page-izin" class="hidden animate-fade-in">
       <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color p-3 md:p-4 mb-4 md:mb-6 flex flex-col md:flex-row gap-3 items-stretch md:items-end">
         <div class="flex-1"><label class="text-xs md:text-sm font-medium text-muted mb-1 block">Dari Tanggal</label><input type="date" id="filterIzinDari" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm outline-none"></div>
@@ -204,7 +221,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL EDIT PIN -->
 <div id="modalEditPin" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[400px] modal-mobile">
     <div class="modal-mobile-inner p-6 md:p-8">
@@ -224,7 +240,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL JOBDESK -->
 <div id="modalJobdesk" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-2 md:p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] modal-mobile">
     <div class="modal-mobile-inner p-6 md:p-8">
@@ -249,7 +264,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL PENGUMUMAN -->
 <div id="modalPengumuman" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-2 md:p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] modal-mobile">
     <div class="modal-mobile-inner p-6 md:p-8">
@@ -277,26 +291,19 @@ const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 const session = JSON.parse(localStorage.getItem('session'));
 if (!session || session.role !== 'admin') location.href = '../index.html';
 
-// SAPAAN
 function updateSapaan(){const j=new Date().getHours();let s="Halo";if(j>=4&&j<11)s="Selamat Pagi";else if(j>=11&&j<15)s="Selamat Siang";else if(j>=15&&j<18)s="Selamat Sore";else s="Selamat Malam";document.getElementById('sapaanAdmin').textContent=`${s}, ${session.nama}! 👋`;}
 updateSapaan();
-
-// TEMA
 function gantiTema(t){document.body.className='bg-main text-main min-h-screen';if(t!=='light')document.body.classList.add('theme-'+t);localStorage.setItem('appTheme',t);}
 const savedTheme=localStorage.getItem('appTheme')||'light';document.getElementById('themeSelector').value=savedTheme;gantiTema(savedTheme);
-
-// JAM
 function updateClock(){const now=new Date().toLocaleTimeString('id-ID');const short=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});const c1=document.getElementById('clockAdmin');const c2=document.getElementById('clockMobile');if(c1)c1.textContent=now;if(c2)c2.textContent=short;}
 setInterval(updateClock,1000);updateClock();
+function toggleSidebar(){document.getElementById('sidebarMobile').classList.toggle('active');document.getElementById('sidebarOverlay').classList.toggle('active');}
 
-// SIDEBAR MOBILE
-function toggleSidebar(){
-  document.getElementById('sidebarMobile').classList.toggle('active');
-  document.getElementById('sidebarOverlay').classList.toggle('active');
-}
-
-// NAVIGASI
 let filterJobdeskStatus='semua';
+let filterTanggalMode='all'; // all, today, yesterday, 7days, 30days, custom
+let filterTanggalDari=null;
+let filterTanggalSampai=null;
+
 function showPage(name){
   ['statistik','absensi','karyawan','jobdesk','pengumuman','izin'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
   document.getElementById('page-'+name).classList.remove('hidden');
@@ -305,7 +312,6 @@ function showPage(name){
   if(name==='statistik')loadStatistik();if(name==='absensi')loadAbsensi();if(name==='karyawan')loadKaryawan();if(name==='jobdesk')loadJobdesk();if(name==='pengumuman')loadPengumuman();if(name==='izin')loadIzin();
 }
 
-// STATISTIK
 async function loadStatistik(){
   const today=new Date().toISOString().split('T')[0];
   const {data:kar}=await _supabase.from('karyawan').select('id').eq('status','aktif');
@@ -317,7 +323,6 @@ async function loadStatistik(){
   document.getElementById('tblHariIni').innerHTML=html||`<tr><td colspan="5" class="px-6 py-8 text-center text-muted">Belum ada aktivitas hari ini.</td></tr>`;
 }
 
-// ABSENSI
 async function loadAbsensi(){
   const d=document.getElementById('filterDari').value||'2000-01-01',s=document.getElementById('filterSampai').value||'2100-01-01';
   const {data}=await _supabase.from('absensi').select('*, karyawan(nama)').gte('tanggal',d).lte('tanggal',s).order('tanggal',{ascending:false});
@@ -325,7 +330,6 @@ async function loadAbsensi(){
 }
 window.exportCSV=async()=>{const d=document.getElementById('filterDari').value||'2000-01-01',s=document.getElementById('filterSampai').value||'2100-01-01';const {data}=await _supabase.from('absensi').select('*, karyawan(nama)').gte('tanggal',d).lte('tanggal',s);const csv='Tanggal,Nama,Jam Masuk,Jam Keluar,Status\n'+(data||[]).map(r=>`${r.tanggal},${r.karyawan?.nama||''},${r.jam_masuk||''},${r.jam_keluar||''},${r.status}`).join('\n');const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`absensi_${d}_${s}.csv`;a.click();};
 
-// KARYAWAN
 async function loadKaryawan(){
   const {data}=await _supabase.from('karyawan').select('*').order('nama',{ascending:true});
   document.getElementById('tblKaryawan').innerHTML=(data||[]).map(k=>`<tr class="hover:bg-slate-500/5"><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main">${k.nama}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted">${k.jabatan||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted">${k.departemen||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted">${k.email||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4"><span class="px-2 md:px-3 py-1 rounded-full text-xs font-semibold ${k.status==='aktif'?'bg-green-500/20 text-green-500':'bg-slate-500/20 text-muted'}">${k.status}</span></td><td class="px-4 md:px-6 py-3 md:py-4 text-center flex justify-center gap-1 md:gap-2 flex-wrap"><button onclick="openModalEditPin(${k.id},'${k.nama.replace(/'/g,"\\'")}')" class="text-blue-500 hover:text-blue-700 bg-blue-500/10 hover:bg-blue-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Edit PIN</button><button onclick="hapusKaryawan(${k.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button></td></tr>`).join('');
@@ -335,89 +339,237 @@ function closeModalKaryawan(){document.getElementById('modalKaryawan').classList
 async function simpanKaryawan(){const nama=document.getElementById('inNama').value.trim(),pin=document.getElementById('inPin').value.trim();if(!nama||!pin)return alert('Nama dan PIN wajib diisi!');const {error}=await _supabase.from('karyawan').insert([{nama,jabatan:document.getElementById('inJabatan').value.trim(),departemen:document.getElementById('inDept').value.trim(),email:document.getElementById('inEmail').value.trim(),pin,status:'aktif'}]);if(error)return alert('Gagal: '+error.message);alert('✅ Berhasil ditambahkan');closeModalKaryawan();loadKaryawan();}
 async function hapusKaryawan(id){if(!confirm('Yakin hapus karyawan ini?'))return;await _supabase.from('karyawan').delete().eq('id',id);loadKaryawan();}
 
-// EDIT PIN
 let editPinKaryawanId=null;
 function openModalEditPin(id,nama){editPinKaryawanId=id;document.getElementById('editPinNama').value=nama;document.getElementById('inPinBaru').value='';document.getElementById('modalEditPin').classList.remove('hidden');document.getElementById('modalEditPin').classList.add('flex');}
 function closeModalEditPin(){document.getElementById('modalEditPin').classList.add('hidden');document.getElementById('modalEditPin').classList.remove('flex');editPinKaryawanId=null;}
 async function simpanPinBaru(){const pinBaru=document.getElementById('inPinBaru').value.trim();if(!pinBaru)return alert('PIN baru wajib diisi!');const {error}=await _supabase.from('karyawan').update({pin:pinBaru}).eq('id',editPinKaryawanId);if(error)return alert('Gagal: '+error.message);alert('✅ PIN berhasil diubah!');closeModalEditPin();loadKaryawan();}
 
-// JOBDESK
+// ====== FILTER TANGGAL (BARU) ======
+function setFilterTanggal(mode) {
+  filterTanggalMode = mode;
+  
+  // Update button styles
+  ['today','yesterday','7days','30days','custom','all'].forEach(x => {
+    const btn = document.getElementById('ft-'+x);
+    if (x === mode) {
+      btn.className = 'ft-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-blue-600 text-white shadow-sm';
+    } else {
+      btn.className = 'ft-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-500/10 text-main hover:bg-slate-500/20';
+    }
+  });
+  
+  // Tampilkan/sembunyikan custom date range
+  const customRange = document.getElementById('customDateRange');
+  if (mode === 'custom') {
+    customRange.classList.remove('hidden');
+    customRange.classList.add('flex');
+  } else {
+    customRange.classList.add('hidden');
+    customRange.classList.remove('flex');
+  }
+  
+  // Hitung range tanggal
+  const today = new Date();
+  const todayStr = today.toISOString().split('T')[0];
+  
+  if (mode === 'today') {
+    filterTanggalDari = todayStr;
+    filterTanggalSampai = todayStr;
+  } else if (mode === 'yesterday') {
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yStr = yesterday.toISOString().split('T')[0];
+    filterTanggalDari = yStr;
+    filterTanggalSampai = yStr;
+  } else if (mode === '7days') {
+    const sevenDaysAgo = new Date(today);
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    filterTanggalDari = sevenDaysAgo.toISOString().split('T')[0];
+    filterTanggalSampai = todayStr;
+  } else if (mode === '30days') {
+    const thirtyDaysAgo = new Date(today);
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    filterTanggalDari = thirtyDaysAgo.toISOString().split('T')[0];
+    filterTanggalSampai = todayStr;
+  } else if (mode === 'all') {
+    filterTanggalDari = null;
+    filterTanggalSampai = null;
+  }
+  // Kalau custom, biarin user isi manual
+  
+  updateFilterInfo();
+  loadJobdesk();
+}
+
+function applyTanggalFilter() {
+  filterTanggalDari = document.getElementById('filterTanggalDari').value || null;
+  filterTanggalSampai = document.getElementById('filterTanggalSampai').value || null;
+  updateFilterInfo();
+  loadJobdesk();
+}
+
+function updateFilterInfo() {
+  const infoEl = document.getElementById('aktifFilterInfo');
+  const infoText = document.getElementById('filterInfoText');
+  
+  if (filterTanggalMode === 'all' && filterJobdeskStatus === 'semua') {
+    infoEl.classList.add('hidden');
+    return;
+  }
+  
+  infoEl.classList.remove('hidden');
+  let text = '';
+  
+  const modeLabels = {
+    'today': 'Hari Ini',
+    'yesterday': 'Kemarin',
+    '7days': '7 Hari Terakhir',
+    '30days': '30 Hari Terakhir',
+    'custom': `Custom (${filterTanggalDari || '?'} s/d ${filterTanggalSampai || '?'})`,
+    'all': 'Semua Tanggal'
+  };
+  
+  if (filterTanggalMode !== 'all') {
+    text += `📅 ${modeLabels[filterTanggalMode]}`;
+  }
+  if (filterJobdeskStatus !== 'semua') {
+    if (text) text += ' • ';
+    text += `📋 Status: ${filterJobdeskStatus.charAt(0).toUpperCase() + filterJobdeskStatus.slice(1)}`;
+  }
+  
+  infoText.textContent = text;
+}
+
+// ====== JOBDESK ======
 async function loadJobdesk(){
-  const {data}=await _supabase.from('jobdesk').select('*, karyawan(nama, jabatan)').order('created_at',{ascending:false});
-  const f=filterJobdeskStatus==='semua'?data:(data||[]).filter(j=>j.status===filterJobdeskStatus);
-  if(!f||f.length===0){document.getElementById('tblJobdesk').innerHTML=`<tr><td colspan="6" class="px-6 py-8 md:py-10 text-center text-muted font-medium">Belum ada jobdesk.</td></tr>`;return;}
-  document.getElementById('tblJobdesk').innerHTML=f.map(j=>{const bc={antrian:'bg-yellow-500/20 text-yellow-500 border-yellow-500/30',proses:'bg-blue-500/20 text-blue-500 border-blue-500/30',revisi:'bg-orange-500/20 text-orange-500 border-orange-500/30',selesai:'bg-green-500/20 text-green-500 border-green-500/30'}[j.status]||'bg-slate-500/20 text-muted';const ub=j.prioritas==='urgent'?`<span class="bg-red-500/20 text-red-500 border border-red-500/30 px-2 py-0.5 rounded text-[10px] font-bold ml-2">🔥 URGENT</span>`:'';return `<tr class="hover:bg-slate-500/5"><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main text-xs md:text-sm">${j.karyawan?.nama||'Unknown'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted text-xs md:text-sm flex items-center">${j.judul} ${ub}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted text-xs md:text-sm">${j.deadline||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4"><span class="px-2 md:px-3 py-1 rounded-full text-xs font-semibold border ${bc}">${j.status}</span></td><td class="px-4 md:px-6 py-3 md:py-4 text-xs text-muted">${j.tanggal_mulai?`Mulai:<br>${new Date(j.tanggal_mulai).toLocaleTimeString('id-ID')}`:'-'}${j.tanggal_selesai?`<br>Selesai:<br>${new Date(j.tanggal_selesai).toLocaleTimeString('id-ID')}`:''}</td><td class="px-4 md:px-6 py-3 md:py-4 text-center flex justify-center gap-1 md:gap-2 flex-wrap">${j.status==='selesai'?`<button onclick="revisiJobdesk(${j.id})" class="text-orange-500 hover:text-orange-700 bg-orange-500/10 hover:bg-orange-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Revisi</button>`:''}<button onclick="editJobdesk(${j.id})" class="text-blue-500 hover:text-blue-700 bg-blue-500/10 hover:bg-blue-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Edit</button><button onclick="hapusJobdesk(${j.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button></td></tr>`;}).join('');
+  // Build query dengan filter tanggal
+  let query = _supabase.from('jobdesk').select('*, karyawan(nama, jabatan)').order('created_at', { ascending: false });
+  
+  // Apply filter tanggal
+  if (filterTanggalDari && filterTanggalSampai) {
+    const dariISO = new Date(filterTanggalDari).toISOString();
+    const sampaiISO = new Date(filterTanggalSampai + 'T23:59:59').toISOString();
+    query = query.gte('created_at', dariISO).lte('created_at', sampaiISO);
+  }
+  
+  const { data, error } = await query;
+  if (error) { console.error(error); return; }
+  
+  // Apply filter status
+  const f = filterJobdeskStatus === 'semua' ? data : (data || []).filter(j => j.status === filterJobdeskStatus);
+  
+  if (!f || f.length === 0) {
+    document.getElementById('tblJobdesk').innerHTML = `<tr><td colspan="6" class="px-6 py-8 md:py-10 text-center text-muted font-medium">Belum ada jobdesk.</td></tr>`;
+    return;
+  }
+  
+  document.getElementById('tblJobdesk').innerHTML = f.map(j => {
+    const bc = {
+      antrian: 'bg-yellow-500/20 text-yellow-500 border-yellow-500/30',
+      proses: 'bg-blue-500/20 text-blue-500 border-blue-500/30',
+      revisi: 'bg-orange-500/20 text-orange-500 border-orange-500/30',
+      selesai: 'bg-green-500/20 text-green-500 border-green-500/30'
+    }[j.status] || 'bg-slate-500/20 text-muted';
+    const ub = j.prioritas === 'urgent' ? `<span class="bg-red-500/20 text-red-500 border border-red-500/30 px-2 py-0.5 rounded text-[10px] font-bold ml-2">🔥 URGENT</span>` : '';
+    const tglDibuat = j.created_at ? new Date(j.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+    return `<tr class="hover:bg-slate-500/5"><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main text-xs md:text-sm">${j.karyawan?.nama || 'Unknown'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted text-xs md:text-sm flex items-center">${j.judul} ${ub}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted text-xs md:text-sm">${j.deadline || '-'}</td><td class="px-4 md:px-6 py-3 md:py-4"><span class="px-2 md:px-3 py-1 rounded-full text-xs font-semibold border ${bc}">${j.status}</span></td><td class="px-4 md:px-6 py-3 md:py-4 text-xs text-muted">${j.tanggal_mulai ? `Mulai:<br>${new Date(j.tanggal_mulai).toLocaleTimeString('id-ID')}` : '-'}${j.tanggal_selesai ? `<br>Selesai:<br>${new Date(j.tanggal_selesai).toLocaleTimeString('id-ID')}` : ''}</td><td class="px-4 md:px-6 py-3 md:py-4 text-center flex justify-center gap-1 md:gap-2 flex-wrap">${j.status === 'selesai' ? `<button onclick="revisiJobdesk(${j.id})" class="text-orange-500 hover:text-orange-700 bg-orange-500/10 hover:bg-orange-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Revisi</button>` : ''}<button onclick="editJobdesk(${j.id})" class="text-blue-500 hover:text-blue-700 bg-blue-500/10 hover:bg-blue-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Edit</button><button onclick="hapusJobdesk(${j.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button></td></tr>`;
+  }).join('');
 }
-function setFilterJobdesk(s){filterJobdeskStatus=s;['semua','antrian','proses','revisi','selesai'].forEach(x=>{const b=document.getElementById('fj-'+x);b.className=x===s?"flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold bg-blue-600 text-white shadow-sm":"flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold text-muted hover:text-main";});loadJobdesk();}
-async function revisiJobdesk(id){if(!confirm('Kembalikan jobdesk ini untuk direvisi?'))return;await _supabase.from('jobdesk').update({status:'revisi',tanggal_selesai:null}).eq('id',id);loadJobdesk();}
 
-let editJobdeskId=null;
-async function editJobdesk(id){
-  const {data}=await _supabase.from('jobdesk').select('*').eq('id',id).single();
-  if(!data)return alert('Jobdesk tidak ditemukan');
-  const {data:karyawan}=await _supabase.from('karyawan').select('id, nama').eq('status','aktif');
-  document.getElementById('inKaryawanId').innerHTML=karyawan.map(k=>`<option value="${k.id}" ${k.id===data.karyawan_id?'selected':''}>${k.nama}</option>`).join('');
-  document.getElementById('inJudul').value=data.judul||'';document.getElementById('inDeskripsi').value=data.deskripsi||'';document.getElementById('inDeadline').value=data.deadline||'';document.getElementById('inPrioritas').value=data.prioritas||'normal';
-  editJobdeskId=id;document.getElementById('titleModalJobdesk').textContent='✏️ Edit Jobdesk';
-  document.getElementById('modalJobdesk').classList.remove('hidden');document.getElementById('modalJobdesk').classList.add('flex');
+function setFilterJobdesk(s) {
+  filterJobdeskStatus = s;
+  ['semua','antrian','proses','revisi','selesai'].forEach(x => {
+    const b = document.getElementById('fj-'+x);
+    b.className = x === s ? "flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold bg-blue-600 text-white shadow-sm" : "flex-1 md:flex-none px-3 md:px-5 py-2 rounded-lg text-xs md:text-sm font-semibold text-muted hover:text-main";
+  });
+  updateFilterInfo();
+  loadJobdesk();
 }
-async function openModalJobdesk(){
-  const {data}=await _supabase.from('karyawan').select('id, nama').eq('status','aktif');
-  if(!data||data.length===0)return alert('Tambah karyawan dulu!');
-  document.getElementById('inKaryawanId').innerHTML=data.map(k=>`<option value="${k.id}">${k.nama}</option>`).join('');
-  document.getElementById('titleModalJobdesk').textContent='Buat Jobdesk Baru';editJobdeskId=null;
-  document.getElementById('inJudul').value='';document.getElementById('inDeskripsi').value='';document.getElementById('inDeadline').value='';document.getElementById('inPrioritas').value='normal';
-  document.getElementById('modalJobdesk').classList.remove('hidden');document.getElementById('modalJobdesk').classList.add('flex');
+
+async function revisiJobdesk(id) { if (!confirm('Kembalikan jobdesk ini untuk direvisi?')) return; await _supabase.from('jobdesk').update({ status: 'revisi', tanggal_selesai: null }).eq('id', id); loadJobdesk(); }
+
+let editJobdeskId = null;
+async function editJobdesk(id) {
+  const { data } = await _supabase.from('jobdesk').select('*').eq('id', id).single();
+  if (!data) return alert('Jobdesk tidak ditemukan');
+  const { data: karyawan } = await _supabase.from('karyawan').select('id, nama').eq('status', 'aktif');
+  document.getElementById('inKaryawanId').innerHTML = karyawan.map(k => `<option value="${k.id}" ${k.id === data.karyawan_id ? 'selected' : ''}>${k.nama}</option>`).join('');
+  document.getElementById('inJudul').value = data.judul || '';
+  document.getElementById('inDeskripsi').value = data.deskripsi || '';
+  document.getElementById('inDeadline').value = data.deadline || '';
+  document.getElementById('inPrioritas').value = data.prioritas || 'normal';
+  editJobdeskId = id;
+  document.getElementById('titleModalJobdesk').textContent = '✏️ Edit Jobdesk';
+  document.getElementById('modalJobdesk').classList.remove('hidden');
+  document.getElementById('modalJobdesk').classList.add('flex');
 }
-function closeModalJobdesk(){document.getElementById('modalJobdesk').classList.add('hidden');document.getElementById('modalJobdesk').classList.remove('flex');editJobdeskId=null;}
-async function simpanJobdesk(){
-  const karyawan_id=+document.getElementById('inKaryawanId').value,judul=document.getElementById('inJudul').value.trim();
-  if(!judul)return alert('Judul wajib diisi!');
-  const payload={karyawan_id,judul,deskripsi:document.getElementById('inDeskripsi').value.trim(),deadline:document.getElementById('inDeadline').value||null,prioritas:document.getElementById('inPrioritas').value};
+
+async function openModalJobdesk() {
+  const { data } = await _supabase.from('karyawan').select('id, nama').eq('status', 'aktif');
+  if (!data || data.length === 0) return alert('Tambah karyawan dulu!');
+  document.getElementById('inKaryawanId').innerHTML = data.map(k => `<option value="${k.id}">${k.nama}</option>`).join('');
+  document.getElementById('titleModalJobdesk').textContent = 'Buat Jobdesk Baru';
+  editJobdeskId = null;
+  document.getElementById('inJudul').value = '';
+  document.getElementById('inDeskripsi').value = '';
+  document.getElementById('inDeadline').value = '';
+  document.getElementById('inPrioritas').value = 'normal';
+  document.getElementById('modalJobdesk').classList.remove('hidden');
+  document.getElementById('modalJobdesk').classList.add('flex');
+}
+function closeModalJobdesk() { document.getElementById('modalJobdesk').classList.add('hidden'); document.getElementById('modalJobdesk').classList.remove('flex'); editJobdeskId = null; }
+
+async function simpanJobdesk() {
+  const karyawan_id = +document.getElementById('inKaryawanId').value, judul = document.getElementById('inJudul').value.trim();
+  if (!judul) return alert('Judul wajib diisi!');
+  const payload = { karyawan_id, judul, deskripsi: document.getElementById('inDeskripsi').value.trim(), deadline: document.getElementById('inDeadline').value || null, prioritas: document.getElementById('inPrioritas').value };
   let error;
-  if(editJobdeskId){const res=await _supabase.from('jobdesk').update(payload).eq('id',editJobdeskId);error=res.error;if(!error)alert('✅ Jobdesk diupdate!');}
-  else{payload.status='antrian';const res=await _supabase.from('jobdesk').insert([payload]);error=res.error;if(!error)alert('✅ Jobdesk ditambahkan!');}
-  if(error)return alert('Gagal: '+error.message);closeModalJobdesk();loadJobdesk();
+  if (editJobdeskId) { const res = await _supabase.from('jobdesk').update(payload).eq('id', editJobdeskId); error = res.error; if (!error) alert('✅ Jobdesk diupdate!'); }
+  else { payload.status = 'antrian'; const res = await _supabase.from('jobdesk').insert([payload]); error = res.error; if (!error) alert('✅ Jobdesk ditambahkan!'); }
+  if (error) return alert('Gagal: ' + error.message);
+  closeModalJobdesk();
+  loadJobdesk();
 }
-async function hapusJobdesk(id){if(!confirm('Yakin hapus jobdesk?'))return;await _supabase.from('jobdesk').delete().eq('id',id);loadJobdesk();}
+async function hapusJobdesk(id) { if (!confirm('Yakin hapus jobdesk?')) return; await _supabase.from('jobdesk').delete().eq('id', id); loadJobdesk(); }
 
-// PENGUMUMAN
-async function loadPengumuman(){
-  const {data}=await _supabase.from('pengumuman').select('*').order('created_at',{ascending:false});
-  const list=data||[];
-  if(list.length===0){document.getElementById('tblPengumuman').innerHTML=`<tr><td colspan="5" class="px-6 py-8 md:py-10 text-center text-muted font-medium">Belum ada pengumuman.</td></tr>`;return;}
-  document.getElementById('tblPengumuman').innerHTML=list.map(p=>{
-    const tipeBadge={info:'bg-blue-500/20 text-blue-500 border-blue-500/30',warning:'bg-yellow-500/20 text-yellow-500 border-yellow-500/30',urgent:'bg-red-500/20 text-red-500 border-red-500/30'}[p.tipe]||'bg-slate-500/20 text-muted';
-    const tipeLabel={info:'ℹ️ Info',warning:'⚠️ Warning',urgent:'🚨 Urgent'}[p.tipe]||p.tipe;
-    const waktu=new Date(p.created_at).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+async function loadPengumuman() {
+  const { data } = await _supabase.from('pengumuman').select('*').order('created_at', { ascending: false });
+  const list = data || [];
+  if (list.length === 0) { document.getElementById('tblPengumuman').innerHTML = `<tr><td colspan="5" class="px-6 py-8 md:py-10 text-center text-muted font-medium">Belum ada pengumuman.</td></tr>`; return; }
+  document.getElementById('tblPengumuman').innerHTML = list.map(p => {
+    const tipeBadge = { info: 'bg-blue-500/20 text-blue-500 border-blue-500/30', warning: 'bg-yellow-500/20 text-yellow-500 border-yellow-500/30', urgent: 'bg-red-500/20 text-red-500 border-red-500/30' }[p.tipe] || 'bg-slate-500/20 text-muted';
+    const tipeLabel = { info: 'ℹ️ Info', warning: '⚠️ Warning', urgent: '🚨 Urgent' }[p.tipe] || p.tipe;
+    const waktu = new Date(p.created_at).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     return `<tr class="hover:bg-slate-500/5"><td class="px-4 md:px-6 py-3 md:py-4 text-xs text-muted whitespace-nowrap">${waktu}</td><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main">${p.judul}</td><td class="px-4 md:px-6 py-3 md:py-4"><span class="px-2 md:px-3 py-1 rounded-full text-xs font-semibold border ${tipeBadge}">${tipeLabel}</span></td><td class="px-4 md:px-6 py-3 md:py-4 text-muted max-w-xs truncate">${p.isi}</td><td class="px-4 md:px-6 py-3 md:py-4 text-center"><button onclick="hapusPengumuman(${p.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button></td></tr>`;
   }).join('');
 }
-function openModalPengumuman(){document.getElementById('inJudulPengumuman').value='';document.getElementById('inIsiPengumuman').value='';document.getElementById('inTipePengumuman').value='info';document.getElementById('modalPengumuman').classList.remove('hidden');document.getElementById('modalPengumuman').classList.add('flex');}
-function closeModalPengumuman(){document.getElementById('modalPengumuman').classList.add('hidden');document.getElementById('modalPengumuman').classList.remove('flex');}
-async function simpanPengumuman(){
-  const judul=document.getElementById('inJudulPengumuman').value.trim(),isi=document.getElementById('inIsiPengumuman').value.trim(),tipe=document.getElementById('inTipePengumuman').value;
-  if(!judul||!isi)return alert('Judul dan isi wajib diisi!');
-  const {error}=await _supabase.from('pengumuman').insert([{judul,isi,tipe,dibuat_oleh:session.nama}]);
-  if(error)return alert('Gagal: '+error.message);alert('📢 Pengumuman terkirim!');closeModalPengumuman();loadPengumuman();
+function openModalPengumuman() { document.getElementById('inJudulPengumuman').value = ''; document.getElementById('inIsiPengumuman').value = ''; document.getElementById('inTipePengumuman').value = 'info'; document.getElementById('modalPengumuman').classList.remove('hidden'); document.getElementById('modalPengumuman').classList.add('flex'); }
+function closeModalPengumuman() { document.getElementById('modalPengumuman').classList.add('hidden'); document.getElementById('modalPengumuman').classList.remove('flex'); }
+async function simpanPengumuman() {
+  const judul = document.getElementById('inJudulPengumuman').value.trim(), isi = document.getElementById('inIsiPengumuman').value.trim(), tipe = document.getElementById('inTipePengumuman').value;
+  if (!judul || !isi) return alert('Judul dan isi wajib diisi!');
+  const { error } = await _supabase.from('pengumuman').insert([{ judul, isi, tipe, dibuat_oleh: session.nama }]);
+  if (error) return alert('Gagal: ' + error.message);
+  alert('📢 Pengumuman terkirim!');
+  closeModalPengumuman();
+  loadPengumuman();
 }
-async function hapusPengumuman(id){if(!confirm('Yakin hapus pengumuman?'))return;await _supabase.from('pengumuman').delete().eq('id',id);loadPengumuman();}
+async function hapusPengumuman(id) { if (!confirm('Yakin hapus pengumuman?')) return; await _supabase.from('pengumuman').delete().eq('id', id); loadPengumuman(); }
 
-// IZIN & OFF DAY
-async function loadIzin(){
-  const d=document.getElementById('filterIzinDari').value||'2000-01-01',s=document.getElementById('filterIzinSampai').value||'2100-01-01';
-  const {data}=await _supabase.from('log_izin').select('*, karyawan(nama)').gte('tanggal',d).lte('tanggal',s).order('tanggal',{ascending:false});
-  const list=data||[];
-  if(list.length===0){document.getElementById('tblIzin').innerHTML=`<tr><td colspan="5" class="px-6 py-8 md:py-10 text-center text-muted font-medium">Belum ada data izin.</td></tr>`;return;}
-  document.getElementById('tblIzin').innerHTML=list.map(p=>{
-    const tipeBadge=p.tipe==='off_day'?'bg-purple-500/20 text-purple-500 border-purple-500/30':'bg-orange-500/20 text-orange-500 border-orange-500/30';
-    const tipeLabel=p.tipe==='off_day'?'🏖️ Off Day':'📝 Izin';
-    return `<tr class="hover:bg-slate-500/5"><td class="px-4 md:px-6 py-3 md:py-4 text-xs text-muted whitespace-nowrap">${p.tanggal}</td><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main">${p.karyawan?.nama||'Unknown'}</td><td class="px-4 md:px-6 py-3 md:py-4"><span class="px-2 md:px-3 py-1 rounded-full text-xs font-semibold border ${tipeBadge}">${tipeLabel}</span></td><td class="px-4 md:px-6 py-3 md:py-4 text-muted">${p.keterangan||'-'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-center"><button onclick="hapusIzin(${p.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button></td></tr>`;
+async function loadIzin() {
+  const d = document.getElementById('filterIzinDari').value || '2000-01-01', s = document.getElementById('filterIzinSampai').value || '2100-01-01';
+  const { data } = await _supabase.from('log_izin').select('*, karyawan(nama)').gte('tanggal', d).lte('tanggal', s).order('tanggal', { ascending: false });
+  const list = data || [];
+  if (list.length === 0) { document.getElementById('tblIzin').innerHTML = `<tr><td colspan="5" class="px-6 py-8 md:py-10 text-center text-muted font-medium">Belum ada data izin.</td></tr>`; return; }
+  document.getElementById('tblIzin').innerHTML = list.map(p => {
+    const tipeBadge = p.tipe === 'off_day' ? 'bg-purple-500/20 text-purple-500 border-purple-500/30' : 'bg-orange-500/20 text-orange-500 border-orange-500/30';
+    const tipeLabel = p.tipe === 'off_day' ? '🏖️ Off Day' : '📝 Izin';
+    return `<tr class="hover:bg-slate-500/5"><td class="px-4 md:px-6 py-3 md:py-4 text-xs text-muted whitespace-nowrap">${p.tanggal}</td><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main">${p.karyawan?.nama || 'Unknown'}</td><td class="px-4 md:px-6 py-3 md:py-4"><span class="px-2 md:px-3 py-1 rounded-full text-xs font-semibold border ${tipeBadge}">${tipeLabel}</span></td><td class="px-4 md:px-6 py-3 md:py-4 text-muted">${p.keterangan || '-'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-center"><button onclick="hapusIzin(${p.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button></td></tr>`;
   }).join('');
 }
-async function hapusIzin(id){if(!confirm('Yakin hapus data izin ini?'))return;await _supabase.from('log_izin').delete().eq('id',id);loadIzin();}
+async function hapusIzin(id) { if (!confirm('Yakin hapus data izin ini?')) return; await _supabase.from('log_izin').delete().eq('id', id); loadIzin(); }
 
-function logout(){localStorage.removeItem('session');location.href='../index.html';}
+function logout() { localStorage.removeItem('session'); location.href = '../index.html'; }
 loadStatistik();
 </script>
 
