@@ -31,6 +31,8 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   .modal-mobile{width:100%!important;max-width:100%!important;height:100vh!important;max-height:100vh!important;border-radius:0!important}
   .modal-mobile-inner{padding:1rem!important;overflow-y:auto}
 }
+.clickable-link { cursor: pointer; transition: all 0.2s; }
+.clickable-link:hover { text-decoration: underline; color: #3b82f6; }
 </style>
 </head>
 <body class="bg-main text-main min-h-screen">
@@ -103,7 +105,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
         <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color"><p class="text-xs md:text-sm font-medium text-muted mb-1">Sudah Pulang</p><h3 id="statPulang" class="text-2xl md:text-4xl font-extrabold text-indigo-600">0</h3></div>
       </div>
 
-      <!-- GRAFIK LINGKARAN JOBDESK HARI INI -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8">
         <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color">
           <h3 class="font-bold text-base md:text-lg text-main mb-4">📊 Progress Jobdesk <span class="text-xs text-muted font-normal" id="chartTanggalLabel">(Hari Ini)</span></h3>
@@ -115,36 +116,17 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
             </div>
           </div>
         </div>
-        
         <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color md:col-span-2">
           <h3 class="font-bold text-base md:text-lg text-main mb-4">📋 Ringkasan Jobdesk <span class="text-xs text-muted font-normal" id="chartTanggalLabel2">(Hari Ini)</span></h3>
           <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-            <div class="bg-slate-500/5 rounded-xl p-3 text-center">
-              <p class="text-xs text-muted mb-1">Total</p>
-              <p id="chartTotal" class="text-2xl font-extrabold text-main">0</p>
-            </div>
-            <div class="bg-yellow-500/10 rounded-xl p-3 text-center">
-              <p class="text-xs text-yellow-600 mb-1">Antrian</p>
-              <p id="chartAntrian" class="text-2xl font-extrabold text-yellow-600">0</p>
-            </div>
-            <div class="bg-blue-500/10 rounded-xl p-3 text-center">
-              <p class="text-xs text-blue-600 mb-1">Proses</p>
-              <p id="chartProses" class="text-2xl font-extrabold text-blue-600">0</p>
-            </div>
-            <div class="bg-orange-500/10 rounded-xl p-3 text-center">
-              <p class="text-xs text-orange-600 mb-1">Revisi</p>
-              <p id="chartRevisi" class="text-2xl font-extrabold text-orange-600">0</p>
-            </div>
-            <div class="bg-green-500/10 rounded-xl p-3 text-center">
-              <p class="text-xs text-green-600 mb-1">Selesai</p>
-              <p id="chartSelesai" class="text-2xl font-extrabold text-green-600">0</p>
-            </div>
+            <div class="bg-slate-500/5 rounded-xl p-3 text-center"><p class="text-xs text-muted mb-1">Total</p><p id="chartTotal" class="text-2xl font-extrabold text-main">0</p></div>
+            <div class="bg-yellow-500/10 rounded-xl p-3 text-center"><p class="text-xs text-yellow-600 mb-1">Antrian</p><p id="chartAntrian" class="text-2xl font-extrabold text-yellow-600">0</p></div>
+            <div class="bg-blue-500/10 rounded-xl p-3 text-center"><p class="text-xs text-blue-600 mb-1">Proses</p><p id="chartProses" class="text-2xl font-extrabold text-blue-600">0</p></div>
+            <div class="bg-orange-500/10 rounded-xl p-3 text-center"><p class="text-xs text-orange-600 mb-1">Revisi</p><p id="chartRevisi" class="text-2xl font-extrabold text-orange-600">0</p></div>
+            <div class="bg-green-500/10 rounded-xl p-3 text-center"><p class="text-xs text-green-600 mb-1">Selesai</p><p id="chartSelesai" class="text-2xl font-extrabold text-green-600">0</p></div>
           </div>
           <div class="mt-4 p-3 bg-blue-500/5 rounded-xl border border-blue-500/20">
-            <p class="text-xs text-main">
-              <span class="font-bold">💡 Info:</span> 
-              <span id="chartInfo">Memuat data...</span>
-            </p>
+            <p class="text-xs text-main"><span class="font-bold">💡 Info:</span> <span id="chartInfo">Memuat data...</span></p>
           </div>
         </div>
       </div>
@@ -205,14 +187,8 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
             </div>
           </div>
           <div id="customDateRange" class="hidden flex-col md:flex-row gap-2 flex-1">
-            <div class="flex-1">
-              <label class="text-xs md:text-sm font-medium text-muted mb-1 block">Dari</label>
-              <input type="date" id="filterTanggalDari" onchange="applyTanggalFilter()" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm outline-none">
-            </div>
-            <div class="flex-1">
-              <label class="text-xs md:text-sm font-medium text-muted mb-1 block">Sampai</label>
-              <input type="date" id="filterTanggalSampai" onchange="applyTanggalFilter()" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm outline-none">
-            </div>
+            <div class="flex-1"><label class="text-xs md:text-sm font-medium text-muted mb-1 block">Dari</label><input type="date" id="filterTanggalDari" onchange="applyTanggalFilter()" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm outline-none"></div>
+            <div class="flex-1"><label class="text-xs md:text-sm font-medium text-muted mb-1 block">Sampai</label><input type="date" id="filterTanggalSampai" onchange="applyTanggalFilter()" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm outline-none"></div>
           </div>
         </div>
         <div id="aktifFilterInfo" class="mt-3 text-xs text-muted hidden">
@@ -221,7 +197,23 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
         </div>
       </div>
 
-      <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm min-w-[800px]"><thead class="bg-slate-500/10 text-muted font-medium border-b border-color"><tr><th class="px-4 md:px-6 py-3 md:py-4">Karyawan</th><th class="px-4 md:px-6 py-3 md:py-4">Judul</th><th class="px-4 md:px-6 py-3 md:py-4">Deadline</th><th class="px-4 md:px-6 py-3 md:py-4">Status</th><th class="px-4 md:px-6 py-3 md:py-4">Waktu</th><th class="px-4 md:px-6 py-3 md:py-4 text-center">Aksi</th></tr></thead><tbody id="tblJobdesk" class="divide-y divide-color"></tbody></table></div></div>
+      <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color overflow-hidden">
+        <div class="table-scroll">
+          <table class="w-full text-left text-sm min-w-[800px]">
+            <thead class="bg-slate-500/10 text-muted font-medium border-b border-color">
+              <tr>
+                <th class="px-4 md:px-6 py-3 md:py-4">Karyawan</th>
+                <th class="px-4 md:px-6 py-3 md:py-4">Judul</th>
+                <th class="px-4 md:px-6 py-3 md:py-4">Deadline</th>
+                <th class="px-4 md:px-6 py-3 md:py-4">Status</th>
+                <th class="px-4 md:px-6 py-3 md:py-4">Dibuat Oleh</th>
+                <th class="px-4 md:px-6 py-3 md:py-4 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tblJobdesk" class="divide-y divide-color"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <section id="page-pengumuman" class="hidden animate-fade-in">
@@ -246,6 +238,29 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
     </section>
   </div>
 </main>
+
+<!-- MODAL DETAIL JOBDESK (BARU!) -->
+<div id="modalDetailJobdesk" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[600px] modal-mobile">
+    <div class="modal-mobile-inner p-6 md:p-8">
+      <div class="flex justify-between items-start mb-6">
+        <div>
+          <h3 class="font-bold text-xl md:text-2xl text-main">📋 Detail Jobdesk</h3>
+          <p class="text-xs text-muted mt-1">Informasi lengkap tugas ini</p>
+        </div>
+        <button onclick="closeModalDetailJobdesk()" class="md:hidden text-main text-2xl">✕</button>
+      </div>
+      
+      <div class="space-y-4" id="detailJobdeskContent">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+      
+      <div class="flex justify-end gap-2 mt-6">
+        <button onclick="closeModalDetailJobdesk()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main font-semibold text-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- MODAL KARYAWAN -->
 <div id="modalKaryawan" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-2 md:p-4">
@@ -350,18 +365,24 @@ function getLocalDate(date = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
-// Konversi tanggal lokal WIB ke range UTC yang bener
-// Contoh: "2026-12-07" WIB → "2026-12-06T17:00:00.000Z" sampai "2026-12-07T16:59:59.999Z"
 function localDateToUTCRange(localDateStr) {
   const start = new Date(localDateStr + 'T00:00:00+07:00').toISOString();
   const end = new Date(localDateStr + 'T23:59:59+07:00').toISOString();
   return { start, end };
 }
 
-// Format tanggal untuk display
 function formatTanggalIndo(dateStr) {
   const date = new Date(dateStr + 'T00:00:00+07:00');
   return date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function formatDateTimeIndo(isoStr) {
+  if (!isoStr) return '-';
+  const date = new Date(isoStr);
+  return date.toLocaleString('id-ID', { 
+    day: '2-digit', month: 'short', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
 }
 
 // ==========================================
@@ -379,7 +400,7 @@ function toggleSidebar(){document.getElementById('sidebarMobile').classList.togg
 // NAVIGASI
 // ==========================================
 let filterJobdeskStatus='semua';
-let filterTanggalMode='today'; // DEFAULT: Hari Ini (bukan 'all')
+let filterTanggalMode='today';
 let filterTanggalDari=null;
 let filterTanggalSampai=null;
 
@@ -411,27 +432,18 @@ async function loadStatistik(){
 }
 
 // ==========================================
-// GRAFIK LINGKARAN JOBDESK PER HARI (FIXED!)
+// GRAFIK LINGKARAN JOBDESK PER HARI
 // ==========================================
 let jobdeskChart = null;
 
 async function loadJobdeskChart() {
-  // Chart selalu tampilkan data HARI INI (WIB)
   const todayLocal = getLocalDate();
   const { start: startUTC, end: endUTC } = localDateToUTCRange(todayLocal);
-  
-  // Update label tanggal
   const todayFormatted = formatTanggalIndo(todayLocal);
   document.getElementById('chartTanggalLabel').textContent = `(${todayFormatted})`;
   document.getElementById('chartTanggalLabel2').textContent = `(${todayFormatted})`;
   
-  // Ambil jobdesk HARI INI aja (pakai range UTC yang bener)
-  const { data, error } = await _supabase
-    .from('jobdesk')
-    .select('status')
-    .gte('created_at', startUTC)
-    .lte('created_at', endUTC);
-  
+  const { data, error } = await _supabase.from('jobdesk').select('status').gte('created_at', startUTC).lte('created_at', endUTC);
   if (error) { console.error(error); return; }
   
   const list = data || [];
@@ -440,7 +452,6 @@ async function loadJobdeskChart() {
   const proses = list.filter(j => j.status === 'proses').length;
   const revisi = list.filter(j => j.status === 'revisi').length;
   const selesai = list.filter(j => j.status === 'selesai').length;
-  
   const persentase = total > 0 ? Math.round((selesai / total) * 100) : 0;
   
   document.getElementById('chartTotal').textContent = total;
@@ -474,26 +485,14 @@ async function loadJobdeskChart() {
       }]
     },
     options: {
-      responsive: true,
-      maintainAspectRatio: true,
-      cutout: '70%',
+      responsive: true, maintainAspectRatio: true, cutout: '70%',
       plugins: {
-        legend: {
-          position: 'bottom',
-          labels: { color: textColor, padding: 15, usePointStyle: true, pointStyle: 'circle', font: { size: 11, family: 'Inter' } }
-        },
+        legend: { position: 'bottom', labels: { color: textColor, padding: 15, usePointStyle: true, pointStyle: 'circle', font: { size: 11, family: 'Inter' } } },
         tooltip: {
           backgroundColor: isDark ? '#1e293b' : '#ffffff',
           titleColor: textColor, bodyColor: textColor,
           borderColor: isDark ? '#334155' : '#e2e8f0', borderWidth: 1, padding: 10,
-          callbacks: {
-            label: function(context) {
-              const label = context.label || '';
-              const value = context.parsed || 0;
-              const pct = total > 0 ? Math.round((value / total) * 100) : 0;
-              return `${label}: ${value} (${pct}%)`;
-            }
-          }
+          callbacks: { label: function(context) { const label = context.label || ''; const value = context.parsed || 0; const pct = total > 0 ? Math.round((value / total) * 100) : 0; return `${label}: ${value} (${pct}%)`; } }
         }
       },
       animation: { animateScale: true, animateRotate: true, duration: 1000 }
@@ -529,7 +528,109 @@ function closeModalEditPin(){document.getElementById('modalEditPin').classList.a
 async function simpanPinBaru(){const pinBaru=document.getElementById('inPinBaru').value.trim();if(!pinBaru)return alert('PIN baru wajib diisi!');const {error}=await _supabase.from('karyawan').update({pin:pinBaru}).eq('id',editPinKaryawanId);if(error)return alert('Gagal: '+error.message);alert('✅ PIN berhasil diubah!');closeModalEditPin();loadKaryawan();}
 
 // ==========================================
-// FILTER TANGGAL (FIXED: WIB → UTC)
+// MODAL DETAIL JOBDESK (BARU!)
+// ==========================================
+async function openDetailJobdesk(id) {
+  const { data, error } = await _supabase.from('jobdesk').select('*, karyawan(nama, jabatan)').eq('id', id).single();
+  if (error || !data) return alert('Jobdesk tidak ditemukan');
+  
+  const createdTime = formatDateTimeIndo(data.created_at);
+  const updatedTime = data.updated_at ? formatDateTimeIndo(data.updated_at) : 'Belum ada perubahan';
+  const createdBy = data.created_by_admin || 'Unknown';
+  const updatedBy = data.updated_by_admin || '-';
+  
+  const statusBadge = {
+    antrian: 'bg-yellow-500/20 text-yellow-500 border-yellow-500/30',
+    proses: 'bg-blue-500/20 text-blue-500 border-blue-500/30',
+    revisi: 'bg-orange-500/20 text-orange-500 border-orange-500/30',
+    selesai: 'bg-green-500/20 text-green-500 border-green-500/30'
+  }[data.status] || 'bg-slate-500/20 text-muted';
+  
+  const urgentBadge = data.prioritas === 'urgent' 
+    ? '<span class="bg-red-500 text-white px-3 py-1 rounded-full text-xs font-bold">🔥 URGENT</span>' 
+    : '<span class="bg-slate-500/20 text-muted px-3 py-1 rounded-full text-xs">Normal</span>';
+  
+  const mulaiWaktu = data.tanggal_mulai ? formatDateTimeIndo(data.tanggal_mulai) : '-';
+  const selesaiWaktu = data.tanggal_selesai ? formatDateTimeIndo(data.tanggal_selesai) : '-';
+  
+  document.getElementById('detailJobdeskContent').innerHTML = `
+    <div class="bg-slate-500/5 rounded-xl p-4 border border-color">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="px-3 py-1 rounded-full text-xs font-bold border ${statusBadge}">${data.status.toUpperCase()}</span>
+        ${urgentBadge}
+        ${data.deadline ? `<span class="text-xs font-medium text-red-500 bg-red-500/10 px-3 py-1 rounded-full border border-red-500/20">⏰ Deadline: ${data.deadline}</span>` : ''}
+      </div>
+      <h2 class="font-bold text-xl text-main mb-2">${data.judul}</h2>
+      <div class="text-sm text-muted">
+        <p><span class="font-semibold">👤 Karyawan:</span> ${data.karyawan?.nama || 'Unknown'} (${data.karyawan?.jabatan || '-'})</p>
+      </div>
+    </div>
+    
+    <div class="bg-slate-500/5 rounded-xl p-4 border border-color">
+      <h4 class="font-semibold text-sm text-main mb-2">📝 Detail Pekerjaan</h4>
+      <div class="bg-card rounded-lg p-3 border border-color text-sm text-main whitespace-pre-wrap leading-relaxed font-mono">
+        ${data.deskripsi || 'Tidak ada deskripsi'}
+      </div>
+    </div>
+    
+    <div class="grid grid-cols-2 gap-3">
+      <div class="bg-blue-500/5 rounded-xl p-3 border border-blue-500/20">
+        <p class="text-xs text-muted mb-1">⏱️ Mulai Dikerjakan</p>
+        <p class="text-sm font-semibold text-main">${mulaiWaktu}</p>
+      </div>
+      <div class="bg-green-500/5 rounded-xl p-3 border border-green-500/20">
+        <p class="text-xs text-muted mb-1">✅ Selesai</p>
+        <p class="text-sm font-semibold text-main">${selesaiWaktu}</p>
+      </div>
+    </div>
+    
+    <div class="bg-slate-500/5 rounded-xl p-4 border border-color">
+      <h4 class="font-semibold text-sm text-main mb-3">📊 Riwayat Perubahan</h4>
+      <div class="space-y-3">
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center shrink-0">
+            <span class="text-sm">📝</span>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-semibold text-main">Dibuat oleh <span class="text-blue-500">${createdBy}</span></p>
+            <p class="text-xs text-muted">${createdTime}</p>
+          </div>
+        </div>
+        ${data.updated_at ? `
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-orange-500/20 flex items-center justify-center shrink-0">
+            <span class="text-sm">✏️</span>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm font-semibold text-main">Terakhir diubah oleh <span class="text-orange-500">${updatedBy}</span></p>
+            <p class="text-xs text-muted">${updatedTime}</p>
+          </div>
+        </div>
+        ` : `
+        <div class="flex items-start gap-3 opacity-50">
+          <div class="w-8 h-8 rounded-full bg-slate-500/20 flex items-center justify-center shrink-0">
+            <span class="text-sm">✏️</span>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm text-muted">Belum ada perubahan</p>
+          </div>
+        </div>
+        `}
+      </div>
+    </div>
+  `;
+  
+  document.getElementById('modalDetailJobdesk').classList.remove('hidden');
+  document.getElementById('modalDetailJobdesk').classList.add('flex');
+}
+
+function closeModalDetailJobdesk() {
+  document.getElementById('modalDetailJobdesk').classList.add('hidden');
+  document.getElementById('modalDetailJobdesk').classList.remove('flex');
+}
+
+// ==========================================
+// FILTER TANGGAL
 // ==========================================
 function setFilterTanggal(mode) {
   filterTanggalMode = mode;
@@ -612,13 +713,12 @@ function updateFilterInfo() {
 }
 
 // ==========================================
-// JOBDESK (FIXED: WIB → UTC)
+// JOBDESK (DENGAN TRACKING ADMIN)
 // ==========================================
 async function loadJobdesk(){
   let query = _supabase.from('jobdesk').select('*, karyawan(nama, jabatan)').order('created_at', { ascending: false });
   
   if (filterTanggalDari && filterTanggalSampai) {
-    // Konversi tanggal lokal WIB ke range UTC
     const { start: dariUTC } = localDateToUTCRange(filterTanggalDari);
     const { end: sampaiUTC } = localDateToUTCRange(filterTanggalSampai);
     query = query.gte('created_at', dariUTC).lte('created_at', sampaiUTC);
@@ -642,7 +742,30 @@ async function loadJobdesk(){
       selesai: 'bg-green-500/20 text-green-500 border-green-500/30'
     }[j.status] || 'bg-slate-500/20 text-muted';
     const ub = j.prioritas === 'urgent' ? `<span class="bg-red-500/20 text-red-500 border border-red-500/30 px-2 py-0.5 rounded text-[10px] font-bold ml-2">🔥 URGENT</span>` : '';
-    return `<tr class="hover:bg-slate-500/5"><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main text-xs md:text-sm">${j.karyawan?.nama || 'Unknown'}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted text-xs md:text-sm flex items-center">${j.judul} ${ub}</td><td class="px-4 md:px-6 py-3 md:py-4 text-muted text-xs md:text-sm">${j.deadline || '-'}</td><td class="px-4 md:px-6 py-3 md:py-4"><span class="px-2 md:px-3 py-1 rounded-full text-xs font-semibold border ${bc}">${j.status}</span></td><td class="px-4 md:px-6 py-3 md:py-4 text-xs text-muted">${j.tanggal_mulai ? `Mulai:<br>${new Date(j.tanggal_mulai).toLocaleTimeString('id-ID')}` : '-'}${j.tanggal_selesai ? `<br>Selesai:<br>${new Date(j.tanggal_selesai).toLocaleTimeString('id-ID')}` : ''}</td><td class="px-4 md:px-6 py-3 md:py-4 text-center flex justify-center gap-1 md:gap-2 flex-wrap">${j.status === 'selesai' ? `<button onclick="revisiJobdesk(${j.id})" class="text-orange-500 hover:text-orange-700 bg-orange-500/10 hover:bg-orange-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Revisi</button>` : ''}<button onclick="editJobdesk(${j.id})" class="text-blue-500 hover:text-blue-700 bg-blue-500/10 hover:bg-blue-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Edit</button><button onclick="hapusJobdesk(${j.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button></td></tr>`;
+    const createdBy = j.created_by_admin || 'Unknown';
+    
+    // Nama & Judul bisa diklik → buka detail
+    const namaKaryawan = j.karyawan?.nama || 'Unknown';
+    const judulJobdesk = j.judul || '-';
+    
+    return `<tr class="hover:bg-slate-500/5">
+      <td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main text-xs md:text-sm clickable-link" onclick="openDetailJobdesk(${j.id})" title="Klik untuk lihat detail">${namaKaryawan}</td>
+      <td class="px-4 md:px-6 py-3 md:py-4 text-muted text-xs md:text-sm flex items-center">
+        <span class="clickable-link" onclick="openDetailJobdesk(${j.id})" title="Klik untuk lihat detail">${judulJobdesk}</span> ${ub}
+      </td>
+      <td class="px-4 md:px-6 py-3 md:py-4 text-muted text-xs md:text-sm">${j.deadline || '-'}</td>
+      <td class="px-4 md:px-6 py-3 md:py-4"><span class="px-2 md:px-3 py-1 rounded-full text-xs font-semibold border ${bc}">${j.status}</span></td>
+      <td class="px-4 md:px-6 py-3 md:py-4 text-xs text-muted">
+        <div class="flex items-center gap-1">
+          <span class="text-blue-500 font-medium">👤 ${createdBy}</span>
+        </div>
+      </td>
+      <td class="px-4 md:px-6 py-3 md:py-4 text-center flex justify-center gap-1 md:gap-2 flex-wrap">
+        ${j.status === 'selesai' ? `<button onclick="revisiJobdesk(${j.id})" class="text-orange-500 hover:text-orange-700 bg-orange-500/10 hover:bg-orange-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Revisi</button>` : ''}
+        <button onclick="editJobdesk(${j.id})" class="text-blue-500 hover:text-blue-700 bg-blue-500/10 hover:bg-blue-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Edit</button>
+        <button onclick="hapusJobdesk(${j.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button>
+      </td>
+    </tr>`;
   }).join('');
 }
 
@@ -656,7 +779,16 @@ function setFilterJobdesk(s) {
   loadJobdesk();
 }
 
-async function revisiJobdesk(id) { if (!confirm('Kembalikan jobdesk ini untuk direvisi?')) return; await _supabase.from('jobdesk').update({ status: 'revisi', tanggal_selesai: null }).eq('id', id); loadJobdesk(); }
+async function revisiJobdesk(id) { 
+  if (!confirm('Kembalikan jobdesk ini untuk direvisi?')) return; 
+  await _supabase.from('jobdesk').update({ 
+    status: 'revisi', 
+    tanggal_selesai: null,
+    updated_by_admin: session.nama,
+    updated_at: new Date().toISOString()
+  }).eq('id', id); 
+  loadJobdesk(); 
+}
 
 let editJobdeskId = null;
 async function editJobdesk(id) {
@@ -692,16 +824,49 @@ function closeModalJobdesk() { document.getElementById('modalJobdesk').classList
 async function simpanJobdesk() {
   const karyawan_id = +document.getElementById('inKaryawanId').value, judul = document.getElementById('inJudul').value.trim();
   if (!judul) return alert('Judul wajib diisi!');
-  const payload = { karyawan_id, judul, deskripsi: document.getElementById('inDeskripsi').value.trim(), deadline: document.getElementById('inDeadline').value || null, prioritas: document.getElementById('inPrioritas').value };
+  const payload = { 
+    karyawan_id, 
+    judul, 
+    deskripsi: document.getElementById('inDeskripsi').value.trim(), 
+    deadline: document.getElementById('inDeadline').value || null, 
+    prioritas: document.getElementById('inPrioritas').value,
+    created_by_admin: session.nama // TRACKING: siapa yang bikin
+  };
   let error;
-  if (editJobdeskId) { const res = await _supabase.from('jobdesk').update(payload).eq('id', editJobdeskId); error = res.error; if (!error) alert('✅ Jobdesk diupdate!'); }
-  else { payload.status = 'antrian'; const res = await _supabase.from('jobdesk').insert([payload]); error = res.error; if (!error) alert('✅ Jobdesk ditambahkan!'); }
+  if (editJobdeskId) { 
+    // UPDATE - catat siapa yang edit
+    payload.updated_by_admin = session.nama;
+    payload.updated_at = new Date().toISOString();
+    const res = await _supabase.from('jobdesk').update(payload).eq('id', editJobdeskId); 
+    error = res.error; 
+    if (!error) alert('✅ Jobdesk diupdate!'); 
+  } else { 
+    payload.status = 'antrian'; 
+    const res = await _supabase.from('jobdesk').insert([payload]); 
+    error = res.error; 
+    if (!error) alert('✅ Jobdesk ditambahkan!'); 
+  }
   if (error) return alert('Gagal: ' + error.message);
   closeModalJobdesk();
   loadJobdesk();
   loadJobdeskChart();
 }
-async function hapusJobdesk(id) { if (!confirm('Yakin hapus jobdesk?')) return; await _supabase.from('jobdesk').delete().eq('id', id); loadJobdesk(); loadJobdeskChart(); }
+
+async function hapusJobdesk(id) { 
+  if (!confirm('Yakin hapus jobdesk ini? Tindakan ini akan dicatat.')) return; 
+  
+  // Catat siapa yang hapus sebelum delete
+  const { data } = await _supabase.from('jobdesk').select('judul').eq('id', id).single();
+  
+  await _supabase.from('jobdesk').update({
+    updated_by_admin: session.nama + ' (HAPUS)',
+    updated_at: new Date().toISOString()
+  }).eq('id', id);
+  
+  await _supabase.from('jobdesk').delete().eq('id', id); 
+  loadJobdesk(); 
+  loadJobdeskChart(); 
+}
 
 // ==========================================
 // PENGUMUMAN
