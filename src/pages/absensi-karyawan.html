@@ -32,9 +32,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 @media (max-width: 768px) {
   .desktop-only { display: none !important; }
 }
-
-/* FIX: Modal z-index lebih tinggi */
-.modal-highest { z-index: 100 !important; }
 </style>
 </head>
 <body class="bg-main text-main min-h-screen">
@@ -114,9 +111,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 md:mb-6 gap-3 md:gap-4">
       <div class="flex items-center gap-3 flex-wrap">
         <h2 class="font-bold text-lg md:text-xl text-main">📋 Jobdesk Saya</h2>
-        <button onclick="openModalJobdeskSendiri()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-semibold shadow-sm transition-all flex items-center gap-1">
-          <span>+</span> Tambah Jobdesk Sendiri
-        </button>
+        <button onclick="openModalJobdeskSendiri()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-semibold shadow-sm transition-all flex items-center gap-1"><span>+</span> Tambah Jobdesk Sendiri</button>
       </div>
       <div class="flex bg-slate-500/10 p-1 rounded-xl w-full md:w-auto">
         <button onclick="setFilter('semua')" id="f-semua" class="filter-btn flex-1 md:flex-none px-2 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all bg-card shadow-sm text-blue-500">Semua</button>
@@ -135,10 +130,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] max-h-[90vh] overflow-y-auto">
     <div class="p-6 md:p-8">
       <div class="flex justify-between items-center mb-6">
-        <div>
-          <h3 class="font-bold text-xl md:text-2xl text-main">➕ Tambah Jobdesk Sendiri</h3>
-          <p class="text-xs text-muted mt-1">Jobdesk akan menunggu ACC dari admin sebelum bisa dikerjakan</p>
-        </div>
+        <div><h3 class="font-bold text-xl md:text-2xl text-main">➕ Tambah Jobdesk Sendiri</h3><p class="text-xs text-muted mt-1">Jobdesk akan menunggu ACC dari admin sebelum bisa dikerjakan</p></div>
         <button onclick="closeModalJobdeskSendiri()" class="text-main text-2xl hover:text-red-500">✕</button>
       </div>
       <div class="space-y-4">
@@ -163,10 +155,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] max-h-[90vh] overflow-y-auto">
     <div class="p-6 md:p-8">
       <div class="flex justify-between items-center mb-6">
-        <div>
-          <h3 class="font-bold text-xl md:text-2xl text-main">✏️ Edit Jobdesk</h3>
-          <p class="text-xs text-muted mt-1">Perubahan akan dicatat di history</p>
-        </div>
+        <div><h3 class="font-bold text-xl md:text-2xl text-main">✏️ Edit Jobdesk</h3><p class="text-xs text-muted mt-1">Perubahan akan dicatat di history</p></div>
         <button onclick="closeModalEditJobdesk()" class="text-main text-2xl hover:text-red-500">✕</button>
       </div>
       <div class="space-y-4">
@@ -186,8 +175,8 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL POPUP SELESAI SEMUA/SEBAGIAN - Z-INDEX TINGGI -->
-<div id="modalSelesaiChoice" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-[100] p-4 modal-highest">
+<!-- MODAL SELESAI CHOICE -->
+<div id="modalSelesaiChoice" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-[60] p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[450px]">
     <div class="p-6 md:p-8">
       <div class="text-center mb-6">
@@ -198,17 +187,11 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div class="space-y-3">
         <button onclick="pilihSelesaiSemua()" class="w-full bg-green-500 hover:bg-green-600 text-white py-4 rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2">
           <span class="text-2xl">✅</span>
-          <div class="text-left">
-            <div class="font-bold">Selesai Semua</div>
-            <div class="text-xs opacity-90">Tugas 100% selesai</div>
-          </div>
+          <div class="text-left"><div class="font-bold">Selesai Semua</div><div class="text-xs opacity-90">Tugas 100% selesai</div></div>
         </button>
         <button onclick="pilihSelesaiSebagian()" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2">
           <span class="text-2xl">⏳</span>
-          <div class="text-left">
-            <div class="font-bold">Selesai Sebagian</div>
-            <div class="text-xs opacity-90">Masih ada sisa pekerjaan</div>
-          </div>
+          <div class="text-left"><div class="font-bold">Selesai Sebagian</div><div class="text-xs opacity-90">Masih ada sisa pekerjaan</div></div>
         </button>
         <button onclick="closeModalSelesaiChoice()" class="w-full bg-slate-500/20 hover:bg-slate-500/30 text-main py-3 rounded-xl font-semibold transition-all">Batal</button>
       </div>
@@ -216,9 +199,9 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL KETERANGAN SELESAI SEBAGIAN - Z-INDEX TINGGI -->
-<div id="modalKeteranganSebagian" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-[100] p-4 modal-highest">
-  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto">
+<!-- MODAL KETERANGAN SEBAGIAN (FIXED Z-INDEX) -->
+<div id="modalKeteranganSebagian" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index: 9999 !important;">
+  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto" style="position: relative; z-index: 10000;">
     <div class="p-6 md:p-8">
       <div class="mb-6">
         <div class="text-4xl mb-2">📝</div>
@@ -236,22 +219,19 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
         </div>
       </div>
       <div class="flex justify-end gap-2 mt-6">
-        <button onclick="closeModalKeteranganSebagian()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main font-semibold text-sm">Batal</button>
-        <button id="btnSimpanSebagian" onclick="konfirmasiSelesaiSebagian()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-md text-sm">Simpan & Jadwalkan Ulang</button>
+        <button type="button" onclick="closeModalKeteranganSebagian()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main font-semibold text-sm cursor-pointer" style="pointer-events: auto;">Batal</button>
+        <button type="button" id="btnSimpanSebagian" onclick="konfirmasiSelesaiSebagian(event)" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-md text-sm cursor-pointer" style="pointer-events: auto; position: relative; z-index: 10001;">Simpan & Jadwalkan Ulang</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- MODAL HISTORY JOBDESK -->
+<!-- MODAL HISTORY -->
 <div id="modalHistory" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[600px] max-h-[90vh] overflow-y-auto">
     <div class="p-6 md:p-8">
       <div class="flex justify-between items-center mb-6">
-        <div>
-          <h3 class="font-bold text-xl md:text-2xl text-main">📜 Riwayat Perubahan</h3>
-          <p class="text-xs text-muted mt-1">Semua perubahan pada jobdesk ini</p>
-        </div>
+        <div><h3 class="font-bold text-xl md:text-2xl text-main">📜 Riwayat Perubahan</h3><p class="text-xs text-muted mt-1">Semua perubahan pada jobdesk ini</p></div>
         <button onclick="closeModalHistory()" class="text-main text-2xl hover:text-red-500">✕</button>
       </div>
       <div id="historyContent" class="space-y-3"></div>
@@ -300,19 +280,13 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto">
     <div class="p-6 md:p-8">
       <div class="flex justify-between items-center mb-6">
-        <div>
-          <h3 class="font-bold text-xl md:text-2xl text-main">🔊 Pengaturan Suara</h3>
-          <p class="text-xs text-muted mt-1">Pilih suara notifikasi favoritmu</p>
-        </div>
+        <div><h3 class="font-bold text-xl md:text-2xl text-main">🔊 Pengaturan Suara</h3><p class="text-xs text-muted mt-1">Pilih suara notifikasi favoritmu</p></div>
         <button onclick="closeSoundSettings()" class="text-main text-2xl hover:text-red-500">✕</button>
       </div>
       <div class="space-y-2" id="soundList"></div>
       <div class="mt-6 pt-6 border-t border-color">
         <div class="flex items-center justify-between">
-          <div>
-            <p class="font-semibold text-main text-sm">🔕 Mode Senyap</p>
-            <p class="text-xs text-muted">Matikan semua suara notifikasi</p>
-          </div>
+          <div><p class="font-semibold text-main text-sm">🔕 Mode Senyap</p><p class="text-xs text-muted">Matikan semua suara notifikasi</p></div>
           <label class="relative inline-flex items-center cursor-pointer">
             <input type="checkbox" id="toggleSilent" onchange="toggleSilentMode()" class="sr-only peer">
             <div class="w-11 h-6 bg-slate-300 peer-focus:ring-2 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-slate-600"></div>
@@ -335,7 +309,7 @@ if (!session || session.role !== 'karyawan') location.href = '/index.html';
 document.getElementById('namaUser').textContent = session.nama;
 
 // ==========================================
-// AUDIO CONTEXT - UNLOCK SAAT FIRST INTERACTION
+// AUDIO CONTEXT
 // ==========================================
 let audioCtx = null;
 function getAudioContext() {
@@ -343,38 +317,23 @@ function getAudioContext() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     audioCtx = new AudioContext();
   }
-  // Resume jika suspended (browser block)
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
   return audioCtx;
 }
+document.addEventListener('click', function unlockAudio() { getAudioContext(); document.removeEventListener('click', unlockAudio); }, { once: true });
+document.addEventListener('keydown', function unlockAudioKey() { getAudioContext(); document.removeEventListener('keydown', unlockAudioKey); }, { once: true });
 
-// Unlock audio saat first user interaction
-document.addEventListener('click', function unlockAudio() {
-  getAudioContext();
-  document.removeEventListener('click', unlockAudio);
-}, { once: true });
-
-document.addEventListener('keydown', function unlockAudioKey() {
-  getAudioContext();
-  document.removeEventListener('keydown', unlockAudioKey);
-}, { once: true });
-
-// ==========================================
-// SOUND OPTIONS
-// ==========================================
 const soundOptions = [
   { id: 'classic', name: 'Classic Beep', desc: '3 nada naek (default)', icon: '🎵', play: () => playTones([880, 1100, 1320], [0.15, 0.15, 0.3], 'sine', 0.3) },
   { id: 'double-ding', name: 'Double Ding', desc: '2 nada lembut', icon: '🔔', play: () => playTones([1200, 1600], [0.2, 0.4], 'sine', 0.25) },
-  { id: 'chime', name: 'Chime', desc: '4 nada lembut ala lonceng angin', icon: '🎐', play: () => playTones([1047, 1319, 1568, 2093], [0.2, 0.2, 0.2, 0.5], 'sine', 0.2) },
-  { id: 'alert', name: 'Alert', desc: 'Nada turun (seperti alarm)', icon: '🚨', play: () => playTones([1000, 700, 500], [0.2, 0.2, 0.4], 'square', 0.2) },
-  { id: 'pop', name: 'Pop', desc: '1 nada pendek & tajam', icon: '💥', play: () => playTones([600], [0.15], 'sine', 0.4) },
-  { id: 'bell', name: 'Bell', desc: 'Simulasi lonceng gereja', icon: '⛪', play: () => playTones([830, 830], [0.1, 0.8], 'sine', 0.3) },
-  { id: 'ios', name: 'iOS Style', desc: 'Mirip notifikasi iPhone', icon: '🍎', play: () => playTones([1000, 1200, 1000], [0.1, 0.1, 0.3], 'sine', 0.2) },
-  { id: 'whatsapp', name: 'WhatsApp Style', desc: 'Mirip pesan masuk WA', icon: '💬', play: () => playTones([800, 1000], [0.08, 0.15], 'sine', 0.25) },
-  { id: 'urgent', name: 'Urgent', desc: '5 nada cepat (untuk penting)', icon: '⚡', play: () => playTones([800, 900, 1000, 1100, 1200], [0.1, 0.1, 0.1, 0.1, 0.3], 'sawtooth', 0.2) },
-  { id: 'mandarin', name: 'Mandarin Style', desc: 'Nada khas Asia (3 nada)', icon: '🀄', play: () => playTones([523, 659, 784, 1047], [0.15, 0.15, 0.15, 0.4], 'sine', 0.25) }
+  { id: 'chime', name: 'Chime', desc: '4 nada lembut', icon: '🎐', play: () => playTones([1047, 1319, 1568, 2093], [0.2, 0.2, 0.2, 0.5], 'sine', 0.2) },
+  { id: 'alert', name: 'Alert', desc: 'Nada turun', icon: '🚨', play: () => playTones([1000, 700, 500], [0.2, 0.2, 0.4], 'square', 0.2) },
+  { id: 'pop', name: 'Pop', desc: '1 nada pendek', icon: '💥', play: () => playTones([600], [0.15], 'sine', 0.4) },
+  { id: 'bell', name: 'Bell', desc: 'Lonceng gereja', icon: '⛪', play: () => playTones([830, 830], [0.1, 0.8], 'sine', 0.3) },
+  { id: 'ios', name: 'iOS Style', desc: 'Mirip iPhone', icon: '🍎', play: () => playTones([1000, 1200, 1000], [0.1, 0.1, 0.3], 'sine', 0.2) },
+  { id: 'whatsapp', name: 'WhatsApp Style', desc: 'Mirip WA', icon: '💬', play: () => playTones([800, 1000], [0.08, 0.15], 'sine', 0.25) },
+  { id: 'urgent', name: 'Urgent', desc: '5 nada cepat', icon: '⚡', play: () => playTones([800, 900, 1000, 1100, 1200], [0.1, 0.1, 0.1, 0.1, 0.3], 'sawtooth', 0.2) },
+  { id: 'mandarin', name: 'Mandarin Style', desc: 'Nada khas Asia', icon: '🀄', play: () => playTones([523, 659, 784, 1047], [0.15, 0.15, 0.15, 0.4], 'sine', 0.25) }
 ];
 
 function playTones(frequencies, durations, type = 'sine', volume = 0.3) {
@@ -392,40 +351,22 @@ function playTones(frequencies, durations, type = 'sine', volume = 0.3) {
       startTime += durations[i];
     });
     return true;
-  } catch (e) {
-    console.error('Gagal play sound:', e);
-    return false;
-  }
+  } catch (e) { console.error('Gagal play sound:', e); return false; }
 }
 
 function isSilentMode() { return localStorage.getItem('soundSilent') === 'true'; }
 function getSelectedSound() { return localStorage.getItem('selectedSound') || 'classic'; }
-
-function playNotifSound() {
-  if (isSilentMode()) return false;
-  const soundId = getSelectedSound();
-  const sound = soundOptions.find(s => s.id === soundId);
-  if (sound) return sound.play();
-  return false;
-}
+function playNotifSound() { if (isSilentMode()) return false; const soundId = getSelectedSound(); const sound = soundOptions.find(s => s.id === soundId); if (sound) return sound.play(); return false; }
 
 // ==========================================
-// BROWSER NOTIFICATION API
+// BROWSER NOTIFICATION
 // ==========================================
 let notifPermission = 'default';
-
 async function requestNotifPermission() {
   if ('Notification' in window && Notification.permission === 'default') {
-    try {
-      const permission = await Notification.requestPermission();
-      notifPermission = permission;
-      console.log('Notif permission:', permission);
-    } catch (e) {
-      console.error('Gagal request notif permission:', e);
-    }
-  } else if ('Notification' in window) {
-    notifPermission = Notification.permission;
-  }
+    try { const permission = await Notification.requestPermission(); notifPermission = permission; console.log('Notif permission:', permission); }
+    catch (e) { console.error('Gagal request notif:', e); }
+  } else if ('Notification' in window) { notifPermission = Notification.permission; }
 }
 
 function showBrowserNotification(title, body, icon = '🔔') {
@@ -434,26 +375,19 @@ function showBrowserNotification(title, body, icon = '🔔') {
       const notif = new Notification(title, {
         body: body,
         icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">' + icon + '</text></svg>',
-        badge: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🔔</text></svg>',
         tag: 'absensi-app-' + Date.now(),
         requireInteraction: false
       });
-      notif.onclick = function() {
-        window.focus();
-        notif.close();
-      };
+      notif.onclick = function() { window.focus(); notif.close(); };
       setTimeout(() => notif.close(), 5000);
       return true;
-    } catch (e) {
-      console.error('Gagal show browser notif:', e);
-      return false;
-    }
+    } catch (e) { console.error('Gagal show notif:', e); return false; }
   }
   return false;
 }
 
 // ==========================================
-// SOUND SETTINGS UI
+// SOUND SETTINGS
 // ==========================================
 function openSoundSettings() {
   const list = document.getElementById('soundList');
@@ -464,20 +398,10 @@ function openSoundSettings() {
     const isSelected = s.id === selectedId;
     const disabled = silent ? 'opacity-50 pointer-events-none' : '';
     return `<div class="flex items-center justify-between p-3 rounded-xl border ${isSelected ? 'border-blue-500 bg-blue-500/10' : 'border-color bg-main'} ${disabled} transition-all">
-      <div class="flex items-center gap-3 flex-1 min-w-0">
-        <span class="text-2xl">${s.icon}</span>
-        <div class="flex-1 min-w-0">
-          <p class="font-semibold text-sm text-main truncate">${s.name}</p>
-          <p class="text-xs text-muted truncate">${s.desc}</p>
-        </div>
-      </div>
+      <div class="flex items-center gap-3 flex-1 min-w-0"><span class="text-2xl">${s.icon}</span><div class="flex-1 min-w-0"><p class="font-semibold text-sm text-main truncate">${s.name}</p><p class="text-xs text-muted truncate">${s.desc}</p></div></div>
       <div class="flex items-center gap-2 ml-2">
-        <button onclick="previewSound('${s.id}')" class="bg-slate-500/10 hover:bg-slate-500/20 text-main px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1">
-          <span id="preview-icon-${s.id}">▶️</span> Preview
-        </button>
-        <button onclick="selectSound('${s.id}')" class="${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-500/10 hover:bg-slate-500/20 text-main'} px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
-          ${isSelected ? '✓ Dipilih' : 'Pilih'}
-        </button>
+        <button onclick="previewSound('${s.id}')" class="bg-slate-500/10 hover:bg-slate-500/20 text-main px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1"><span id="preview-icon-${s.id}">▶️</span> Preview</button>
+        <button onclick="selectSound('${s.id}')" class="${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-500/10 hover:bg-slate-500/20 text-main'} px-3 py-1.5 rounded-lg text-xs font-medium transition-all">${isSelected ? '✓ Dipilih' : 'Pilih'}</button>
       </div>
     </div>`;
   }).join('');
@@ -544,19 +468,14 @@ let unreadCount = 0;
 function addNotif(title, message, type = 'info', skipSound = false) {
   const notif = { id: Date.now(), title, message, type, time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }), read: false };
   notifData.unshift(notif); unreadCount++; updateNotifUI();
-  
-  // Play sound (kecuali skipSound)
   if (!skipSound) {
     const soundPlayed = playNotifSound();
-    // Kalau sound gagal (browser block), tetap coba browser notification
     if (!soundPlayed || document.hidden) {
       showBrowserNotification(title, message, type === 'urgent' ? '🚨' : type === 'warning' ? '⚠️' : '📋');
     }
   } else {
-    // Tetap tampilkan browser notification
     showBrowserNotification(title, message, type === 'urgent' ? '🚨' : type === 'warning' ? '⚠️' : '📋');
   }
-  
   const icon = document.getElementById('iconLonceng');
   if (icon) { icon.classList.add('bell-ring'); setTimeout(() => icon.classList.remove('bell-ring'), 800); }
 }
@@ -594,7 +513,7 @@ async function loadJobdesk(){
     const approvedBadge = j.approved_by_admin && j.approved_by_admin !== 'DITOLAK' ? `<span class="bg-green-500/20 text-green-600 border border-green-500/30 px-2 py-0.5 rounded text-[10px] font-bold">✅ DIACC ${j.approved_by_admin}</span>` : '';
     const rejectedBadge = j.approved_by_admin === 'DITOLAK' ? `<span class="bg-red-500/20 text-red-600 border border-red-500/30 px-2 py-0.5 rounded text-[10px] font-bold">❌ DITOLAK</span>` : '';
     const rescheduledInfo = j.rescheduled_date ? `<div class="text-[10px] md:text-xs text-orange-500 mt-2 flex items-center gap-1"><span>📅</span> Dijadwalkan ulang: ${formatTglSaja(j.rescheduled_date)}</div>` : '';
-    const remainingInfo = j.remaining_work ? `<div class="text-[10px] md:text-xs text-orange-500 mt-1"><span class="font-semibold">Sisa pekerjaan:</span> ${j.remaining_work}</div>` : '';
+    const remainingInfo = j.remaining_work ? `<div class="text-[10px] md:text-xs text-orange-500 mt-1"><span class="font-semibold">Sisa:</span> ${j.remaining_work}</div>` : '';
     
     let tombolAksi = '';
     if (j.status === 'menunggu_acc') {
@@ -638,9 +557,6 @@ async function loadJobdesk(){
   }).join('');
 }
 
-// ==========================================
-// TAMBAH JOBDESK SENDIRI
-// ==========================================
 function openModalJobdeskSendiri() {
   document.getElementById('inJudulSendiri').value = '';
   document.getElementById('inDeskripsiSendiri').value = '';
@@ -661,144 +577,194 @@ async function simpanJobdeskSendiri() {
   if (!judul) return alert('Judul wajib diisi!');
   if (!deskripsi) return alert('Detail pekerjaan wajib diisi!');
   if (!alasan) return alert('Alasan/keterangan wajib diisi!');
-  const payload = {
-    karyawan_id: session.id, judul,
-    deskripsi: `${deskripsi}\n\n📌 ALASAN DIBUAT SENDIRI:\n${alasan}`,
-    deadline: deadline || null, prioritas,
-    status: 'menunggu_acc', is_self_assigned: true,
-    approved_by_admin: null, approved_at: null,
-    created_by_admin: session.nama + ' (Karyawan)'
-  };
+  const payload = { karyawan_id: session.id, judul, deskripsi: `${deskripsi}\n\n📌 ALASAN DIBUAT SENDIRI:\n${alasan}`, deadline: deadline || null, prioritas, status: 'menunggu_acc', is_self_assigned: true, approved_by_admin: null, approved_at: null, created_by_admin: session.nama + ' (Karyawan)' };
   const { data, error } = await _supabase.from('jobdesk').insert([payload]).select().single();
   if (error) return alert('Gagal: ' + error.message);
-  await _supabase.rpc('log_jobdesk_history', {
-    p_jobdesk_id: data.id, p_action: 'self_assign', p_performed_by: session.nama,
-    p_role: 'karyawan', p_new_value: JSON.stringify(payload), p_note: alasan
-  });
+  await _supabase.rpc('log_jobdesk_history', { p_jobdesk_id: data.id, p_action: 'self_assign', p_performed_by: session.nama, p_role: 'karyawan', p_new_value: JSON.stringify(payload), p_note: alasan });
   alert('✅ Jobdesk berhasil dikirim ke admin untuk di-ACC!');
   closeModalJobdeskSendiri();
   loadJobdesk(); loadStatistik();
 }
 
-// ==========================================
-// MULAI KERJAKAN
-// ==========================================
 async function mulaiKerjakan(id) {
   const { data } = await _supabase.from('jobdesk').select('*').eq('id', id).single();
   if (!data) return alert('Jobdesk tidak ditemukan');
-  if (data.is_self_assigned && !data.approved_by_admin) {
-    return alert('⏳ Jobdesk ini belum di-ACC oleh admin. Tunggu ACC dulu sebelum mulai mengerjakan.');
-  }
+  if (data.is_self_assigned && !data.approved_by_admin) return alert('⏳ Jobdesk ini belum di-ACC oleh admin. Tunggu ACC dulu.');
   const now = new Date().toISOString();
   const { error } = await _supabase.from('jobdesk').update({ status: 'proses', tanggal_mulai: now }).eq('id', id).eq('karyawan_id', session.id);
   if (error) return alert('Gagal: ' + error.message);
-  await _supabase.rpc('log_jobdesk_history', {
-    p_jobdesk_id: id, p_action: 'status_change', p_performed_by: session.nama,
-    p_role: 'karyawan', p_old_value: JSON.stringify({ status: data.status }),
-    p_new_value: JSON.stringify({ status: 'proses', tanggal_mulai: now }), p_note: 'Mulai mengerjakan jobdesk'
-  });
+  await _supabase.rpc('log_jobdesk_history', { p_jobdesk_id: id, p_action: 'status_change', p_performed_by: session.nama, p_role: 'karyawan', p_old_value: JSON.stringify({ status: data.status }), p_new_value: JSON.stringify({ status: 'proses', tanggal_mulai: now }), p_note: 'Mulai mengerjakan jobdesk' });
   alert('✅ Jobdesk dimulai! Semangat kerjanya! 💪');
   loadJobdesk(); loadStatistik();
 }
 
 // ==========================================
-// POPUP SELESAI SEMUA / SEBAGIAN - FIXED
+// SELESAI CHOICE (FIXED)
 // ==========================================
 function openSelesaiChoice(id) {
+  console.log('🎯 openSelesaiChoice called with id:', id);
   currentJobdeskIdForSelesai = id;
-  document.getElementById('modalSelesaiChoice').classList.remove('hidden');
-  document.getElementById('modalSelesaiChoice').classList.add('flex');
+  const modal = document.getElementById('modalSelesaiChoice');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
 }
+
 function closeModalSelesaiChoice() { 
-  document.getElementById('modalSelesaiChoice').classList.add('hidden'); 
-  document.getElementById('modalSelesaiChoice').classList.remove('flex'); 
+  const modal = document.getElementById('modalSelesaiChoice');
+  modal.classList.add('hidden'); 
+  modal.classList.remove('flex'); 
   currentJobdeskIdForSelesai = null; 
 }
 
 async function pilihSelesaiSemua() {
   if (!currentJobdeskIdForSelesai) return;
   const now = new Date().toISOString();
-  const { error } = await _supabase.from('jobdesk').update({
-    status: 'selesai', tanggal_selesai: now
-  }).eq('id', currentJobdeskIdForSelesai).eq('karyawan_id', session.id);
+  const { error } = await _supabase.from('jobdesk').update({ status: 'selesai', tanggal_selesai: now }).eq('id', currentJobdeskIdForSelesai).eq('karyawan_id', session.id);
   if (error) return alert('Gagal: ' + error.message);
   const { data } = await _supabase.from('jobdesk').select('*').eq('id', currentJobdeskIdForSelesai).single();
-  await _supabase.rpc('log_jobdesk_history', {
-    p_jobdesk_id: currentJobdeskIdForSelesai, p_action: 'status_change', p_performed_by: session.nama,
-    p_role: 'karyawan', p_old_value: JSON.stringify({ status: data.status }),
-    p_new_value: JSON.stringify({ status: 'selesai', tanggal_selesai: now }), p_note: 'Ditandai selesai 100%'
-  });
+  await _supabase.rpc('log_jobdesk_history', { p_jobdesk_id: currentJobdeskIdForSelesai, p_action: 'status_change', p_performed_by: session.nama, p_role: 'karyawan', p_old_value: JSON.stringify({ status: data.status }), p_new_value: JSON.stringify({ status: 'selesai', tanggal_selesai: now }), p_note: 'Ditandai selesai 100%' });
   alert('🎉 Jobdesk selesai sepenuhnya! Kerja bagus!');
   closeModalSelesaiChoice();
   loadJobdesk(); loadStatistik();
 }
 
+// ==========================================
+// SELESAI SEBAGIAN (FIXED - TOMBOL BISA DIKLIK)
+// ==========================================
 function pilihSelesaiSebagian() {
-  closeModalSelesaiChoice();
+  console.log('⏳ pilihSelesaiSebagian called');
+  console.log('currentJobdeskIdForSelesai:', currentJobdeskIdForSelesai);
+  
+  // Tutup modal choice dulu dengan delay
+  const choiceModal = document.getElementById('modalSelesaiChoice');
+  choiceModal.classList.add('hidden');
+  choiceModal.classList.remove('flex');
+  
+  // Reset form
   document.getElementById('inSudahSelesai').value = '';
   document.getElementById('inSisaPekerjaan').value = '';
-  // Force show modal dengan z-index tinggi
-  const modal = document.getElementById('modalKeteranganSebagian');
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-  // Focus ke textarea pertama
-  setTimeout(() => document.getElementById('inSudahSelesai').focus(), 100);
-}
-function closeModalKeteranganSebagian() { 
-  document.getElementById('modalKeteranganSebagian').classList.add('hidden'); 
-  document.getElementById('modalKeteranganSebagian').classList.remove('flex'); 
+  
+  // Tunggu sebentar agar modal choice benar-benar hilang
+  setTimeout(() => {
+    const keteranganModal = document.getElementById('modalKeteranganSebagian');
+    console.log('📝 Showing keterangan modal');
+    keteranganModal.classList.remove('hidden');
+    keteranganModal.classList.add('flex');
+    
+    // Force reflow
+    void keteranganModal.offsetWidth;
+    
+    // Focus ke textarea
+    setTimeout(() => {
+      document.getElementById('inSudahSelesai').focus();
+    }, 100);
+  }, 150);
 }
 
-async function konfirmasiSelesaiSebagian() {
+function closeModalKeteranganSebagian() { 
+  const modal = document.getElementById('modalKeteranganSebagian');
+  modal.classList.add('hidden'); 
+  modal.classList.remove('flex'); 
+  document.body.style.overflow = '';
+}
+
+async function konfirmasiSelesaiSebagian(event) {
+  // Stop propagation untuk mencegah event bubbling
+  if (event) {
+    event.stopPropagation();
+    event.preventDefault();
+  }
+  
+  console.log('💾 konfirmasiSelesaiSebagian called');
+  console.log('currentJobdeskIdForSelesai:', currentJobdeskIdForSelesai);
+  
+  const btn = document.getElementById('btnSimpanSebagian');
+  if (!btn) {
+    console.error('❌ Button btnSimpanSebagian not found!');
+    alert('Error: Tombol tidak ditemukan. Refresh halaman dan coba lagi.');
+    return;
+  }
+  
+  if (btn.disabled) {
+    console.log('⚠️ Button already disabled, ignoring click');
+    return;
+  }
+  
+  if (!currentJobdeskIdForSelesai) {
+    alert('Error: Jobdesk ID tidak ditemukan. Refresh halaman dan coba lagi.');
+    return;
+  }
+  
   const sudahSelesai = document.getElementById('inSudahSelesai').value.trim();
   const sisaPekerjaan = document.getElementById('inSisaPekerjaan').value.trim();
-  if (!sudahSelesai) return alert('Isi bagian yang sudah selesai!');
-  if (!sisaPekerjaan) return alert('Isi bagian yang masih tersisa!');
-  if (!currentJobdeskIdForSelesai) return;
   
-  // Hitung tanggal besok (WIB)
-  const besok = new Date();
-  besok.setHours(besok.getHours() + 7);
-  besok.setDate(besok.getDate() + 1);
-  const besokStr = `${besok.getFullYear()}-${String(besok.getMonth()+1).padStart(2,'0')}-${String(besok.getDate()).padStart(2,'0')}`;
+  console.log('Sudah selesai:', sudahSelesai);
+  console.log('Sisa pekerjaan:', sisaPekerjaan);
   
-  const { data: jobdeskLama } = await _supabase.from('jobdesk').select('*').eq('id', currentJobdeskIdForSelesai).single();
+  if (!sudahSelesai) { alert('Isi bagian yang sudah selesai!'); return; }
+  if (!sisaPekerjaan) { alert('Isi bagian yang masih tersisa!'); return; }
   
-  const { error } = await _supabase.from('jobdesk').update({
-    status: 'selesai', tanggal_selesai: new Date().toISOString(),
-    remaining_work: sisaPekerjaan, rescheduled_date: besokStr
-  }).eq('id', currentJobdeskIdForSelesai).eq('karyawan_id', session.id);
-  if (error) return alert('Gagal update jobdesk: ' + error.message);
+  // Disable button untuk prevent double click
+  btn.disabled = true;
+  btn.textContent = '⏳ Menyimpan...';
+  btn.style.opacity = '0.7';
   
-  await _supabase.rpc('log_jobdesk_history', {
-    p_jobdesk_id: currentJobdeskIdForSelesai, p_action: 'selesai_sebagian', p_performed_by: session.nama,
-    p_role: 'karyawan', p_old_value: JSON.stringify({ status: jobdeskLama.status }),
-    p_new_value: JSON.stringify({ status: 'selesai', rescheduled_date: besokStr, remaining_work: sisaPekerjaan }),
-    p_note: `Selesai sebagian. Yang sudah: ${sudahSelesai}. Sisa: ${sisaPekerjaan}`
-  });
-  
-  const jobdeskBaru = {
-    karyawan_id: session.id,
-    judul: `[LANJUTAN] ${jobdeskLama.judul}`,
-    deskripsi: `${jobdeskLama.deskripsi}\n\n📝 LANJUTAN DARI JOBDESK SEBELUMNYA:\n✅ Yang sudah selesai: ${sudahSelesai}\n⏳ Yang masih tersisa: ${sisaPekerjaan}`,
-    deadline: jobdeskLama.deadline, prioritas: jobdeskLama.prioritas,
-    status: 'antrian', is_self_assigned: jobdeskLama.is_self_assigned,
-    approved_by_admin: jobdeskLama.approved_by_admin,
-    parent_jobdesk_id: currentJobdeskIdForSelesai,
-    created_by_admin: jobdeskLama.created_by_admin
-  };
-  const { data: dataBaru, error: errorBaru } = await _supabase.from('jobdesk').insert([jobdeskBaru]).select().single();
-  if (errorBaru) console.error('Gagal buat jobdesk lanjutan:', errorBaru);
-  else {
+  try {
+    // Hitung tanggal besok (WIB)
+    const besok = new Date();
+    besok.setHours(besok.getHours() + 7);
+    besok.setDate(besok.getDate() + 1);
+    const besokStr = `${besok.getFullYear()}-${String(besok.getMonth()+1).padStart(2,'0')}-${String(besok.getDate()).padStart(2,'0')}`;
+    
+    const { data: jobdeskLama } = await _supabase.from('jobdesk').select('*').eq('id', currentJobdeskIdForSelesai).single();
+    if (!jobdeskLama) throw new Error('Jobdesk tidak ditemukan');
+    
+    const { error } = await _supabase.from('jobdesk').update({
+      status: 'selesai', tanggal_selesai: new Date().toISOString(),
+      remaining_work: sisaPekerjaan, rescheduled_date: besokStr
+    }).eq('id', currentJobdeskIdForSelesai).eq('karyawan_id', session.id);
+    
+    if (error) throw new Error('Gagal update jobdesk: ' + error.message);
+    
     await _supabase.rpc('log_jobdesk_history', {
-      p_jobdesk_id: dataBaru.id, p_action: 'create_lanjutan', p_performed_by: session.nama,
-      p_role: 'karyawan', p_new_value: JSON.stringify(jobdeskBaru),
-      p_note: `Lanjutan dari jobdesk #${currentJobdeskIdForSelesai}. Dijadwalkan untuk ${besokStr}`
+      p_jobdesk_id: currentJobdeskIdForSelesai, p_action: 'selesai_sebagian', p_performed_by: session.nama,
+      p_role: 'karyawan', p_old_value: JSON.stringify({ status: jobdeskLama.status }),
+      p_new_value: JSON.stringify({ status: 'selesai', rescheduled_date: besokStr, remaining_work: sisaPekerjaan }),
+      p_note: `Selesai sebagian. Yang sudah: ${sudahSelesai}. Sisa: ${sisaPekerjaan}`
     });
+    
+    const jobdeskBaru = {
+      karyawan_id: session.id,
+      judul: `[LANJUTAN] ${jobdeskLama.judul}`,
+      deskripsi: `${jobdeskLama.deskripsi}\n\n📝 LANJUTAN DARI JOBDESK SEBELUMNYA:\n✅ Yang sudah selesai: ${sudahSelesai}\n⏳ Yang masih tersisa: ${sisaPekerjaan}`,
+      deadline: jobdeskLama.deadline, prioritas: jobdeskLama.prioritas,
+      status: 'antrian', is_self_assigned: jobdeskLama.is_self_assigned,
+      approved_by_admin: jobdeskLama.approved_by_admin,
+      parent_jobdesk_id: currentJobdeskIdForSelesai,
+      created_by_admin: jobdeskLama.created_by_admin
+    };
+    
+    const { data: dataBaru, error: errorBaru } = await _supabase.from('jobdesk').insert([jobdeskBaru]).select().single();
+    if (errorBaru) console.error('Gagal buat jobdesk lanjutan:', errorBaru);
+    else {
+      await _supabase.rpc('log_jobdesk_history', {
+        p_jobdesk_id: dataBaru.id, p_action: 'create_lanjutan', p_performed_by: session.nama,
+        p_role: 'karyawan', p_new_value: JSON.stringify(jobdeskBaru),
+        p_note: `Lanjutan dari jobdesk #${currentJobdeskIdForSelesai}. Dijadwalkan untuk ${besokStr}`
+      });
+    }
+    
+    alert(`✅ Jobdesk ditandai selesai sebagian.\n📅 Sisa pekerjaan dijadwalkan untuk besok (${formatTglSaja(besokStr)}).`);
+    closeModalKeteranganSebagian();
+    loadJobdesk(); loadStatistik();
+  } catch (e) {
+    console.error('❌ Error:', e);
+    alert('Terjadi kesalahan: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Simpan & Jadwalkan Ulang';
+    btn.style.opacity = '1';
   }
-  alert(`✅ Jobdesk ditandai selesai sebagian.\n📅 Sisa pekerjaan dijadwalkan untuk besok (${formatTglSaja(besokStr)}).`);
-  closeModalKeteranganSebagian();
-  loadJobdesk(); loadStatistik();
 }
 
 // ==========================================
@@ -834,19 +800,14 @@ async function simpanEditJobdesk() {
   const payload = { judul, deskripsi, deadline: deadline || null, prioritas };
   const { error } = await _supabase.from('jobdesk').update(payload).eq('id', currentJobdeskIdForEdit).eq('karyawan_id', session.id);
   if (error) return alert('Gagal: ' + error.message);
-  await _supabase.rpc('log_jobdesk_history', {
-    p_jobdesk_id: currentJobdeskIdForEdit, p_action: 'edit', p_performed_by: session.nama,
-    p_role: 'karyawan',
-    p_old_value: JSON.stringify({ judul: jobdeskLama.judul, deskripsi: jobdeskLama.deskripsi, deadline: jobdeskLama.deadline, prioritas: jobdeskLama.prioritas }),
-    p_new_value: JSON.stringify(payload), p_note: alasan
-  });
+  await _supabase.rpc('log_jobdesk_history', { p_jobdesk_id: currentJobdeskIdForEdit, p_action: 'edit', p_performed_by: session.nama, p_role: 'karyawan', p_old_value: JSON.stringify({ judul: jobdeskLama.judul, deskripsi: jobdeskLama.deskripsi, deadline: jobdeskLama.deadline, prioritas: jobdeskLama.prioritas }), p_new_value: JSON.stringify(payload), p_note: alasan });
   alert('✅ Jobdesk berhasil diupdate! Perubahan dicatat di history.');
   closeModalEditJobdesk();
   loadJobdesk();
 }
 
 // ==========================================
-// HISTORY JOBDESK
+// HISTORY
 // ==========================================
 async function openHistoryJobdesk(id) {
   const { data, error } = await _supabase.from('jobdesk_history').select('*').eq('jobdesk_id', id).order('created_at', { ascending: false });
@@ -854,20 +815,13 @@ async function openHistoryJobdesk(id) {
   const content = document.getElementById('historyContent');
   if (!data || data.length === 0) { content.innerHTML = '<div class="text-center py-8 text-muted">Belum ada riwayat perubahan</div>'; }
   else {
-    const actionLabels = { 'create': '📝 Dibuat', 'edit': '✏️ Diedit', 'status_change': '🔄 Status berubah', 'self_assign': '➕ Dibuat sendiri oleh karyawan', 'admin_approve': '✅ Di-ACC admin', 'admin_reject': '❌ Ditolak admin', 'selesai_sebagian': '⏳ Selesai sebagian', 'create_lanjutan': '📋 Dibuat sebagai lanjutan' };
+    const actionLabels = { 'create': '📝 Dibuat', 'edit': '✏️ Diedit', 'status_change': '🔄 Status berubah', 'self_assign': '➕ Dibuat sendiri', 'admin_approve': '✅ Di-ACC admin', 'admin_reject': '❌ Ditolak admin', 'selesai_sebagian': '⏳ Selesai sebagian', 'create_lanjutan': '📋 Lanjutan' };
     content.innerHTML = data.map(h => {
       const waktu = new Date(h.created_at).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
       const label = actionLabels[h.action] || h.action;
       const roleBadge = h.performed_by_role === 'admin' ? '<span class="bg-blue-500/20 text-blue-500 px-2 py-0.5 rounded text-[10px] font-bold">ADMIN</span>' : '<span class="bg-green-500/20 text-green-500 px-2 py-0.5 rounded text-[10px] font-bold">KARYAWAN</span>';
       const noteHtml = h.note ? `<div class="mt-2 p-2 bg-slate-500/5 rounded-lg text-xs text-muted italic">💬 "${h.note}"</div>` : '';
-      return `<div class="bg-slate-500/5 rounded-xl p-4 border border-color">
-        <div class="flex items-start justify-between gap-2 mb-2">
-          <div class="flex items-center gap-2"><span class="font-bold text-sm text-main">${label}</span>${roleBadge}</div>
-          <span class="text-[10px] text-muted whitespace-nowrap">${waktu}</span>
-        </div>
-        <p class="text-xs text-muted">Oleh: <span class="font-semibold text-main">${h.performed_by}</span></p>
-        ${noteHtml}
-      </div>`;
+      return `<div class="bg-slate-500/5 rounded-xl p-4 border border-color"><div class="flex items-start justify-between gap-2 mb-2"><div class="flex items-center gap-2"><span class="font-bold text-sm text-main">${label}</span>${roleBadge}</div><span class="text-[10px] text-muted whitespace-nowrap">${waktu}</span></div><p class="text-xs text-muted">Oleh: <span class="font-semibold text-main">${h.performed_by}</span></p>${noteHtml}</div>`;
     }).join('');
   }
   document.getElementById('modalHistory').classList.remove('hidden');
@@ -894,74 +848,27 @@ async function loadPengumuman(){
   }).join('');
 }
 
-// ==========================================
-// REALTIME + POLLING FALLBACK
-// ==========================================
-let lastJobdeskCount = 0;
-let lastJobdeskTimestamp = null;
-
 function subscribeToJobdesk() {
   console.log('🔌 Subscribe realtime jobdesk...');
   _supabase.channel('jobdesk-changes-karyawan-' + session.id)
-    .on('postgres_changes', 
-      { event: 'INSERT', schema: 'public', table: 'jobdesk', filter: `karyawan_id=eq.${session.id}` }, 
-      (payload) => {
-        console.log('📥 Realtime INSERT:', payload);
-        const newJob = payload.new;
-        if (newJob.is_self_assigned) {
-          addNotif('📝 Jobdesk Sendiri Terkirim', `${newJob.judul} - Menunggu ACC admin`, 'info');
-        } else {
-          const urgentBadge = newJob.prioritas === 'urgent' ? ' 🚨 URGENT!' : '';
-          addNotif('Jobdesk Baru!' + urgentBadge, `${newJob.judul}${newJob.deadline ? ' (Deadline: ' + newJob.deadline + ')' : ''}`, newJob.prioritas === 'urgent' ? 'urgent' : 'info');
-        }
-        loadJobdesk(); loadStatistik();
-      }
-    )
-    .on('postgres_changes',
-      { event: 'UPDATE', schema: 'public', table: 'jobdesk', filter: `karyawan_id=eq.${session.id}` },
-      (payload) => {
-        console.log('📥 Realtime UPDATE:', payload);
-        const updatedJob = payload.new;
-        const oldJob = payload.old;
-        if (updatedJob.status === 'revisi' && oldJob.status !== 'revisi') {
-          addNotif('Jobdesk Perlu Revisi! 🔄', `${updatedJob.judul} - Admin meminta revisi`, 'warning');
-          loadJobdesk();
-        } else if (updatedJob.approved_by_admin && !oldJob.approved_by_admin && updatedJob.approved_by_admin !== 'DITOLAK') {
-          addNotif('✅ Jobdesk Di-ACC!', `${updatedJob.judul} - Di-ACC oleh ${updatedJob.approved_by_admin}. Sekarang bisa dikerjakan!`, 'info');
-          loadJobdesk();
-        } else if (updatedJob.approved_by_admin === 'DITOLAK' && oldJob.approved_by_admin !== 'DITOLAK') {
-          addNotif('❌ Jobdesk Ditolak', `${updatedJob.judul} - Admin menolak jobdesk ini`, 'urgent');
-          loadJobdesk();
-        }
-      }
-    )
-    .subscribe((status) => {
-      console.log('📡 Realtime subscription status:', status);
-    });
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'jobdesk', filter: `karyawan_id=eq.${session.id}` }, (payload) => {
+      console.log('📥 Realtime INSERT:', payload);
+      const newJob = payload.new;
+      if (newJob.is_self_assigned) addNotif('📝 Jobdesk Sendiri Terkirim', `${newJob.judul} - Menunggu ACC admin`, 'info');
+      else { const urgentBadge = newJob.prioritas === 'urgent' ? ' 🚨 URGENT!' : ''; addNotif('Jobdesk Baru!' + urgentBadge, `${newJob.judul}${newJob.deadline ? ' (Deadline: ' + newJob.deadline + ')' : ''}`, newJob.prioritas === 'urgent' ? 'urgent' : 'info'); }
+      loadJobdesk(); loadStatistik();
+    })
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'jobdesk', filter: `karyawan_id=eq.${session.id}` }, (payload) => {
+      console.log('📥 Realtime UPDATE:', payload);
+      const updatedJob = payload.new;
+      const oldJob = payload.old;
+      if (updatedJob.status === 'revisi' && oldJob.status !== 'revisi') { addNotif('Jobdesk Perlu Revisi! 🔄', `${updatedJob.judul} - Admin meminta revisi`, 'warning'); loadJobdesk(); }
+      else if (updatedJob.approved_by_admin && !oldJob.approved_by_admin && updatedJob.approved_by_admin !== 'DITOLAK') { addNotif('✅ Jobdesk Di-ACC!', `${updatedJob.judul} - Di-ACC oleh ${updatedJob.approved_by_admin}. Sekarang bisa dikerjakan!`, 'info'); loadJobdesk(); }
+      else if (updatedJob.approved_by_admin === 'DITOLAK' && oldJob.approved_by_admin !== 'DITOLAK') { addNotif('❌ Jobdesk Ditolak', `${updatedJob.judul} - Admin menolak jobdesk ini`, 'urgent'); loadJobdesk(); }
+    })
+    .subscribe((status) => { console.log('📡 Realtime status:', status); });
 }
 
-// POLLING FALLBACK: Cek setiap 15 detik kalau realtime gagal
-async function pollingJobdesk() {
-  try {
-    const { data } = await _supabase.from('jobdesk').select('id, created_at, updated_at, status').eq('karyawan_id', session.id).order('created_at', { ascending: false }).limit(1);
-    if (data && data.length > 0) {
-      const latest = data[0];
-      if (lastJobdeskTimestamp && latest.updated_at !== lastJobdeskTimestamp) {
-        console.log('🔄 Polling detect change:', latest);
-        loadJobdesk();
-        loadStatistik();
-      }
-      lastJobdeskTimestamp = latest.updated_at;
-      lastJobdeskCount = data.length;
-    }
-  } catch (e) {
-    console.error('Polling error:', e);
-  }
-}
-
-// ==========================================
-// INIT
-// ==========================================
 function logout(){localStorage.removeItem('session');location.href='/index.html';}
 
 document.addEventListener('click', function(e) {
@@ -970,23 +877,12 @@ document.addEventListener('click', function(e) {
   if (!btn.contains(e.target) && !dropdown.contains(e.target)) { dropdown.classList.add('hidden'); }
 });
 
-// Request notification permission saat load
 requestNotifPermission();
-
 loadStatus(); loadJobdesk(); loadStatistik(); loadPengumuman();
 subscribeToJobdesk();
 
-// Start polling fallback setiap 15 detik
-setInterval(pollingJobdesk, 15000);
-pollingJobdesk(); // Run sekali di awal
-
-// Handle visibility change (saat user kembali ke tab)
 document.addEventListener('visibilitychange', function() {
-  if (!document.hidden) {
-    console.log('👁️ Tab visible again, refresh data...');
-    loadJobdesk();
-    loadStatistik();
-  }
+  if (!document.hidden) { console.log('👁️ Tab visible, refresh...'); loadJobdesk(); loadStatistik(); }
 });
 
 console.log('✅ Dashboard karyawan loaded. Session:', session.nama);
