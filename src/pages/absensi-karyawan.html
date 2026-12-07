@@ -24,6 +24,10 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 .animate-slide-down { animation: slideDown 0.4s ease-out; }
 @keyframes pulse-urgent { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); } 50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); } }
 .pulse-urgent { animation: pulse-urgent 2s infinite; }
+@keyframes bellRing { 0%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-15deg); } 20%, 40% { transform: rotate(15deg); } 50% { transform: rotate(0); } }
+.bell-ring { animation: bellRing 0.8s ease-in-out; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.spinning { animation: spin 0.6s ease-in-out; }
 
 @media (max-width: 768px) {
   .desktop-only { display: none !important; }
@@ -38,6 +42,28 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <p class="text-xs md:text-sm text-muted mt-1">Selamat datang, <span id="namaUser" class="font-semibold text-blue-500"></span></p>
     </div>
     <div class="flex items-center gap-2 md:gap-3 w-full md:w-auto">
+      <!-- TOMBOL LONCENG -->
+      <div class="relative">
+        <button id="btnNotif" onclick="toggleNotifDropdown()" class="relative bg-slate-500/10 hover:bg-slate-500/20 text-main p-2 md:p-2.5 rounded-xl transition-all">
+          <span id="iconLonceng" class="text-xl md:text-2xl">🔔</span>
+          <span id="badgeNotif" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] md:text-xs font-bold rounded-full w-5 h-5 md:w-6 md:h-6 flex items-center justify-center hidden">0</span>
+        </button>
+        <div id="notifDropdown" class="absolute right-0 mt-2 w-80 md:w-96 bg-card border border-color rounded-xl shadow-2xl z-50 hidden max-h-96 overflow-y-auto">
+          <div class="p-4 border-b border-color">
+            <div class="flex justify-between items-center">
+              <h3 class="font-bold text-main text-sm">Notifikasi</h3>
+              <button onclick="clearAllNotif()" class="text-xs text-blue-500 hover:text-blue-700 font-medium">Tandai Semua Dibaca</button>
+            </div>
+          </div>
+          <div id="notifList" class="divide-y divide-color">
+            <div class="p-4 text-center text-muted text-sm">Belum ada notifikasi</div>
+          </div>
+        </div>
+      </div>
+      <!-- TOMBOL SETTINGS SUARA -->
+      <button onclick="openSoundSettings()" class="bg-slate-500/10 hover:bg-slate-500/20 text-main p-2 md:p-2.5 rounded-xl transition-all" title="Pengaturan Suara">
+        <span class="text-xl md:text-2xl">⚙️</span>
+      </button>
       <select id="themeSelector" onchange="gantiTema(this.value)" class="flex-1 md:flex-none bg-main border border-color text-main text-xs md:text-sm rounded-xl focus:ring-blue-500 focus:border-blue-500 block p-2 md:p-2.5 shadow-sm outline-none cursor-pointer">
         <option value="light">☀️ Light</option><option value="dark">🌙 Dark</option><option value="emerald">🌿 Emerald</option><option value="gold">🌟 Gold</option>
       </select>
@@ -123,6 +149,43 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
+<!-- MODAL SETTINGS SUARA -->
+<div id="modalSoundSettings" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto">
+    <div class="p-6 md:p-8">
+      <div class="flex justify-between items-center mb-6">
+        <div>
+          <h3 class="font-bold text-xl md:text-2xl text-main">🔊 Pengaturan Suara</h3>
+          <p class="text-xs md:text-sm text-muted mt-1">Pilih suara notifikasi favoritmu</p>
+        </div>
+        <button onclick="closeSoundSettings()" class="text-main text-2xl hover:text-red-500">✕</button>
+      </div>
+      
+      <div class="space-y-2" id="soundList">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+      
+      <div class="mt-6 pt-6 border-t border-color">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-semibold text-main text-sm">🔕 Mode Senyap</p>
+            <p class="text-xs text-muted">Matikan semua suara notifikasi</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="toggleSilent" onchange="toggleSilentMode()" class="sr-only peer">
+            <div class="w-11 h-6 bg-slate-300 peer-focus:ring-2 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-slate-600"></div>
+          </label>
+        </div>
+      </div>
+      
+      <div class="flex justify-end gap-2 mt-6">
+        <button onclick="closeSoundSettings()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main font-semibold text-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ISTIRAHAT -->
 <div id="modalIstirahat" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl p-6 md:p-8 w-full max-w-[400px]">
     <h3 class="font-bold text-xl md:text-2xl text-main mb-2">Istirahat Sebentar</h3>
@@ -165,6 +228,315 @@ const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 const session = JSON.parse(localStorage.getItem('session'));
 if (!session || session.role !== 'karyawan') location.href = '/index.html';
 document.getElementById('namaUser').textContent = session.nama;
+
+// ==========================================
+// 10 PILIHAN SUARA NOTIFIKASI
+// ==========================================
+const soundOptions = [
+  {
+    id: 'classic',
+    name: 'Classic Beep',
+    desc: '3 nada naek (default)',
+    icon: '🎵',
+    play: () => playTones([880, 1100, 1320], [0.15, 0.15, 0.3], 'sine', 0.3)
+  },
+  {
+    id: 'double-ding',
+    name: 'Double Ding',
+    desc: '2 nada lembut',
+    icon: '🔔',
+    play: () => playTones([1200, 1600], [0.2, 0.4], 'sine', 0.25)
+  },
+  {
+    id: 'chime',
+    name: 'Chime',
+    desc: '4 nada lembut ala lonceng angin',
+    icon: '🎐',
+    play: () => playTones([1047, 1319, 1568, 2093], [0.2, 0.2, 0.2, 0.5], 'sine', 0.2)
+  },
+  {
+    id: 'alert',
+    name: 'Alert',
+    desc: 'Nada turun (seperti alarm)',
+    icon: '🚨',
+    play: () => playTones([1000, 700, 500], [0.2, 0.2, 0.4], 'square', 0.2)
+  },
+  {
+    id: 'pop',
+    name: 'Pop',
+    desc: '1 nada pendek & tajam',
+    icon: '💥',
+    play: () => playTones([600], [0.15], 'sine', 0.4)
+  },
+  {
+    id: 'bell',
+    name: 'Bell',
+    desc: 'Simulasi lonceng gereja',
+    icon: '⛪',
+    play: () => playTones([830, 830], [0.1, 0.8], 'sine', 0.3)
+  },
+  {
+    id: 'ios',
+    name: 'iOS Style',
+    desc: 'Mirip notifikasi iPhone',
+    icon: '🍎',
+    play: () => playTones([1000, 1200, 1000], [0.1, 0.1, 0.3], 'sine', 0.2)
+  },
+  {
+    id: 'whatsapp',
+    name: 'WhatsApp Style',
+    desc: 'Mirip pesan masuk WA',
+    icon: '💬',
+    play: () => playTones([800, 1000], [0.08, 0.15], 'sine', 0.25)
+  },
+  {
+    id: 'urgent',
+    name: 'Urgent',
+    desc: '5 nada cepat (untuk penting)',
+    icon: '⚡',
+    play: () => playTones([800, 900, 1000, 1100, 1200], [0.1, 0.1, 0.1, 0.1, 0.3], 'sawtooth', 0.2)
+  },
+  {
+    id: 'mandarin',
+    name: 'Mandarin Style',
+    desc: 'Nada khas Asia (3 nada)',
+    icon: '🀄',
+    play: () => playTones([523, 659, 784, 1047], [0.15, 0.15, 0.15, 0.4], 'sine', 0.25)
+  }
+];
+
+// Helper: mainkan nada
+function playTones(frequencies, durations, type = 'sine', volume = 0.3) {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const audioCtx = new AudioContext();
+    let startTime = audioCtx.currentTime;
+    
+    frequencies.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.frequency.value = freq;
+      osc.type = type;
+      gain.gain.setValueAtTime(volume, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, startTime + durations[i]);
+      osc.start(startTime);
+      osc.stop(startTime + durations[i]);
+      startTime += durations[i];
+    });
+  } catch (e) {
+    console.error('Gagal play sound:', e);
+  }
+}
+
+// Cek apakah mode senyap aktif
+function isSilentMode() {
+  return localStorage.getItem('soundSilent') === 'true';
+}
+
+// Ambil suara yang dipilih
+function getSelectedSound() {
+  return localStorage.getItem('selectedSound') || 'classic';
+}
+
+// Mainkan suara sesuai preferensi
+function playNotifSound() {
+  if (isSilentMode()) return;
+  const soundId = getSelectedSound();
+  const sound = soundOptions.find(s => s.id === soundId);
+  if (sound) sound.play();
+}
+
+// ==========================================
+// UI SETTINGS SUARA
+// ==========================================
+function openSoundSettings() {
+  const list = document.getElementById('soundList');
+  const selectedId = getSelectedSound();
+  const silent = isSilentMode();
+  
+  document.getElementById('toggleSilent').checked = silent;
+  
+  list.innerHTML = soundOptions.map(s => {
+    const isSelected = s.id === selectedId;
+    const disabled = silent ? 'opacity-50 pointer-events-none' : '';
+    return `
+      <div class="flex items-center justify-between p-3 rounded-xl border ${isSelected ? 'border-blue-500 bg-blue-500/10' : 'border-color bg-main'} ${disabled} transition-all">
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <span class="text-2xl">${s.icon}</span>
+          <div class="flex-1 min-w-0">
+            <p class="font-semibold text-sm text-main truncate">${s.name}</p>
+            <p class="text-xs text-muted truncate">${s.desc}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 ml-2">
+          <button onclick="previewSound('${s.id}')" class="bg-slate-500/10 hover:bg-slate-500/20 text-main px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1">
+            <span id="preview-icon-${s.id}">▶️</span> Preview
+          </button>
+          <button onclick="selectSound('${s.id}')" class="${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-500/10 hover:bg-slate-500/20 text-main'} px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+            ${isSelected ? '✓ Dipilih' : 'Pilih'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  
+  document.getElementById('modalSoundSettings').classList.remove('hidden');
+  document.getElementById('modalSoundSettings').classList.add('flex');
+}
+
+function closeSoundSettings() {
+  document.getElementById('modalSoundSettings').classList.add('hidden');
+  document.getElementById('modalSoundSettings').classList.remove('flex');
+}
+
+function previewSound(soundId) {
+  const sound = soundOptions.find(s => s.id === soundId);
+  if (!sound) return;
+  
+  const icon = document.getElementById(`preview-icon-${soundId}`);
+  icon.textContent = '🔊';
+  icon.parentElement.classList.add('spinning');
+  
+  sound.play();
+  
+  setTimeout(() => {
+    icon.textContent = '▶️';
+    icon.parentElement.classList.remove('spinning');
+  }, 1000);
+}
+
+function selectSound(soundId) {
+  localStorage.setItem('selectedSound', soundId);
+  // Mainkan suara yang dipilih sebagai konfirmasi
+  const sound = soundOptions.find(s => s.id === soundId);
+  if (sound) sound.play();
+  openSoundSettings(); // Refresh UI
+}
+
+function toggleSilentMode() {
+  const silent = document.getElementById('toggleSilent').checked;
+  localStorage.setItem('soundSilent', silent);
+  openSoundSettings(); // Refresh UI
+}
+
+// ==========================================
+// NOTIFIKASI
+// ==========================================
+let notifData = [];
+let unreadCount = 0;
+
+function addNotif(title, message, type = 'info') {
+  const notif = {
+    id: Date.now(),
+    title,
+    message,
+    type,
+    time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+    read: false
+  };
+  notifData.unshift(notif);
+  unreadCount++;
+  updateNotifUI();
+  playNotifSound();
+  
+  const icon = document.getElementById('iconLonceng');
+  icon.classList.add('bell-ring');
+  setTimeout(() => icon.classList.remove('bell-ring'), 800);
+}
+
+function updateNotifUI() {
+  const badge = document.getElementById('badgeNotif');
+  const list = document.getElementById('notifList');
+  
+  if (unreadCount > 0) {
+    badge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+  
+  if (notifData.length === 0) {
+    list.innerHTML = '<div class="p-4 text-center text-muted text-sm">Belum ada notifikasi</div>';
+  } else {
+    list.innerHTML = notifData.map(n => {
+      const bgColor = n.type === 'urgent' ? 'bg-red-500/10' : n.type === 'warning' ? 'bg-yellow-500/10' : 'bg-blue-500/10';
+      const icon = n.type === 'urgent' ? '🚨' : n.type === 'warning' ? '⚠️' : '📋';
+      const readClass = n.read ? 'opacity-60' : '';
+      return `
+        <div class="p-4 ${bgColor} ${readClass} hover:bg-slate-500/5 transition-colors cursor-pointer" onclick="markAsRead(${n.id})">
+          <div class="flex items-start gap-3">
+            <span class="text-xl">${icon}</span>
+            <div class="flex-1">
+              <div class="flex justify-between items-start mb-1">
+                <h4 class="font-bold text-sm text-main">${n.title}</h4>
+                <span class="text-[10px] text-muted">${n.time}</span>
+              </div>
+              <p class="text-xs text-muted">${n.message}</p>
+            </div>
+            ${!n.read ? '<span class="w-2 h-2 bg-blue-500 rounded-full"></span>' : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+function markAsRead(id) {
+  const notif = notifData.find(n => n.id === id);
+  if (notif && !notif.read) {
+    notif.read = true;
+    unreadCount = Math.max(0, unreadCount - 1);
+    updateNotifUI();
+  }
+}
+
+function clearAllNotif() {
+  notifData.forEach(n => n.read = true);
+  unreadCount = 0;
+  updateNotifUI();
+}
+
+function toggleNotifDropdown() {
+  const dropdown = document.getElementById('notifDropdown');
+  dropdown.classList.toggle('hidden');
+}
+
+// Subscribe realtime
+function subscribeToJobdesk() {
+  _supabase
+    .channel('jobdesk-changes')
+    .on('postgres_changes', 
+      { event: 'INSERT', schema: 'public', table: 'jobdesk', filter: `karyawan_id=eq.${session.id}` }, 
+      (payload) => {
+        const newJob = payload.new;
+        const urgentBadge = newJob.prioritas === 'urgent' ? ' 🚨 URGENT!' : '';
+        addNotif(
+          'Jobdesk Baru!' + urgentBadge,
+          `${newJob.judul}${newJob.deadline ? ' (Deadline: ' + newJob.deadline + ')' : ''}`,
+          newJob.prioritas === 'urgent' ? 'urgent' : 'info'
+        );
+        loadJobdesk();
+        loadStatistik();
+      }
+    )
+    .on('postgres_changes',
+      { event: 'UPDATE', schema: 'public', table: 'jobdesk', filter: `karyawan_id=eq.${session.id}` },
+      (payload) => {
+        const updatedJob = payload.new;
+        if (updatedJob.status === 'revisi') {
+          addNotif(
+            'Jobdesk Perlu Revisi! 🔄',
+            `${updatedJob.judul} - Admin meminta revisi`,
+            'warning'
+          );
+          loadJobdesk();
+        }
+      }
+    )
+    .subscribe();
+}
 
 function gantiTema(t){document.body.className='bg-main text-main min-h-screen';if(t!=='light')document.body.classList.add('theme-'+t);localStorage.setItem('appTheme',t);}
 const savedTheme=localStorage.getItem('appTheme')||'light';document.getElementById('themeSelector').value=savedTheme;gantiTema(savedTheme);
@@ -268,10 +640,19 @@ function setFilter(f){filterStatus=f;['semua','antrian','proses','revisi','seles
 async function loadStatistik(){const {data}=await _supabase.from('jobdesk').select('status').eq('karyawan_id',session.id);const list=data||[];document.getElementById('statTotal').textContent=list.length;document.getElementById('statAntrian').textContent=list.filter(j=>j.status==='antrian').length;document.getElementById('statProses').textContent=list.filter(j=>j.status==='proses').length;document.getElementById('statRevisi').textContent=list.filter(j=>j.status==='revisi').length;document.getElementById('statSelesai').textContent=list.filter(j=>j.status==='selesai').length;}
 function logout(){localStorage.removeItem('session');location.href='/index.html';}
 
+document.addEventListener('click', function(e) {
+  const dropdown = document.getElementById('notifDropdown');
+  const btn = document.getElementById('btnNotif');
+  if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
+    dropdown.classList.add('hidden');
+  }
+});
+
 loadStatus();
 loadJobdesk();
 loadStatistik();
 loadPengumuman();
+subscribeToJobdesk();
 </script>
 </body>
 </html>
