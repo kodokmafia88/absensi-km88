@@ -27,6 +27,8 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 .bell-ring { animation: bellRing 0.8s ease-in-out; }
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .spinning { animation: spin 0.6s linear infinite; }
+.sidebar-link { transition: all 0.2s; }
+.sidebar-link.active { background-color: rgba(59, 130, 246, 0.1); border-left-color: #3b82f6; color: white; }
 </style>
 </head>
 <body class="bg-main text-main min-h-screen">
@@ -36,13 +38,13 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
     <span class="text-xl font-bold text-white">🏢 Admin<span class="text-blue-500">Panel</span></span>
   </div>
   <nav class="flex-1 py-4 space-y-1 overflow-y-auto">
-    <a href="#" onclick="showPage('statistik');return false;" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span>📊</span><span class="font-medium">Statistik</span></a>
-    <a href="#" onclick="showPage('absensi');return false;" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span>🕒</span><span class="font-medium">Data Absensi</span></a>
-    <a href="#" onclick="showPage('karyawan');return false;" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span>👥</span><span class="font-medium">Karyawan</span></a>
-    <a href="#" onclick="showPage('jobdesk');return false;" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span>📋</span><span class="font-medium">Jobdesk</span></a>
-    <a href="#" onclick="showPage('pd-nameserver');return false;" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span>🌐</span><span class="font-medium">PD Nameserver</span></a>
-    <a href="#" onclick="showPage('pengumuman');return false;" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span>📢</span><span class="font-medium">Pengumuman</span></a>
-    <a href="#" onclick="showPage('izin');return false;" class="flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent hover:border-blue-500"><span>🏖️</span><span class="font-medium">Izin & Off Day</span></a>
+    <a href="#" onclick="navigateTo('statistik'); return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="statistik"><span>📊</span><span class="font-medium">Statistik</span></a>
+    <a href="#" onclick="navigateTo('absensi'); return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="absensi"><span>🕒</span><span class="font-medium">Data Absensi</span></a>
+    <a href="#" onclick="navigateTo('karyawan'); return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="karyawan"><span>👥</span><span class="font-medium">Karyawan</span></a>
+    <a href="#" onclick="navigateTo('jobdesk'); return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="jobdesk"><span>📋</span><span class="font-medium">Jobdesk</span></a>
+    <a href="#" onclick="navigateTo('pd-nameserver'); return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="pd-nameserver"><span>🌐</span><span class="font-medium">PD Nameserver</span></a>
+    <a href="#" onclick="navigateTo('pengumuman'); return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="pengumuman"><span>📢</span><span class="font-medium">Pengumuman</span></a>
+    <a href="#" onclick="navigateTo('izin'); return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="izin"><span>🏖️</span><span class="font-medium">Izin & Off Day</span></a>
   </nav>
   <div class="p-4 border-t border-slate-800">
     <button onclick="logout()" class="w-full bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white font-semibold py-2.5 rounded-lg transition-all">🚪 Logout</button>
@@ -68,8 +70,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       </div>
     </div>
 
-    <!-- STATISTIK -->
-    <section id="page-statistik">
+    <section id="page-statistik" class="page-section">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mb-6">
         <div class="bg-card rounded-xl p-4 md:p-6 shadow-sm border border-color"><p class="text-xs md:text-sm font-medium text-muted mb-1">Total Karyawan</p><h3 id="statTotal" class="text-2xl md:text-4xl font-extrabold text-main">0</h3></div>
         <div class="bg-card rounded-xl p-4 md:p-6 shadow-sm border border-color"><p class="text-xs md:text-sm font-medium text-muted mb-1">Hadir Hari Ini</p><h3 id="statHadir" class="text-2xl md:text-4xl font-extrabold text-green-600">0</h3></div>
@@ -94,8 +95,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       </div>
     </section>
 
-    <!-- ABSENSI -->
-    <section id="page-absensi" style="display:none;">
+    <section id="page-absensi" class="page-section" style="display:none;">
       <div class="bg-card rounded-xl shadow-sm border border-color p-4 mb-6 flex flex-col md:flex-row gap-3">
         <div class="flex-1"><label class="text-xs font-medium text-muted mb-1 block">Dari Tanggal</label><input type="date" id="filterDari" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm"></div>
         <div class="flex-1"><label class="text-xs font-medium text-muted mb-1 block">Sampai Tanggal</label><input type="date" id="filterSampai" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm"></div>
@@ -105,14 +105,12 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Masuk</th><th class="px-4 py-3">Keluar</th><th class="px-4 py-3">Status</th></tr></thead><tbody id="tblAbsensi"></tbody></table></div></div>
     </section>
 
-    <!-- KARYAWAN -->
-    <section id="page-karyawan" style="display:none;">
+    <section id="page-karyawan" class="page-section" style="display:none;">
       <div class="flex justify-end mb-4"><button onclick="openModalKaryawan()" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-semibold">+ Tambah Karyawan</button></div>
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Jabatan</th><th class="px-4 py-3">Departemen</th><th class="px-4 py-3">Email</th><th class="px-4 py-3">Status</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblKaryawan"></tbody></table></div></div>
     </section>
 
-    <!-- JOBDESK -->
-    <section id="page-jobdesk" style="display:none;">
+    <section id="page-jobdesk" class="page-section" style="display:none;">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-3">
         <div class="flex flex-wrap bg-card p-1.5 rounded-xl shadow-sm border border-color">
           <button onclick="setFilterJobdesk('semua')" id="fj-semua" class="px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white">Semua</button>
@@ -150,8 +148,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm min-w-[900px]"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Karyawan</th><th class="px-4 py-3">Judul</th><th class="px-4 py-3">Deadline</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">ACC</th><th class="px-4 py-3">Dibuat Oleh</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblJobdesk"></tbody></table></div></div>
     </section>
 
-    <!-- PD NAMESERVER -->
-    <section id="page-pd-nameserver" style="display:none;">
+    <section id="page-pd-nameserver" class="page-section" style="display:none;">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-3">
         <div class="flex flex-wrap bg-card p-1.5 rounded-xl shadow-sm border border-color">
           <button onclick="setFilterPD('semua')" id="fpd-semua" class="px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white">Semua</button>
@@ -165,14 +162,12 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm min-w-[900px]"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Dari</th><th class="px-4 py-3">Ke</th><th class="px-4 py-3">Provider</th><th class="px-4 py-3">NS1</th><th class="px-4 py-3">NS2</th><th class="px-4 py-3">Status</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblPD"></tbody></table></div></div>
     </section>
 
-    <!-- PENGUMUMAN -->
-    <section id="page-pengumuman" style="display:none;">
+    <section id="page-pengumuman" class="page-section" style="display:none;">
       <div class="flex justify-end mb-4"><button onclick="openModalPengumuman()" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-semibold">📢 Tulis Pengumuman</button></div>
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="p-4 border-b border-color"><h3 class="font-bold text-main">Daftar Pengumuman</h3></div><div class="table-scroll"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Waktu</th><th class="px-4 py-3">Judul</th><th class="px-4 py-3">Tipe</th><th class="px-4 py-3">Isi</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblPengumuman"></tbody></table></div></div>
     </section>
 
-    <!-- IZIN -->
-    <section id="page-izin" style="display:none;">
+    <section id="page-izin" class="page-section" style="display:none;">
       <div class="bg-card rounded-xl shadow-sm border border-color p-4 mb-6 flex flex-col md:flex-row gap-3">
         <div class="flex-1"><label class="text-xs font-medium text-muted mb-1 block">Dari Tanggal</label><input type="date" id="filterIzinDari" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm"></div>
         <div class="flex-1"><label class="text-xs font-medium text-muted mb-1 block">Sampai Tanggal</label><input type="date" id="filterIzinSampai" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm"></div>
@@ -314,6 +309,77 @@ const session = JSON.parse(localStorage.getItem('session'));
 if (!session || session.role !== 'admin') { location.href = '/index.html'; }
 
 // ==========================================
+// NAVIGATION STATE (FIX DOUBLE CLICK BUG)
+// ==========================================
+let currentPage = 'statistik';
+let isNavigating = false;
+
+function navigateTo(pageName) {
+  if (isNavigating) {
+    console.log('Navigation already in progress, ignoring...');
+    return;
+  }
+  
+  if (currentPage === pageName) {
+    console.log('Already on page:', pageName);
+    return;
+  }
+  
+  isNavigating = true;
+  console.log('Navigating to:', pageName);
+  
+  // Hide all sections
+  document.querySelectorAll('.page-section').forEach(function(section) {
+    section.style.display = 'none';
+  });
+  
+  // Remove active class from all sidebar links
+  document.querySelectorAll('.sidebar-link').forEach(function(link) {
+    link.classList.remove('active');
+  });
+  
+  // Show target section
+  const targetSection = document.getElementById('page-' + pageName);
+  if (targetSection) {
+    targetSection.style.display = 'block';
+  }
+  
+  // Add active class to clicked sidebar link
+  const activeLink = document.querySelector('.sidebar-link[data-page="' + pageName + '"]');
+  if (activeLink) {
+    activeLink.classList.add('active');
+  }
+  
+  // Update page title
+  const titles = {
+    'statistik': 'Statistik Hari Ini',
+    'absensi': 'Riwayat Absensi',
+    'karyawan': 'Manajemen Karyawan',
+    'jobdesk': 'Manajemen Jobdesk',
+    'pd-nameserver': 'PD Nameserver',
+    'pengumuman': 'Pengumuman',
+    'izin': 'Izin & Off Day'
+  };
+  document.getElementById('pageTitle').textContent = titles[pageName] || pageName;
+  
+  // Load data for the page
+  if (pageName === 'statistik') { loadStatistik(); loadKaryawanProgressChart(); }
+  else if (pageName === 'absensi') { loadAbsensi(); }
+  else if (pageName === 'karyawan') { loadKaryawan(); }
+  else if (pageName === 'jobdesk') { loadKaryawanFilter(); loadJobdesk(); }
+  else if (pageName === 'pd-nameserver') { loadPD(); }
+  else if (pageName === 'pengumuman') { loadPengumuman(); }
+  else if (pageName === 'izin') { loadIzin(); }
+  
+  currentPage = pageName;
+  
+  // Unlock navigation after a short delay
+  setTimeout(function() {
+    isNavigating = false;
+  }, 300);
+}
+
+// ==========================================
 // HELPER
 // ==========================================
 function getLocalDate(date = new Date()) {
@@ -370,39 +436,6 @@ function updateClock() {
 }
 setInterval(updateClock, 1000);
 updateClock();
-
-// ==========================================
-// NAVIGASI HALAMAN (FIXED!)
-// ==========================================
-function showPage(name) {
-  console.log('showPage called with:', name);
-  const pages = ['statistik', 'absensi', 'karyawan', 'jobdesk', 'pd-nameserver', 'pengumuman', 'izin'];
-  pages.forEach(function(p) {
-    const el = document.getElementById('page-' + p);
-    if (el) el.style.display = 'none';
-  });
-  const target = document.getElementById('page-' + name);
-  if (target) target.style.display = 'block';
-  
-  const titles = {
-    'statistik': 'Statistik Hari Ini',
-    'absensi': 'Riwayat Absensi',
-    'karyawan': 'Manajemen Karyawan',
-    'jobdesk': 'Manajemen Jobdesk',
-    'pd-nameserver': 'PD Nameserver',
-    'pengumuman': 'Pengumuman',
-    'izin': 'Izin & Off Day'
-  };
-  document.getElementById('pageTitle').textContent = titles[name] || name;
-  
-  if (name === 'statistik') { loadStatistik(); loadKaryawanProgressChart(); }
-  if (name === 'absensi') loadAbsensi();
-  if (name === 'karyawan') loadKaryawan();
-  if (name === 'jobdesk') { loadKaryawanFilter(); loadJobdesk(); }
-  if (name === 'pd-nameserver') loadPD();
-  if (name === 'pengumuman') loadPengumuman();
-  if (name === 'izin') loadIzin();
-}
 
 // ==========================================
 // FILTER VARIABLES
@@ -993,7 +1026,6 @@ async function hapusIzin(id) { if (!confirm('Yakin hapus?')) return; await _supa
 async function refreshAllData() {
   const icon = document.getElementById('refreshIcon');
   icon.classList.add('spinning');
-  const currentPage = document.querySelector('section[style*="display: block"]') ? document.querySelector('section[style*="display: block"]').id.replace('page-', '') : 'statistik';
   if (currentPage === 'statistik') { await loadStatistik(); await loadKaryawanProgressChart(); }
   else if (currentPage === 'absensi') { await loadAbsensi(); }
   else if (currentPage === 'karyawan') { await loadKaryawan(); }
@@ -1010,7 +1042,7 @@ function logout() { localStorage.removeItem('session'); location.href = '/index.
 // INIT
 // ==========================================
 console.log('✅ Admin dashboard loaded');
-loadStatistik();
+navigateTo('statistik');
 </script>
 </body>
 </html>
