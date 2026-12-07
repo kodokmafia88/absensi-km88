@@ -44,10 +44,8 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 </head>
 <body class="bg-main text-main min-h-screen">
 
-<!-- SIDEBAR MOBILE OVERLAY -->
 <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-<!-- SIDEBAR MOBILE -->
 <aside id="sidebarMobile" class="sidebar-mobile bg-slate-900 text-slate-300 flex flex-col shadow-2xl">
   <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800">
     <span class="text-xl font-bold text-white">🏢 Admin<span class="text-blue-500">Panel</span></span>
@@ -67,7 +65,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </aside>
 
-<!-- SIDEBAR DESKTOP -->
 <aside class="hidden md:flex w-64 bg-slate-900 text-slate-300 flex-col shadow-2xl fixed h-screen">
   <div class="h-16 flex items-center px-6 border-b border-slate-800">
     <span class="text-xl font-bold text-white">🏢 Admin<span class="text-blue-500">Panel</span></span>
@@ -87,7 +84,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 </aside>
 
 <main class="md:ml-64 min-h-screen bg-main">
-  <!-- TOP BAR MOBILE -->
   <div class="md:hidden sticky top-0 z-10 bg-card border-b border-color px-4 py-3 flex items-center justify-between">
     <button onclick="toggleSidebar()" class="text-main text-2xl p-1">☰</button>
     <span class="font-bold text-main">🏢 AdminPanel</span>
@@ -136,7 +132,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       </div>
     </div>
 
-    <!-- STATISTIK -->
     <section id="page-statistik" class="page-section">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mb-6">
         <div class="bg-card rounded-xl p-4 md:p-6 shadow-sm border border-color"><p class="text-xs md:text-sm font-medium text-muted mb-1">Total Karyawan</p><h3 id="statTotal" class="text-2xl md:text-4xl font-extrabold text-main">0</h3></div>
@@ -162,7 +157,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       </div>
     </section>
 
-    <!-- ABSENSI -->
     <section id="page-absensi" class="page-section" style="display:none;">
       <div class="bg-card rounded-xl shadow-sm border border-color p-4 mb-6 flex flex-col md:flex-row gap-3">
         <div class="flex-1"><label class="text-xs font-medium text-muted mb-1 block">Dari Tanggal</label><input type="date" id="filterDari" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm"></div>
@@ -173,13 +167,11 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Masuk</th><th class="px-4 py-3">Keluar</th><th class="px-4 py-3">Status</th></tr></thead><tbody id="tblAbsensi"></tbody></table></div></div>
     </section>
 
-    <!-- KARYAWAN -->
     <section id="page-karyawan" class="page-section" style="display:none;">
       <div class="flex justify-end mb-4"><button onclick="openModalKaryawan()" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-semibold">+ Tambah Karyawan</button></div>
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Jabatan</th><th class="px-4 py-3">Departemen</th><th class="px-4 py-3">Email</th><th class="px-4 py-3">Status</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblKaryawan"></tbody></table></div></div>
     </section>
 
-    <!-- JOBDESK -->
     <section id="page-jobdesk" class="page-section" style="display:none;">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-3">
         <div class="flex flex-wrap bg-card p-1.5 rounded-xl shadow-sm border border-color">
@@ -218,7 +210,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm min-w-[900px]"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Karyawan</th><th class="px-4 py-3">Judul</th><th class="px-4 py-3">Deadline</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">ACC</th><th class="px-4 py-3">Dibuat Oleh</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblJobdesk"></tbody></table></div></div>
     </section>
 
-    <!-- PD NAMESERVER -->
     <section id="page-pd-nameserver" class="page-section" style="display:none;">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-3">
         <div class="flex flex-wrap bg-card p-1.5 rounded-xl shadow-sm border border-color">
@@ -230,16 +221,14 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
         </div>
         <button onclick="openModalPD()" class="bg-emerald-600 text-white px-5 py-2.5 rounded-xl font-semibold">🌐 Kirim Request PD</button>
       </div>
-      <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm min-w-[900px]"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Dari</th><th class="px-4 py-3">Ke</th><th class="px-4 py-3">Provider</th><th class="px-4 py-3">NS1</th><th class="px-4 py-3">NS2</th><th class="px-4 py-3">Status</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblPD"></tbody></table></div></div>
+      <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm min-w-[1100px]"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Dari</th><th class="px-4 py-3">Ke</th><th class="px-4 py-3">Provider</th><th class="px-4 py-3">Domain</th><th class="px-4 py-3">NS1</th><th class="px-4 py-3">NS2</th><th class="px-4 py-3">Status</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblPD"></tbody></table></div></div>
     </section>
 
-    <!-- PENGUMUMAN -->
     <section id="page-pengumuman" class="page-section" style="display:none;">
       <div class="flex justify-end mb-4"><button onclick="openModalPengumuman()" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-semibold">📢 Tulis Pengumuman</button></div>
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="p-4 border-b border-color"><h3 class="font-bold text-main">Daftar Pengumuman</h3></div><div class="table-scroll"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Waktu</th><th class="px-4 py-3">Judul</th><th class="px-4 py-3">Tipe</th><th class="px-4 py-3">Isi</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblPengumuman"></tbody></table></div></div>
     </section>
 
-    <!-- IZIN -->
     <section id="page-izin" class="page-section" style="display:none;">
       <div class="bg-card rounded-xl shadow-sm border border-color p-4 mb-6 flex flex-col md:flex-row gap-3">
         <div class="flex-1"><label class="text-xs font-medium text-muted mb-1 block">Dari Tanggal</label><input type="date" id="filterIzinDari" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm"></div>
@@ -251,7 +240,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </main>
 
-<!-- MODAL DETAIL JOBDESK (LENGKAP DENGAN HISTORY!) -->
 <div id="modalDetailJobdesk" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[650px] max-h-[90vh] overflow-hidden flex flex-col">
     <div class="p-5 md:p-6 border-b border-color flex justify-between items-center">
@@ -262,7 +250,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL BATAL REVISI -->
 <div id="modalBatalRevisi" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-[60] p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[450px] p-6">
     <div class="text-center mb-6">
@@ -278,7 +265,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL KARYAWAN -->
 <div id="modalKaryawan" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[450px] p-6">
     <div class="flex justify-between items-center mb-4"><h3 id="titleModalKaryawan" class="font-bold text-xl text-main">Tambah Karyawan</h3><button onclick="closeModalKaryawan()" class="text-2xl">✕</button></div>
@@ -293,7 +279,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL EDIT PIN -->
 <div id="modalEditPin" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[400px] p-6">
     <h3 class="font-bold text-xl text-main mb-4">✏️ Edit PIN</h3>
@@ -305,7 +290,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL JOBDESK -->
 <div id="modalJobdesk" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] p-6 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center mb-4"><h3 id="titleModalJobdesk" class="font-bold text-xl text-main">Buat Jobdesk</h3><button onclick="closeModalJobdesk()" class="text-2xl">✕</button></div>
@@ -322,7 +306,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL PD -->
 <div id="modalPD" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[600px] p-6 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl text-main">🌐 Kirim Request PD</h3><button onclick="closeModalPD()" class="text-2xl">✕</button></div>
@@ -338,10 +321,10 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
         <option value="NAMECHEAP XINQIAN338">NAMECHEAP XINQIAN338</option>
         <option value="DYNADOT XINQIAN338">DYNADOT XINQIAN338</option>
       </select></div>
-      <div><label class="text-sm font-medium text-muted mb-1 block">Domain (opsional)</label><input id="inPDDomain" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></div>
+      <div><label class="text-sm font-medium text-muted mb-1 block">Domain (opsional)</label><input id="inPDDomain" placeholder="Contoh: contoh.com" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></div>
       <div class="grid grid-cols-2 gap-3">
-        <div><label class="text-sm font-medium text-muted mb-1 block">NS1 *</label><input id="inPDNS1" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></div>
-        <div><label class="text-sm font-medium text-muted mb-1 block">NS2 *</label><input id="inPDNS2" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">NS1 *</label><input id="inPDNS1" placeholder="ns1.example.com" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">NS2 *</label><input id="inPDNS2" placeholder="ns2.example.com" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></div>
       </div>
       <div><label class="text-sm font-medium text-muted mb-1 block">Catatan</label><textarea id="inPDCatatan" rows="2" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></textarea></div>
       <div class="bg-blue-500/5 border border-blue-500/20 rounded-xl p-4"><label class="flex items-center gap-3"><input type="checkbox" id="inPDSudahSesuai" class="w-5 h-5"><div><p class="font-semibold text-sm text-main">✅ Sudah Sesuai</p><p class="text-xs text-muted">Centang jika nameserver sudah sesuai</p></div></label></div>
@@ -350,7 +333,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL DETAIL PD -->
 <div id="modalDetailPD" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[600px] p-6 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl text-main">🌐 Detail PD</h3><button onclick="closeModalDetailPD()" class="text-2xl">✕</button></div>
@@ -358,7 +340,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL PENGUMUMAN -->
 <div id="modalPengumuman" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] p-6">
     <div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl text-main">📢 Pengumuman</h3><button onclick="closeModalPengumuman()" class="text-2xl">✕</button></div>
@@ -372,18 +353,12 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 </div>
 
 <script>
-// ==========================================
-// KONFIGURASI
-// ==========================================
 const supabaseUrl = 'https://upwuakrzoiinwpgeeiyh.supabase.co';
 const supabaseKey = 'sb_publishable_je89Iq2LMg1CVdpL2FD6Cw_23b81oEO';
 const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 const session = JSON.parse(localStorage.getItem('session'));
 if (!session || session.role !== 'admin') { location.href = '/index.html'; }
 
-// ==========================================
-// NAVIGATION STATE (FIX DOUBLE CLICK)
-// ==========================================
 let currentPage = 'statistik';
 let isNavigating = false;
 
@@ -391,7 +366,6 @@ function navigateTo(pageName) {
   if (isNavigating) return;
   if (currentPage === pageName) return;
   isNavigating = true;
-  console.log('Navigating to:', pageName);
   document.querySelectorAll('.page-section').forEach(function(section) { section.style.display = 'none'; });
   document.querySelectorAll('.sidebar-link').forEach(function(link) { link.classList.remove('active'); });
   const targetSection = document.getElementById('page-' + pageName);
@@ -418,9 +392,6 @@ function toggleSidebar() {
   document.getElementById('sidebarOverlay').classList.toggle('active');
 }
 
-// ==========================================
-// HELPER
-// ==========================================
 function getLocalDate(date) {
   date = date || new Date();
   const y = date.getFullYear();
@@ -447,9 +418,6 @@ function formatDateTimeIndo(isoStr) {
   return date.toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
-// ==========================================
-// SAPAAN & TEMA & JAM
-// ==========================================
 function updateSapaan() {
   const j = new Date().getHours();
   let s = "Halo";
@@ -481,9 +449,6 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
-// ==========================================
-// AUTO-REFRESH TOGGLE
-// ==========================================
 let autoRefreshEnabled = false;
 let autoRefreshInterval = null;
 
@@ -506,9 +471,6 @@ function stopAutoRefresh() {
 const savedAutoRefresh = localStorage.getItem('autoRefreshEnabled');
 if (savedAutoRefresh === 'true') { autoRefreshEnabled = true; document.getElementById('toggleAutoRefresh').checked = true; startAutoRefresh(); }
 
-// ==========================================
-// FILTER VARIABLES
-// ==========================================
 var filterJobdeskStatus = 'semua';
 var filterTanggalMode = 'today';
 var filterTanggalDari = null;
@@ -516,9 +478,6 @@ var filterTanggalSampai = null;
 var filterKaryawanId = 'all';
 var filterPDStatus = 'semua';
 
-// ==========================================
-// STATISTIK
-// ==========================================
 async function loadStatistik() {
   const today = getLocalDate();
   const { data: kar } = await _supabase.from('karyawan').select('id').eq('status', 'aktif');
@@ -542,9 +501,6 @@ async function loadStatistik() {
   document.getElementById('tblHariIni').innerHTML = html || '<tr><td colspan="5" class="px-6 py-8 text-center text-muted">Belum ada aktivitas hari ini.</td></tr>';
 }
 
-// ==========================================
-// CHART
-// ==========================================
 var chartHarian = null;
 var chartTotal = null;
 
@@ -608,9 +564,6 @@ async function loadKaryawanProgressChart() {
   });
 }
 
-// ==========================================
-// ABSENSI
-// ==========================================
 async function loadAbsensi() {
   const d = document.getElementById('filterDari').value || '2000-01-01';
   const s = document.getElementById('filterSampai').value || '2100-01-01';
@@ -632,9 +585,6 @@ window.exportCSV = async function() {
   a.click();
 };
 
-// ==========================================
-// KARYAWAN
-// ==========================================
 async function loadKaryawan() {
   const { data } = await _supabase.from('karyawan').select('*').order('nama', { ascending: true });
   document.getElementById('tblKaryawan').innerHTML = (data || []).map(function(k) {
@@ -674,9 +624,6 @@ async function simpanPinBaru() {
   loadKaryawan();
 }
 
-// ==========================================
-// JOBDESK
-// ==========================================
 async function loadKaryawanFilter() {
   const { data } = await _supabase.from('karyawan').select('id, nama').eq('status', 'aktif').order('nama', { ascending: true });
   const select = document.getElementById('filterKaryawan');
@@ -810,26 +757,19 @@ async function simpanJobdesk() {
 }
 async function hapusJobdesk(id) { if (!confirm('Yakin hapus?')) return; await _supabase.from('jobdesk').update({ updated_by_admin: session.nama + ' (HAPUS)', updated_at: new Date().toISOString() }).eq('id', id); await _supabase.from('jobdesk').delete().eq('id', id); loadJobdesk(); loadKaryawanProgressChart(); }
 
-// ==========================================
-// MODAL DETAIL JOBDESK (LENGKAP DENGAN HISTORY!)
-// ==========================================
 async function openDetailJobdesk(id) {
   const { data, error } = await _supabase.from('jobdesk').select('*, karyawan(nama, jabatan)').eq('id', id).single();
   if (error || !data) return alert('Jobdesk tidak ditemukan');
-  
   const createdTime = formatDateTimeIndo(data.created_at);
   const updatedTime = data.updated_at ? formatDateTimeIndo(data.updated_at) : null;
   const createdBy = data.created_by_admin || 'Unknown';
   const updatedBy = data.updated_by_admin || '-';
-  
   const statusBadge = { antrian: 'bg-yellow-500/20 text-yellow-500 border-yellow-500/30', proses: 'bg-blue-500/20 text-blue-500 border-blue-500/30', revisi: 'bg-orange-500/20 text-orange-500 border-orange-500/30', selesai: 'bg-green-500/20 text-green-500 border-green-500/30', menunggu_acc: 'bg-purple-500/20 text-purple-500 border-purple-500/30' }[data.status] || 'bg-slate-500/20 text-muted';
   const urgentBadge = data.prioritas === 'urgent' ? '<span class="bg-red-500 text-white px-2 py-0.5 rounded text-[10px] font-bold">🔥 URGENT</span>' : '';
   const selfBadge = data.is_self_assigned ? '<span class="bg-purple-500 text-white px-2 py-0.5 rounded text-[10px] font-bold">📝 SELF</span>' : '';
   const accBadge = data.approved_by_admin ? (data.approved_by_admin === 'DITOLAK' ? '<span class="bg-red-500 text-white px-2 py-0.5 rounded text-[10px] font-bold">❌ DITOLAK</span>' : '<span class="bg-green-500 text-white px-2 py-0.5 rounded text-[10px] font-bold">✅ ' + data.approved_by_admin + '</span>') : (data.is_self_assigned ? '<span class="bg-yellow-500/20 text-yellow-600 px-2 py-0.5 rounded text-[10px] font-bold">⏳ PENDING</span>' : '');
   const mulaiWaktu = data.tanggal_mulai ? formatDateTimeIndo(data.tanggal_mulai) : '-';
   const selesaiWaktu = data.tanggal_selesai ? formatDateTimeIndo(data.tanggal_selesai) : '-';
-  
-  // Load history
   const { data: historyData } = await _supabase.from('jobdesk_history').select('*').eq('jobdesk_id', id).order('created_at', { ascending: false });
   const actionLabels = { 'create': '📝 Dibuat', 'edit': '✏️ Diedit', 'status_change': '🔄 Status', 'self_assign': '➕ Self-assign', 'admin_approve': '✅ ACC', 'admin_reject': '❌ Ditolak', 'selesai_sebagian': '⏳ Sebagian', 'create_lanjutan': '📋 Lanjutan', 'admin_revisi': '🔄 Revisi', 'admin_batal_revisi': '✅ Batal Revisi' };
   const historyHtml = (historyData || []).slice(0, 10).map(function(h) {
@@ -839,9 +779,7 @@ async function openDetailJobdesk(id) {
     const noteHtml = h.note ? '<div class="mt-1 text-[10px] text-muted italic truncate">💬 ' + h.note + '</div>' : '';
     return '<div class="flex items-start gap-2 py-2 border-b border-color last:border-0"><div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-semibold text-xs text-main">' + label + '</span>' + roleBadge + '</div><p class="text-[10px] text-muted mt-0.5">oleh <span class="font-medium">' + h.performed_by + '</span> • ' + waktu + '</p>' + noteHtml + '</div></div>';
   }).join('');
-  
   const rescheduledInfo = data.rescheduled_date ? '<div class="bg-orange-500/10 rounded-lg p-2 border border-orange-500/20"><p class="text-xs text-orange-500 font-semibold">📅 Dijadwalkan Ulang: ' + formatTanggalIndo(data.rescheduled_date) + '</p>' + (data.remaining_work ? '<p class="text-[10px] text-muted mt-1"><span class="font-semibold">Sisa:</span> ' + data.remaining_work + '</p>' : '') + '</div>' : '';
-  
   document.getElementById('detailJobdeskContent').innerHTML = '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><div class="flex flex-wrap items-center gap-1.5 mb-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold border ' + statusBadge + '">' + data.status.toUpperCase().replace('_', ' ') + '</span>' + urgentBadge + ' ' + selfBadge + ' ' + accBadge + (data.deadline ? '<span class="text-[10px] font-medium text-red-500 bg-red-500/10 px-2 py-0.5 rounded border border-red-500/20">⏰ ' + data.deadline + '</span>' : '') + '</div><h2 class="font-bold text-base md:text-lg text-main mb-1 leading-tight">' + data.judul + '</h2><p class="text-xs text-muted"><span class="font-semibold">👤</span> ' + (data.karyawan ? data.karyawan.nama : 'Unknown') + ' <span class="text-muted">(' + (data.karyawan ? data.karyawan.jabatan : '-') + ')</span></p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-3"><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><div class="flex items-center justify-between mb-2"><h4 class="font-semibold text-xs text-main">📝 Detail Pekerjaan</h4><button onclick="toggleDescFull(this)" class="text-[10px] text-blue-500 hover:text-blue-700 font-medium">Tampilkan semua</button></div><div class="desc-truncate text-xs text-main whitespace-pre-wrap leading-relaxed bg-card rounded-lg p-2 border border-color max-h-32 overflow-y-auto">' + (data.deskripsi || 'Tidak ada deskripsi') + '</div></div><div class="space-y-2"><div class="bg-blue-500/5 rounded-xl p-3 border border-blue-500/20"><p class="text-[10px] text-muted mb-0.5">⏱️ Mulai Dikerjakan</p><p class="text-xs font-semibold text-main">' + mulaiWaktu + '</p></div><div class="bg-green-500/5 rounded-xl p-3 border border-green-500/20"><p class="text-[10px] text-muted mb-0.5">✅ Selesai</p><p class="text-xs font-semibold text-main">' + selesaiWaktu + '</p></div>' + rescheduledInfo + '</div></div><div class="grid grid-cols-2 gap-2"><div class="bg-slate-500/5 rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">📝 Dibuat oleh</p><p class="text-xs font-semibold text-blue-500">' + createdBy + '</p><p class="text-[10px] text-muted">' + createdTime + '</p></div><div class="bg-slate-500/5 rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">✏️ Terakhir diubah</p><p class="text-xs font-semibold text-orange-500">' + updatedBy + '</p><p class="text-[10px] text-muted">' + (updatedTime || 'Belum ada') + '</p></div></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-2">📜 Riwayat Perubahan (' + (historyData ? historyData.length : 0) + ')</h4><div class="max-h-48 overflow-y-auto space-y-0">' + (historyData && historyData.length > 0 ? historyHtml : '<p class="text-xs text-muted text-center py-2">Belum ada riwayat perubahan</p>') + '</div></div>';
   document.getElementById('modalDetailJobdesk').style.display = 'flex';
 }
@@ -854,28 +792,29 @@ function toggleDescFull(btn) {
 
 function closeModalDetailJobdesk() { document.getElementById('modalDetailJobdesk').style.display = 'none'; }
 
-// ==========================================
-// PD NAMESERVER
-// ==========================================
 async function loadPD() {
   const { data, error } = await _supabase.from('pd_nameserver').select('*').order('created_at', { ascending: false });
   if (error) { console.error(error); return; }
   let filtered = data || [];
-  if (filterPDStatus === 'sent') filtered = filtered.filter(function(p) { return p.dari_role === 'admin' && p.dari_nama === session.nama; });
-  else if (filterPDStatus === 'received') filtered = filtered.filter(function(p) { return p.ke_role === 'admin' && p.ke_nama === session.nama; });
+  if (filterPDStatus === 'sent') filtered = filtered.filter(function(p) { return p.dari_role === 'admin'; });
+  else if (filterPDStatus === 'received') filtered = filtered.filter(function(p) { return p.ke_role === 'admin'; });
   else if (filterPDStatus === 'wait') filtered = filtered.filter(function(p) { return p.status === 'wait'; });
   else if (filterPDStatus === 'done') filtered = filtered.filter(function(p) { return p.status === 'done'; });
   const tbody = document.getElementById('tblPD');
-  if (filtered.length === 0) { tbody.innerHTML = '<tr><td colspan="8" class="px-6 py-10 text-center text-muted">Belum ada request PD.</td></tr>'; return; }
+  if (filtered.length === 0) { tbody.innerHTML = '<tr><td colspan="9" class="px-6 py-10 text-center text-muted">Belum ada request PD.</td></tr>'; return; }
   tbody.innerHTML = filtered.map(function(p) {
     const statusBadge = p.status === 'done' ? 'bg-green-500/20 text-green-500' : 'bg-yellow-500/20 text-yellow-600';
     const statusLabel = p.status === 'done' ? '✅ Done' : '⏳ Wait';
     const sudahBadge = p.sudah_sesuai ? '<span class="text-green-500 text-xs">✅ Sesuai</span>' : '<span class="text-red-500 text-xs">❌ Belum</span>';
     const waktu = new Date(p.created_at).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
     let actionBtns = '<button onclick="openDetailPD(' + p.id + ')" class="text-blue-500 bg-blue-500/10 px-2 py-1.5 rounded-lg text-xs font-medium">Detail</button>';
-    if (p.ke_role === 'admin' && p.ke_nama === session.nama && p.status === 'wait') { actionBtns += '<button onclick="updatePDStatus(' + p.id + ', \'done\')" class="text-green-500 bg-green-500/10 px-2 py-1.5 rounded-lg text-xs font-medium">Done</button>'; actionBtns += '<button onclick="updatePDStatus(' + p.id + ', \'wait\')" class="text-yellow-500 bg-yellow-500/10 px-2 py-1.5 rounded-lg text-xs font-medium">Wait</button>'; }
-    else if (p.dari_role === 'admin' && p.dari_nama === session.nama) { actionBtns += '<span class="text-xs text-muted">' + (p.status === 'done' ? '✅ Selesai' : '⏳ Menunggu') + '</span>'; }
-    return '<tr class="hover:bg-slate-500/5"><td class="px-4 py-3 text-xs text-muted">' + waktu + '</td><td class="px-4 py-3 text-xs font-semibold text-main">' + p.dari_nama + '</td><td class="px-4 py-3 text-xs font-semibold text-main">' + p.ke_nama + '</td><td class="px-4 py-3 text-xs text-main">' + p.provider + '</td><td class="px-4 py-3 text-xs text-muted font-mono">' + p.nameserver1 + '</td><td class="px-4 py-3 text-xs text-muted font-mono">' + p.nameserver2 + '</td><td class="px-4 py-3"><span class="px-2 py-1 rounded-full text-xs font-semibold ' + statusBadge + '">' + statusLabel + '</span><br>' + sudahBadge + '</td><td class="px-4 py-3 text-center flex justify-center gap-1 flex-wrap">' + actionBtns + '</td></tr>';
+    if (p.ke_role === 'admin' && p.status === 'wait') {
+      actionBtns += '<button onclick="updatePDStatus(' + p.id + ', \'done\')" class="text-green-500 bg-green-500/10 px-2 py-1.5 rounded-lg text-xs font-medium ml-1">Done</button>';
+      actionBtns += '<button onclick="updatePDStatus(' + p.id + ', \'wait\')" class="text-yellow-500 bg-yellow-500/10 px-2 py-1.5 rounded-lg text-xs font-medium ml-1">Wait</button>';
+    } else if (p.dari_role === 'admin') {
+      actionBtns += '<span class="text-xs text-muted ml-1">' + (p.status === 'done' ? '✅ Selesai' : '⏳ Menunggu') + '</span>';
+    }
+    return '<tr class="hover:bg-slate-500/5"><td class="px-4 py-3 text-xs text-muted">' + waktu + '</td><td class="px-4 py-3 text-xs font-semibold text-main">' + p.dari_nama + '</td><td class="px-4 py-3 text-xs font-semibold text-main">' + p.ke_nama + '</td><td class="px-4 py-3 text-xs text-main">' + p.provider + '</td><td class="px-4 py-3 text-xs text-muted">' + (p.domain || '-') + '</td><td class="px-4 py-3 text-xs text-muted font-mono break-all">' + p.nameserver1 + '</td><td class="px-4 py-3 text-xs text-muted font-mono break-all">' + p.nameserver2 + '</td><td class="px-4 py-3"><span class="px-2 py-1 rounded-full text-xs font-semibold ' + statusBadge + '">' + statusLabel + '</span><br>' + sudahBadge + '</td><td class="px-4 py-3 text-center flex justify-center gap-1 flex-wrap">' + actionBtns + '</td></tr>';
   }).join('');
 }
 
@@ -945,9 +884,6 @@ async function openDetailPD(id) {
 }
 function closeModalDetailPD() { document.getElementById('modalDetailPD').style.display = 'none'; }
 
-// ==========================================
-// PENGUMUMAN
-// ==========================================
 async function loadPengumuman() {
   const { data } = await _supabase.from('pengumuman').select('*').order('created_at', { ascending: false });
   const list = data || [];
@@ -974,9 +910,6 @@ async function simpanPengumuman() {
 }
 async function hapusPengumuman(id) { if (!confirm('Yakin hapus?')) return; await _supabase.from('pengumuman').delete().eq('id', id); loadPengumuman(); }
 
-// ==========================================
-// IZIN
-// ==========================================
 async function loadIzin() {
   const d = document.getElementById('filterIzinDari').value || '2000-01-01';
   const s = document.getElementById('filterIzinSampai').value || '2100-01-01';
@@ -991,9 +924,6 @@ async function loadIzin() {
 }
 async function hapusIzin(id) { if (!confirm('Yakin hapus?')) return; await _supabase.from('log_izin').delete().eq('id', id); loadIzin(); }
 
-// ==========================================
-// NOTIFIKASI ADMIN
-// ==========================================
 let adminNotifData = [];
 let adminUnreadCount = 0;
 
@@ -1026,9 +956,6 @@ function markAdminNotifRead(id) { const notif = adminNotifData.find(function(n) 
 function clearAdminNotif() { adminNotifData.forEach(function(n) { n.read = true; }); adminUnreadCount = 0; updateAdminNotifUI(); }
 function toggleAdminNotifDropdown() { const dropdown = document.getElementById('adminNotifDropdown'); dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none'; }
 
-// ==========================================
-// REALTIME SUBSCRIPTION
-// ==========================================
 function subscribeToKaryawanChanges() {
   _supabase.channel('admin-karyawan-changes')
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'jobdesk' }, function(payload) {
@@ -1047,9 +974,6 @@ function subscribeToKaryawanChanges() {
     .subscribe();
 }
 
-// ==========================================
-// REFRESH
-// ==========================================
 async function refreshAllData() {
   const icon = document.getElementById('refreshIcon');
   icon.classList.add('spinning');
@@ -1065,16 +989,12 @@ async function refreshAllData() {
 
 function logout() { localStorage.removeItem('session'); location.href = '/index.html'; }
 
-// Close dropdown when click outside
 document.addEventListener('click', function(e) {
   const dropdown = document.getElementById('adminNotifDropdown');
   const btn = e.target.closest('button[onclick*="toggleAdminNotifDropdown"]');
   if (dropdown && dropdown.style.display !== 'none' && !dropdown.contains(e.target) && !btn) { dropdown.style.display = 'none'; }
 });
 
-// ==========================================
-// INIT
-// ==========================================
 console.log('✅ Admin dashboard loaded');
 navigateTo('statistik');
 subscribeToKaryawanChanges();
