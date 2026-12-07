@@ -93,7 +93,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
         <h3 id="pageTitle" class="text-2xl md:text-3xl font-bold text-main tracking-tight mt-1">Statistik Hari Ini</h3>
         <p class="text-sm md:text-base text-muted mt-1">Pantau aktivitas dan performa karyawan secara real-time.</p>
       </div>
-      <div class="hidden md:flex items-center gap-3">
+      <div class="hidden md:flex items-center gap-3 flex-wrap">
         <div class="relative">
           <button onclick="toggleAdminNotifDropdown()" class="relative bg-slate-500/10 hover:bg-slate-500/20 text-main p-2 rounded-xl transition-all">
             <span id="adminIconLonceng" class="text-xl">🔔</span>
@@ -114,6 +114,14 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
         <button onclick="refreshAllData()" class="bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 p-2 rounded-xl transition-all flex items-center gap-1" title="Refresh Data">
           <span id="refreshIcon" class="text-xl">🔄</span>
         </button>
+        <!-- TOGGLE AUTO-REFRESH -->
+        <div class="flex items-center gap-2 bg-card border border-color rounded-xl px-3 py-2">
+          <span class="text-xs font-medium text-muted">⚡ Auto</span>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="toggleAutoRefresh" onchange="toggleAutoRefresh()" class="sr-only peer">
+            <div class="w-9 h-5 bg-slate-300 peer-focus:ring-2 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-500"></div>
+          </label>
+        </div>
         <select id="themeSelector" onchange="gantiTema(this.value)" class="bg-card border border-color text-main text-sm rounded-lg p-2.5 shadow-sm outline-none">
           <option value="light">☀️ Light</option><option value="dark">🌙 Dark</option><option value="emerald">🌿 Emerald</option><option value="gold">🌟 Gold</option>
         </select>
@@ -128,31 +136,21 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
         <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color"><p class="text-xs md:text-sm font-medium text-muted mb-1">Belum Absen</p><h3 id="statBelum" class="text-2xl md:text-4xl font-extrabold text-orange-500">0</h3></div>
         <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color"><p class="text-xs md:text-sm font-medium text-muted mb-1">Sudah Pulang</p><h3 id="statPulang" class="text-2xl md:text-4xl font-extrabold text-indigo-600">0</h3></div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8">
-        <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color">
-          <h3 class="font-bold text-base md:text-lg text-main mb-4">📊 Progress Jobdesk <span class="text-xs text-muted font-normal" id="chartTanggalLabel">(Hari Ini)</span></h3>
-          <div class="relative" style="max-width: 250px; margin: 0 auto;">
-            <canvas id="jobdeskChart"></canvas>
-            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span id="chartPersentase" class="text-3xl md:text-4xl font-extrabold text-main">0%</span>
-              <span class="text-xs text-muted">Selesai</span>
-            </div>
-          </div>
+
+      <!-- CHART PROGRESS PER KARYAWAN (BARU!) -->
+      <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color mb-6 md:mb-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-2">
+          <h3 class="font-bold text-base md:text-lg text-main">📊 Progress Jobdesk Per Karyawan</h3>
+          <span class="text-xs text-muted">Persentase jobdesk selesai per karyawan</span>
         </div>
-        <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color md:col-span-2">
-          <h3 class="font-bold text-base md:text-lg text-main mb-4">📋 Ringkasan Jobdesk <span class="text-xs text-muted font-normal" id="chartTanggalLabel2">(Hari Ini)</span></h3>
-          <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-            <div class="bg-slate-500/5 rounded-xl p-3 text-center"><p class="text-xs text-muted mb-1">Total</p><p id="chartTotal" class="text-2xl font-extrabold text-main">0</p></div>
-            <div class="bg-yellow-500/10 rounded-xl p-3 text-center"><p class="text-xs text-yellow-600 mb-1">Antrian</p><p id="chartAntrian" class="text-2xl font-extrabold text-yellow-600">0</p></div>
-            <div class="bg-blue-500/10 rounded-xl p-3 text-center"><p class="text-xs text-blue-600 mb-1">Proses</p><p id="chartProses" class="text-2xl font-extrabold text-blue-600">0</p></div>
-            <div class="bg-orange-500/10 rounded-xl p-3 text-center"><p class="text-xs text-orange-600 mb-1">Revisi</p><p id="chartRevisi" class="text-2xl font-extrabold text-orange-600">0</p></div>
-            <div class="bg-green-500/10 rounded-xl p-3 text-center"><p class="text-xs text-green-600 mb-1">Selesai</p><p id="chartSelesai" class="text-2xl font-extrabold text-green-600">0</p></div>
-          </div>
-          <div class="mt-4 p-3 bg-blue-500/5 rounded-xl border border-blue-500/20">
-            <p class="text-xs text-main"><span class="font-bold">💡 Info:</span> <span id="chartInfo">Memuat data...</span></p>
-          </div>
+        <div style="position: relative; height: 350px; width: 100%;">
+          <canvas id="karyawanProgressChart"></canvas>
+        </div>
+        <div id="karyawanProgressInfo" class="mt-4 p-3 bg-blue-500/5 rounded-xl border border-blue-500/20">
+          <p class="text-xs text-main"><span class="font-bold">💡 Info:</span> <span id="karyawanInfoText">Memuat data...</span></p>
         </div>
       </div>
+
       <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color overflow-hidden">
         <div class="p-4 md:p-6 border-b border-color"><h3 class="font-bold text-base md:text-lg text-main">Aktivitas Hari Ini</h3></div>
         <div class="table-scroll"><table class="w-full text-left text-sm min-w-[600px]"><thead class="bg-slate-500/10 text-muted font-medium border-b border-color"><tr><th class="px-4 md:px-6 py-3 md:py-4">Nama</th><th class="px-4 md:px-6 py-3 md:py-4">Jabatan</th><th class="px-4 md:px-6 py-3 md:py-4">Masuk</th><th class="px-4 md:px-6 py-3 md:py-4">Keluar</th><th class="px-4 md:px-6 py-3 md:py-4">Status</th></tr></thead><tbody id="tblHariIni" class="divide-y divide-color"></tbody></table></div>
@@ -323,12 +321,52 @@ let filterTanggalDari=null;
 let filterTanggalSampai=null;
 let filterKaryawanId='all';
 
+// ==========================================
+// AUTO-REFRESH TOGGLE
+// ==========================================
+let autoRefreshEnabled = false;
+let autoRefreshInterval = null;
+
+function toggleAutoRefresh() {
+  autoRefreshEnabled = document.getElementById('toggleAutoRefresh').checked;
+  localStorage.setItem('autoRefreshEnabled', autoRefreshEnabled);
+  
+  if (autoRefreshEnabled) {
+    startAutoRefresh();
+  } else {
+    stopAutoRefresh();
+  }
+}
+
+function startAutoRefresh() {
+  stopAutoRefresh();
+  autoRefreshInterval = setInterval(() => {
+    console.log('⚡ Auto-refresh triggered');
+    refreshAllData();
+  }, 30000); // 30 detik
+}
+
+function stopAutoRefresh() {
+  if (autoRefreshInterval) {
+    clearInterval(autoRefreshInterval);
+    autoRefreshInterval = null;
+  }
+}
+
+// Load saved preference
+const savedAutoRefresh = localStorage.getItem('autoRefreshEnabled');
+if (savedAutoRefresh === 'true') {
+  autoRefreshEnabled = true;
+  document.getElementById('toggleAutoRefresh').checked = true;
+  startAutoRefresh();
+}
+
 function showPage(name){
   ['statistik','absensi','karyawan','jobdesk','pengumuman','izin'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
   document.getElementById('page-'+name).classList.remove('hidden');
   const t={statistik:'Statistik Hari Ini',absensi:'Riwayat Absensi',karyawan:'Manajemen Karyawan',jobdesk:'Manajemen Jobdesk',pengumuman:'Pengumuman Karyawan',izin:'Izin & Off Day'};
   document.getElementById('pageTitle').textContent=t[name];
-  if(name==='statistik'){loadStatistik();loadJobdeskChart();}
+  if(name==='statistik'){loadStatistik();loadKaryawanProgressChart();}
   if(name==='absensi')loadAbsensi();
   if(name==='karyawan')loadKaryawan();
   if(name==='jobdesk'){loadKaryawanFilter();loadJobdesk();}
@@ -347,48 +385,145 @@ async function loadStatistik(){
   document.getElementById('tblHariIni').innerHTML=html||`<tr><td colspan="5" class="px-6 py-8 text-center text-muted">Belum ada aktivitas hari ini.</td></tr>`;
 }
 
-let jobdeskChart = null;
-async function loadJobdeskChart() {
-  const todayLocal = getLocalDate();
-  const { start: startUTC, end: endUTC } = localDateToUTCRange(todayLocal);
-  const todayFormatted = formatTanggalIndo(todayLocal);
-  document.getElementById('chartTanggalLabel').textContent = `(${todayFormatted})`;
-  document.getElementById('chartTanggalLabel2').textContent = `(${todayFormatted})`;
-  const { data, error } = await _supabase.from('jobdesk').select('status').gte('created_at', startUTC).lte('created_at', endUTC);
-  if (error) { console.error(error); return; }
-  const list = data || [];
-  const total = list.length;
-  const antrian = list.filter(j => j.status === 'antrian').length;
-  const proses = list.filter(j => j.status === 'proses').length;
-  const revisi = list.filter(j => j.status === 'revisi').length;
-  const selesai = list.filter(j => j.status === 'selesai').length;
-  const persentase = total > 0 ? Math.round((selesai / total) * 100) : 0;
-  document.getElementById('chartTotal').textContent = total;
-  document.getElementById('chartAntrian').textContent = antrian;
-  document.getElementById('chartProses').textContent = proses;
-  document.getElementById('chartRevisi').textContent = revisi;
-  document.getElementById('chartSelesai').textContent = selesai;
-  document.getElementById('chartPersentase').textContent = persentase + '%';
-  document.getElementById('chartInfo').textContent = total === 0 ? `Belum ada jobdesk hari ini (${todayFormatted}).` : `Hari ini (${todayFormatted}): ${total} jobdesk, ${selesai} selesai (${persentase}%).`;
-  const ctx = document.getElementById('jobdeskChart').getContext('2d');
-  if (jobdeskChart) jobdeskChart.destroy();
+// ==========================================
+// CHART PROGRESS PER KARYAWAN (BAR CHART)
+// ==========================================
+let karyawanProgressChart = null;
+
+async function loadKaryawanProgressChart() {
+  console.log('📊 Loading karyawan progress chart...');
+  
+  // Ambil semua karyawan aktif
+  const { data: karyawan, error: karError } = await _supabase.from('karyawan').select('id, nama').eq('status', 'aktif').order('nama', { ascending: true });
+  if (karError) { console.error('Error load karyawan:', karError); return; }
+  
+  if (!karyawan || karyawan.length === 0) {
+    document.getElementById('karyawanInfoText').textContent = 'Belum ada karyawan aktif.';
+    return;
+  }
+  
+  // Ambil semua jobdesk
+  const { data: jobdesks, error: jobError } = await _supabase.from('jobdesk').select('karyawan_id, status');
+  if (jobError) { console.error('Error load jobdesk:', jobError); return; }
+  
+  // Hitung progress per karyawan
+  const karyawanData = karyawan.map(k => {
+    const jobdeskKaryawan = (jobdesks || []).filter(j => j.karyawan_id === k.id);
+    const total = jobdeskKaryawan.length;
+    const selesai = jobdeskKaryawan.filter(j => j.status === 'selesai').length;
+    const antrian = jobdeskKaryawan.filter(j => j.status === 'antrian').length;
+    const proses = jobdeskKaryawan.filter(j => j.status === 'proses').length;
+    const revisi = jobdeskKaryawan.filter(j => j.status === 'revisi').length;
+    const menungguAcc = jobdeskKaryawan.filter(j => j.status === 'menunggu_acc').length;
+    const persentase = total > 0 ? Math.round((selesai / total) * 100) : 0;
+    
+    return {
+      nama: k.nama,
+      total, selesai, antrian, proses, revisi, menungguAcc, persentase
+    };
+  });
+  
+  // Sort by persentase (tertinggi dulu)
+  karyawanData.sort((a, b) => b.persentase - a.persentase);
+  
+  const labels = karyawanData.map(k => k.nama);
+  const persentaseData = karyawanData.map(k => k.persentase);
+  const selesaiData = karyawanData.map(k => k.selesai);
+  const totalData = karyawanData.map(k => k.total);
+  
+  // Update info text
+  const topPerformer = karyawanData[0];
+  const infoText = karyawanData.length > 0 
+    ? `🏆 Top performer: ${topPerformer.nama} (${topPerformer.persentase}% selesai dari ${topPerformer.total} jobdesk). Total ${karyawanData.reduce((sum, k) => sum + k.total, 0)} jobdesk, ${karyawanData.reduce((sum, k) => sum + k.selesai, 0)} selesai.`
+    : 'Belum ada data jobdesk.';
+  document.getElementById('karyawanInfoText').textContent = infoText;
+  
+  // Render chart
+  const ctx = document.getElementById('karyawanProgressChart').getContext('2d');
+  if (karyawanProgressChart) karyawanProgressChart.destroy();
+  
   const isDark = document.body.classList.contains('theme-dark');
   const textColor = isDark ? '#f8fafc' : '#0f172a';
-  const fontSize = window.innerWidth < 768 ? 10 : 12;
-  jobdeskChart = new Chart(ctx, {
-    type: 'doughnut',
-    data: { labels: ['Selesai', 'Antrian', 'Proses', 'Revisi'], datasets: [{ data: [selesai, antrian, proses, revisi], backgroundColor: ['#22c55e', '#eab308', '#3b82f6', '#f97316'], borderColor: isDark ? '#1e293b' : '#ffffff', borderWidth: 3, hoverOffset: 8 }] },
-    options: { responsive: true, maintainAspectRatio: true, cutout: '70%', plugins: { legend: { position: 'bottom', labels: { color: textColor, padding: 10, usePointStyle: true, pointStyle: 'circle', font: { size: fontSize, family: 'Inter' } } }, tooltip: { backgroundColor: isDark ? '#1e293b' : '#ffffff', titleColor: textColor, bodyColor: textColor, borderColor: isDark ? '#334155' : '#e2e8f0', borderWidth: 1, padding: 10, callbacks: { label: function(context) { const label = context.label || ''; const value = context.parsed || 0; const pct = total > 0 ? Math.round((value / total) * 100) : 0; return `${label}: ${value} (${pct}%)`; } } } }, animation: { animateScale: true, animateRotate: true, duration: 1000 } }
+  const gridColor = isDark ? '#334155' : '#e2e8f0';
+  
+  karyawanProgressChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: '% Selesai',
+          data: persentaseData,
+          backgroundColor: persentaseData.map(p => {
+            if (p >= 80) return 'rgba(34, 197, 94, 0.8)'; // hijau
+            if (p >= 50) return 'rgba(59, 130, 246, 0.8)'; // biru
+            if (p >= 25) return 'rgba(234, 179, 8, 0.8)'; // kuning
+            return 'rgba(239, 68, 68, 0.8)'; // merah
+          }),
+          borderColor: persentaseData.map(p => {
+            if (p >= 80) return '#22c55e';
+            if (p >= 50) return '#3b82f6';
+            if (p >= 25) return '#eab308';
+            return '#ef4444';
+          }),
+          borderWidth: 2,
+          borderRadius: 6,
+          barPercentage: 0.6,
+          categoryPercentage: 0.8
+        }
+      ]
+    },
+    options: {
+      indexAxis: 'y', // Horizontal bar chart
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: isDark ? '#1e293b' : '#ffffff',
+          titleColor: textColor,
+          bodyColor: textColor,
+          borderColor: gridColor,
+          borderWidth: 1,
+          padding: 12,
+          callbacks: {
+            label: function(context) {
+              const k = karyawanData[context.dataIndex];
+              return [
+                `Progress: ${k.persentase}%`,
+                `Selesai: ${k.selesai}/${k.total}`,
+                `Antrian: ${k.antrian}`,
+                `Proses: ${k.proses}`,
+                `Revisi: ${k.revisi}`,
+                k.menungguAcc > 0 ? `Menunggu ACC: ${k.menungguAcc}` : null
+              ].filter(Boolean);
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          max: 100,
+          ticks: {
+            color: textColor,
+            callback: function(value) { return value + '%'; },
+            font: { size: 11, family: 'Inter' }
+          },
+          grid: { color: gridColor, drawBorder: false }
+        },
+        y: {
+          ticks: {
+            color: textColor,
+            font: { size: 12, weight: '600', family: 'Inter' }
+          },
+          grid: { display: false, drawBorder: false }
+        }
+      },
+      animation: { duration: 800, easing: 'easeOutQuart' }
+    }
   });
 }
-
-window.addEventListener('resize', function() {
-  if (jobdeskChart) {
-    const fontSize = window.innerWidth < 768 ? 10 : 12;
-    jobdeskChart.options.plugins.legend.labels.font.size = fontSize;
-    jobdeskChart.update();
-  }
-});
 
 async function loadAbsensi(){
   const d=document.getElementById('filterDari').value||'2000-01-01',s=document.getElementById('filterSampai').value||'2100-01-01';
@@ -581,8 +716,8 @@ let editJobdeskId = null;
 async function editJobdesk(id) { const { data } = await _supabase.from('jobdesk').select('*').eq('id', id).single(); if (!data) return alert('Jobdesk tidak ditemukan'); const { data: karyawan } = await _supabase.from('karyawan').select('id, nama').eq('status', 'aktif'); document.getElementById('inKaryawanId').innerHTML = karyawan.map(k => `<option value="${k.id}" ${k.id === data.karyawan_id ? 'selected' : ''}>${k.nama}</option>`).join(''); document.getElementById('inJudul').value = data.judul || ''; document.getElementById('inDeskripsi').value = data.deskripsi || ''; document.getElementById('inDeadline').value = data.deadline || ''; document.getElementById('inPrioritas').value = data.prioritas || 'normal'; editJobdeskId = id; document.getElementById('titleModalJobdesk').textContent = '✏️ Edit Jobdesk'; document.getElementById('modalJobdesk').classList.remove('hidden'); document.getElementById('modalJobdesk').classList.add('flex'); }
 async function openModalJobdesk() { const { data } = await _supabase.from('karyawan').select('id, nama').eq('status', 'aktif'); if (!data || data.length === 0) return alert('Tambah karyawan dulu!'); document.getElementById('inKaryawanId').innerHTML = data.map(k => `<option value="${k.id}">${k.nama}</option>`).join(''); document.getElementById('titleModalJobdesk').textContent = 'Buat Jobdesk Baru'; editJobdeskId = null; document.getElementById('inJudul').value = ''; document.getElementById('inDeskripsi').value = ''; document.getElementById('inDeadline').value = ''; document.getElementById('inPrioritas').value = 'normal'; document.getElementById('modalJobdesk').classList.remove('hidden'); document.getElementById('modalJobdesk').classList.add('flex'); }
 function closeModalJobdesk() { document.getElementById('modalJobdesk').classList.add('hidden'); document.getElementById('modalJobdesk').classList.remove('flex'); editJobdeskId = null; }
-async function simpanJobdesk() { const karyawan_id = +document.getElementById('inKaryawanId').value, judul = document.getElementById('inJudul').value.trim(); if (!judul) return alert('Judul wajib diisi!'); const payload = { karyawan_id, judul, deskripsi: document.getElementById('inDeskripsi').value.trim(), deadline: document.getElementById('inDeadline').value || null, prioritas: document.getElementById('inPrioritas').value, created_by_admin: session.nama }; let error; if (editJobdeskId) { payload.updated_by_admin = session.nama; payload.updated_at = new Date().toISOString(); const res = await _supabase.from('jobdesk').update(payload).eq('id', editJobdeskId); error = res.error; if (!error) alert('✅ Jobdesk diupdate!'); } else { payload.status = 'antrian'; payload.is_self_assigned = false; const res = await _supabase.from('jobdesk').insert([payload]); error = res.error; if (!error) alert('✅ Jobdesk ditambahkan!'); } if (error) return alert('Gagal: ' + error.message); closeModalJobdesk(); loadJobdesk(); loadJobdeskChart(); }
-async function hapusJobdesk(id) { if (!confirm('Yakin hapus jobdesk ini?')) return; await _supabase.from('jobdesk').update({ updated_by_admin: session.nama + ' (HAPUS)', updated_at: new Date().toISOString() }).eq('id', id); await _supabase.from('jobdesk').delete().eq('id', id); loadJobdesk(); loadJobdeskChart(); }
+async function simpanJobdesk() { const karyawan_id = +document.getElementById('inKaryawanId').value, judul = document.getElementById('inJudul').value.trim(); if (!judul) return alert('Judul wajib diisi!'); const payload = { karyawan_id, judul, deskripsi: document.getElementById('inDeskripsi').value.trim(), deadline: document.getElementById('inDeadline').value || null, prioritas: document.getElementById('inPrioritas').value, created_by_admin: session.nama }; let error; if (editJobdeskId) { payload.updated_by_admin = session.nama; payload.updated_at = new Date().toISOString(); const res = await _supabase.from('jobdesk').update(payload).eq('id', editJobdeskId); error = res.error; if (!error) alert('✅ Jobdesk diupdate!'); } else { payload.status = 'antrian'; payload.is_self_assigned = false; const res = await _supabase.from('jobdesk').insert([payload]); error = res.error; if (!error) alert('✅ Jobdesk ditambahkan!'); } if (error) return alert('Gagal: ' + error.message); closeModalJobdesk(); loadJobdesk(); loadKaryawanProgressChart(); }
+async function hapusJobdesk(id) { if (!confirm('Yakin hapus jobdesk ini?')) return; await _supabase.from('jobdesk').update({ updated_by_admin: session.nama + ' (HAPUS)', updated_at: new Date().toISOString() }).eq('id', id); await _supabase.from('jobdesk').delete().eq('id', id); loadJobdesk(); loadKaryawanProgressChart(); }
 
 async function loadPengumuman() { const { data } = await _supabase.from('pengumuman').select('*').order('created_at', { ascending: false }); const list = data || []; if (list.length === 0) { document.getElementById('tblPengumuman').innerHTML = `<tr><td colspan="5" class="px-6 py-8 md:py-10 text-center text-muted font-medium">Belum ada pengumuman.</td></tr>`; return; } document.getElementById('tblPengumuman').innerHTML = list.map(p => { const tipeBadge = { info: 'bg-blue-500/20 text-blue-500 border-blue-500/30', warning: 'bg-yellow-500/20 text-yellow-500 border-yellow-500/30', urgent: 'bg-red-500/20 text-red-500 border-red-500/30' }[p.tipe] || 'bg-slate-500/20 text-muted'; const tipeLabel = { info: 'ℹ️ Info', warning: '⚠️ Warning', urgent: '🚨 Urgent' }[p.tipe] || p.tipe; const waktu = new Date(p.created_at).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); return `<tr class="hover:bg-slate-500/5"><td class="px-4 md:px-6 py-3 md:py-4 text-xs text-muted whitespace-nowrap">${waktu}</td><td class="px-4 md:px-6 py-3 md:py-4 font-semibold text-main">${p.judul}</td><td class="px-4 md:px-6 py-3 md:py-4"><span class="px-2 md:px-3 py-1 rounded-full text-xs font-semibold border ${tipeBadge}">${tipeLabel}</span></td><td class="px-4 md:px-6 py-3 md:py-4 text-muted max-w-xs truncate">${p.isi}</td><td class="px-4 md:px-6 py-3 md:py-4 text-center"><button onclick="hapusPengumuman(${p.id})" class="text-red-500 hover:text-red-700 bg-red-500/10 hover:bg-red-500/20 px-2 md:px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button></td></tr>`; }).join(''); }
 function openModalPengumuman() { document.getElementById('inJudulPengumuman').value = ''; document.getElementById('inIsiPengumuman').value = ''; document.getElementById('inTipePengumuman').value = 'info'; document.getElementById('modalPengumuman').classList.remove('hidden'); document.getElementById('modalPengumuman').classList.add('flex'); }
@@ -608,15 +743,12 @@ function subscribeToKaryawanChanges() {
     .subscribe();
 }
 
-// ==========================================
-// FUNGSI REFRESH DATA
-// ==========================================
 async function refreshAllData() {
   const icon = document.getElementById('refreshIcon');
   icon.classList.add('spinning');
   console.log('🔄 Refreshing all data...');
   const currentPage = document.querySelector('section:not(.hidden)')?.id?.replace('page-', '') || 'statistik';
-  if (currentPage === 'statistik') { await loadStatistik(); await loadJobdeskChart(); }
+  if (currentPage === 'statistik') { await loadStatistik(); await loadKaryawanProgressChart(); }
   else if (currentPage === 'absensi') { await loadAbsensi(); }
   else if (currentPage === 'karyawan') { await loadKaryawan(); }
   else if (currentPage === 'jobdesk') { await loadKaryawanFilter(); await loadJobdesk(); }
@@ -625,8 +757,6 @@ async function refreshAllData() {
   setTimeout(() => { icon.classList.remove('spinning'); }, 1000);
   console.log('✅ Data refreshed');
 }
-
-setInterval(refreshAllData, 30000);
 
 function logout() { localStorage.removeItem('session'); location.href = '/index.html'; }
 
