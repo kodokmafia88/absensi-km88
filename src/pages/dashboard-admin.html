@@ -103,11 +103,10 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
         <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color"><p class="text-xs md:text-sm font-medium text-muted mb-1">Sudah Pulang</p><h3 id="statPulang" class="text-2xl md:text-4xl font-extrabold text-indigo-600">0</h3></div>
       </div>
 
-      <!-- GRAFIK LINGKARAN JOBDESK (BARU!) -->
+      <!-- GRAFIK LINGKARAN JOBDESK HARI INI -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8">
-        <!-- Donut Chart -->
         <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color">
-          <h3 class="font-bold text-base md:text-lg text-main mb-4">📊 Progress Jobdesk</h3>
+          <h3 class="font-bold text-base md:text-lg text-main mb-4">📊 Progress Jobdesk <span class="text-xs text-muted font-normal" id="chartTanggalLabel">(Hari Ini)</span></h3>
           <div class="relative" style="max-width: 250px; margin: 0 auto;">
             <canvas id="jobdeskChart"></canvas>
             <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
@@ -117,9 +116,8 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
           </div>
         </div>
         
-        <!-- Statistik Jobdesk -->
         <div class="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 shadow-sm border border-color md:col-span-2">
-          <h3 class="font-bold text-base md:text-lg text-main mb-4">📋 Ringkasan Jobdesk</h3>
+          <h3 class="font-bold text-base md:text-lg text-main mb-4">📋 Ringkasan Jobdesk <span class="text-xs text-muted font-normal" id="chartTanggalLabel2">(Hari Ini)</span></h3>
           <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
             <div class="bg-slate-500/5 rounded-xl p-3 text-center">
               <p class="text-xs text-muted mb-1">Total</p>
@@ -145,7 +143,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
           <div class="mt-4 p-3 bg-blue-500/5 rounded-xl border border-blue-500/20">
             <p class="text-xs text-main">
               <span class="font-bold">💡 Info:</span> 
-              <span id="chartInfo">Persentase dihitung otomatis. Kalau total jobdesk nambah, persentase menyesuaikan.</span>
+              <span id="chartInfo">Memuat data...</span>
             </p>
           </div>
         </div>
@@ -343,7 +341,7 @@ const session = JSON.parse(localStorage.getItem('session'));
 if (!session || session.role !== 'admin') location.href = '/index.html';
 
 // ==========================================
-// HELPER: Tanggal Lokal (BUKAN UTC)
+// HELPER: Tanggal Lokal WIB (UTC+7)
 // ==========================================
 function getLocalDate(date = new Date()) {
   const y = date.getFullYear();
@@ -352,12 +350,18 @@ function getLocalDate(date = new Date()) {
   return `${y}-${m}-${d}`;
 }
 
-function getLocalDateTime(date = new Date()) {
-  return getLocalDate(date) + 'T00:00:00';
+// Konversi tanggal lokal WIB ke range UTC yang bener
+// Contoh: "2026-12-07" WIB → "2026-12-06T17:00:00.000Z" sampai "2026-12-07T16:59:59.999Z"
+function localDateToUTCRange(localDateStr) {
+  const start = new Date(localDateStr + 'T00:00:00+07:00').toISOString();
+  const end = new Date(localDateStr + 'T23:59:59+07:00').toISOString();
+  return { start, end };
 }
 
-function getLocalDateTimeEnd(date = new Date()) {
-  return getLocalDate(date) + 'T23:59:59';
+// Format tanggal untuk display
+function formatTanggalIndo(dateStr) {
+  const date = new Date(dateStr + 'T00:00:00+07:00');
+  return date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 // ==========================================
@@ -375,7 +379,7 @@ function toggleSidebar(){document.getElementById('sidebarMobile').classList.togg
 // NAVIGASI
 // ==========================================
 let filterJobdeskStatus='semua';
-let filterTanggalMode='all';
+let filterTanggalMode='today'; // DEFAULT: Hari Ini (bukan 'all')
 let filterTanggalDari=null;
 let filterTanggalSampai=null;
 
@@ -407,13 +411,27 @@ async function loadStatistik(){
 }
 
 // ==========================================
-// GRAFIK LINGKARAN JOBDESK (BARU!)
+// GRAFIK LINGKARAN JOBDESK PER HARI (FIXED!)
 // ==========================================
 let jobdeskChart = null;
 
 async function loadJobdeskChart() {
-  // Ambil SEMUA jobdesk (tanpa filter tanggal)
-  const { data, error } = await _supabase.from('jobdesk').select('status');
+  // Chart selalu tampilkan data HARI INI (WIB)
+  const todayLocal = getLocalDate();
+  const { start: startUTC, end: endUTC } = localDateToUTCRange(todayLocal);
+  
+  // Update label tanggal
+  const todayFormatted = formatTanggalIndo(todayLocal);
+  document.getElementById('chartTanggalLabel').textContent = `(${todayFormatted})`;
+  document.getElementById('chartTanggalLabel2').textContent = `(${todayFormatted})`;
+  
+  // Ambil jobdesk HARI INI aja (pakai range UTC yang bener)
+  const { data, error } = await _supabase
+    .from('jobdesk')
+    .select('status')
+    .gte('created_at', startUTC)
+    .lte('created_at', endUTC);
+  
   if (error) { console.error(error); return; }
   
   const list = data || [];
@@ -423,10 +441,8 @@ async function loadJobdeskChart() {
   const revisi = list.filter(j => j.status === 'revisi').length;
   const selesai = list.filter(j => j.status === 'selesai').length;
   
-  // Hitung persentase selesai
   const persentase = total > 0 ? Math.round((selesai / total) * 100) : 0;
   
-  // Update angka di card
   document.getElementById('chartTotal').textContent = total;
   document.getElementById('chartAntrian').textContent = antrian;
   document.getElementById('chartProses').textContent = proses;
@@ -434,20 +450,14 @@ async function loadJobdeskChart() {
   document.getElementById('chartSelesai').textContent = selesai;
   document.getElementById('chartPersentase').textContent = persentase + '%';
   
-  // Update info text
   document.getElementById('chartInfo').textContent = 
     total === 0 
-      ? 'Belum ada jobdesk. Tambah jobdesk untuk melihat progress.'
-      : `Dari ${total} total jobdesk, ${selesai} sudah selesai (${persentase}%). Persentase otomatis menyesuaikan saat ada jobdesk baru.`;
+      ? `Belum ada jobdesk hari ini (${todayFormatted}). Tambah jobdesk untuk melihat progress.`
+      : `Hari ini (${todayFormatted}): ${total} jobdesk, ${selesai} selesai (${persentase}%). Persentase otomatis menyesuaikan.`;
   
-  // Render/Update Chart
   const ctx = document.getElementById('jobdeskChart').getContext('2d');
+  if (jobdeskChart) jobdeskChart.destroy();
   
-  if (jobdeskChart) {
-    jobdeskChart.destroy();
-  }
-  
-  // Warna tema-aware
   const isDark = document.body.classList.contains('theme-dark');
   const textColor = isDark ? '#f8fafc' : '#0f172a';
   
@@ -457,12 +467,7 @@ async function loadJobdeskChart() {
       labels: ['Selesai', 'Antrian', 'Proses', 'Revisi'],
       datasets: [{
         data: [selesai, antrian, proses, revisi],
-        backgroundColor: [
-          '#22c55e', // hijau - selesai
-          '#eab308', // kuning - antrian
-          '#3b82f6', // biru - proses
-          '#f97316'  // orange - revisi
-        ],
+        backgroundColor: ['#22c55e', '#eab308', '#3b82f6', '#f97316'],
         borderColor: isDark ? '#1e293b' : '#ffffff',
         borderWidth: 3,
         hoverOffset: 8
@@ -475,21 +480,12 @@ async function loadJobdeskChart() {
       plugins: {
         legend: {
           position: 'bottom',
-          labels: {
-            color: textColor,
-            padding: 15,
-            usePointStyle: true,
-            pointStyle: 'circle',
-            font: { size: 11, family: 'Inter' }
-          }
+          labels: { color: textColor, padding: 15, usePointStyle: true, pointStyle: 'circle', font: { size: 11, family: 'Inter' } }
         },
         tooltip: {
           backgroundColor: isDark ? '#1e293b' : '#ffffff',
-          titleColor: textColor,
-          bodyColor: textColor,
-          borderColor: isDark ? '#334155' : '#e2e8f0',
-          borderWidth: 1,
-          padding: 10,
+          titleColor: textColor, bodyColor: textColor,
+          borderColor: isDark ? '#334155' : '#e2e8f0', borderWidth: 1, padding: 10,
           callbacks: {
             label: function(context) {
               const label = context.label || '';
@@ -500,11 +496,7 @@ async function loadJobdeskChart() {
           }
         }
       },
-      animation: {
-        animateScale: true,
-        animateRotate: true,
-        duration: 1000
-      }
+      animation: { animateScale: true, animateRotate: true, duration: 1000 }
     }
   });
 }
@@ -537,7 +529,7 @@ function closeModalEditPin(){document.getElementById('modalEditPin').classList.a
 async function simpanPinBaru(){const pinBaru=document.getElementById('inPinBaru').value.trim();if(!pinBaru)return alert('PIN baru wajib diisi!');const {error}=await _supabase.from('karyawan').update({pin:pinBaru}).eq('id',editPinKaryawanId);if(error)return alert('Gagal: '+error.message);alert('✅ PIN berhasil diubah!');closeModalEditPin();loadKaryawan();}
 
 // ==========================================
-// FILTER TANGGAL (FIXED: PAKAI WAKTU LOKAL)
+// FILTER TANGGAL (FIXED: WIB → UTC)
 // ==========================================
 function setFilterTanggal(mode) {
   filterTanggalMode = mode;
@@ -558,7 +550,6 @@ function setFilterTanggal(mode) {
     customRange.classList.remove('flex');
   }
   
-  // PAKAI TANGGAL LOKAL (BUKAN UTC)
   const today = new Date();
   if (mode === 'today') {
     filterTanggalDari = getLocalDate(today);
@@ -621,16 +612,16 @@ function updateFilterInfo() {
 }
 
 // ==========================================
-// JOBDESK (FIXED: PAKAI WAKTU LOKAL)
+// JOBDESK (FIXED: WIB → UTC)
 // ==========================================
 async function loadJobdesk(){
   let query = _supabase.from('jobdesk').select('*, karyawan(nama, jabatan)').order('created_at', { ascending: false });
   
   if (filterTanggalDari && filterTanggalSampai) {
-    // PAKAI TANGGAL LOKAL + waktu 00:00:00 sampai 23:59:59
-    const dariISO = filterTanggalDari + 'T00:00:00';
-    const sampaiISO = filterTanggalSampai + 'T23:59:59';
-    query = query.gte('created_at', dariISO).lte('created_at', sampaiISO);
+    // Konversi tanggal lokal WIB ke range UTC
+    const { start: dariUTC } = localDateToUTCRange(filterTanggalDari);
+    const { end: sampaiUTC } = localDateToUTCRange(filterTanggalSampai);
+    query = query.gte('created_at', dariUTC).lte('created_at', sampaiUTC);
   }
   
   const { data, error } = await query;
@@ -708,7 +699,7 @@ async function simpanJobdesk() {
   if (error) return alert('Gagal: ' + error.message);
   closeModalJobdesk();
   loadJobdesk();
-  loadJobdeskChart(); // Update chart setelah tambah jobdesk
+  loadJobdeskChart();
 }
 async function hapusJobdesk(id) { if (!confirm('Yakin hapus jobdesk?')) return; await _supabase.from('jobdesk').delete().eq('id', id); loadJobdesk(); loadJobdeskChart(); }
 
