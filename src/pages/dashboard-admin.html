@@ -46,7 +46,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 .chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 100; }
 .chat-button { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; border-radius: 50px; padding: 12px 20px; box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4); display: flex; align-items: center; gap: 8px; cursor: pointer; border: none; font-weight: 600; transition: all 0.3s; font-size: 14px; }
 .chat-button:hover { transform: scale(1.05); }
-.chat-window { position: absolute; bottom: 70px; right: 0; width: 380px; height: 550px; background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: flex; flex-direction: column; overflow: hidden; }
+.chat-window { position: absolute; bottom: 70px; right: 0; width: 380px; height: 550px; background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; }
 body.theme-dark .chat-window { background: #1e293b; }
 .chat-header { background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; padding: 16px; display: flex; justify-content: space-between; align-items: center; }
 .chat-tabs { display: flex; border-bottom: 1px solid #e2e8f0; }
@@ -54,7 +54,7 @@ body.theme-dark .chat-tabs { border-bottom-color: #334155; }
 .chat-tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.2s; border: none; background: none; color: #64748b; }
 body.theme-dark .chat-tab { color: #94a3b8; }
 .chat-tab.active { color: #3b82f6; border-bottom: 2px solid #3b82f6; background: #eff6ff; }
-body.theme-dark .chat-tab.active { background: #1e3a8a; }
+body.theme-dark .chat-tab.active { background: #1e3a8a; color: #60a5fa; }
 .chat-messages { flex: 1; overflow-y: auto; padding: 16px; background: #f8fafc; }
 body.theme-dark .chat-messages { background: #0f172a; }
 .message-bubble { max-width: 75%; padding: 10px 14px; border-radius: 16px; margin-bottom: 8px; word-wrap: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
@@ -87,7 +87,6 @@ body.theme-dark .chat-contact-header .name { color: #f8fafc; }
 .chat-contact-header .status { font-size: 12px; color: #64748b; }
 body.theme-dark .chat-contact-header .status { color: #94a3b8; }
 
-/* ADMIN TABLE */
 .admin-table-wrap { width: 100%; overflow-x: auto; }
 .admin-table { width: 100%; min-width: 600px; table-layout: fixed; }
 .admin-table th, .admin-table td { padding: 12px 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -100,7 +99,6 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
 .perm-full { background: rgba(168, 85, 247, 0.15); color: #a855f7; }
 .perm-limited { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
 .perm-none { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
-
 .perm-check { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: 10px; cursor: pointer; transition: all 0.2s; background: var(--bg-main); }
 .perm-check:hover { border-color: #3b82f6; background: rgba(59, 130, 246, 0.05); }
 .perm-check input { width: 18px; height: 18px; accent-color: #3b82f6; cursor: pointer; }
@@ -498,7 +496,7 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
     <span class="relative">💬<span id="chatNotifBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center" style="display:none;">0</span></span>
     <span class="text-sm font-semibold">ONLINE</span>
   </button>
-  <div id="chatWindow" class="chat-window" style="display:none;">
+  <div id="chatWindow" class="chat-window">
     <div class="chat-header"><div><h3 class="font-bold text-lg">💬 Live Chat</h3><p class="text-xs opacity-90">Online</p></div><button onclick="toggleChatWindow()" class="text-white text-xl px-2">✕</button></div>
     <div class="flex-1 flex flex-col overflow-hidden">
       <div class="chat-tabs"><button onclick="switchChatTab('contacts')" id="tabContacts" class="chat-tab active">Kontak</button><button onclick="switchChatTab('chat')" id="tabChat" class="chat-tab">Chat</button></div>
@@ -506,7 +504,7 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
         <div class="mb-4"><input type="text" id="searchContacts" placeholder="🔍 Cari kontak..." class="w-full bg-slate-100 text-slate-900 rounded-lg px-4 py-2 text-sm outline-none"></div>
         <div id="contactsList" class="space-y-2"><div class="text-center text-slate-500 py-8">Memuat kontak...</div></div>
       </div>
-      <div id="chatTab" class="hidden flex-1 flex flex-col">
+      <div id="chatTab" class="flex-1 flex flex-col" style="display:none;">
         <div class="chat-contact-header">
           <button onclick="backToContacts()" class="text-blue-600 font-bold">←</button>
           <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold" id="chatAvatar">?</div>
@@ -743,22 +741,453 @@ function toggleAdminNotifDropdown(){const d=document.getElementById('adminNotifD
 
 function subscribeToKaryawanChanges(){_supabase.channel('admin-karyawan-changes').on('postgres_changes',{event:'INSERT',schema:'public',table:'jobdesk'},function(p){const j=p.new;if(j.is_self_assigned&&j.status==='menunggu_acc'){addNotifAdmin('📝 Jobdesk Baru',j.judul+' oleh '+j.created_by_admin,'warning');if(currentPage==='jobdesk')loadJobdesk();}}).on('postgres_changes',{event:'UPDATE',schema:'public',table:'jobdesk'},function(p){const u=p.new;if(u.updated_by_admin&&u.updated_by_admin.indexOf('(Karyawan)')!==-1){addNotifAdmin('✏️ Jobdesk Diedit',u.judul,'info');if(currentPage==='jobdesk')loadJobdesk();}}).on('postgres_changes',{event:'INSERT',schema:'public',table:'pd_nameserver'},function(p){const n=p.new;if(n.ke_role==='admin'){addNotifAdmin('🌐 Request PD',n.dari_nama+' → '+n.ke_nama+' ('+n.provider+')','info');if(currentPage==='pd-nameserver')loadPD();}}).subscribe();}
 
-let chatWindowOpen=false;let currentChatRoomId=null;let chatSubscription=null;let selectedFile=null;let lastMessageCount=0;
-function toggleChatWindow(){chatWindowOpen=!chatWindowOpen;const w=document.getElementById('chatWindow');if(w){w.style.display=chatWindowOpen?'flex':'none';if(chatWindowOpen)loadContacts();}}
-function switchChatTab(tab){const c=document.getElementById('contactsTab');const ch=document.getElementById('chatTab');const tc=document.getElementById('tabContacts');const tch=document.getElementById('tabChat');if(c&&ch){c.style.display=tab==='contacts'?'block':'none';ch.style.display=tab==='chat'?'flex':'none';}if(tc&&tch){tc.className=tab==='contacts'?'chat-tab active':'chat-tab';tch.className=tab==='chat'?'chat-tab active':'chat-tab';}}
-function backToContacts(){switchChatTab('contacts');currentChatRoomId=null;lastMessageCount=0;if(chatSubscription){chatSubscription.unsubscribe();chatSubscription=null;}}
-async function loadContacts(){const c=document.getElementById('contactsList');if(!c)return;c.innerHTML='<div class="text-center text-slate-500 py-8">Memuat kontak...</div>';try{const {data:admins}=await _supabase.from('admin').select('id, nama, username').order('nama');const {data:karyawan}=await _supabase.from('karyawan').select('id, nama, jabatan').eq('status','aktif').order('nama');let contacts=[];if(admins)admins.forEach(function(a){if(a.id!==session.id)contacts.push({id:a.id,name:a.nama,role:'admin',subtitle:a.username,avatar:a.nama.charAt(0).toUpperCase()});});if(karyawan)karyawan.forEach(function(k){contacts.push({id:k.id,name:k.nama,role:'karyawan',subtitle:k.jabatan||'Karyawan',avatar:k.nama.charAt(0).toUpperCase()});});contacts.sort(function(a,b){return a.name.localeCompare(b.name);});if(contacts.length===0){c.innerHTML='<div class="text-center text-slate-500 py-8">Tidak ada kontak</div>';return;}c.innerHTML=contacts.map(function(ct){return'<div onclick="openChatWith('+ct.id+',\''+ct.name+'\',\''+ct.role+'\',\''+ct.avatar+'\')" class="contact-item"><div class="contact-avatar">'+ct.avatar+'</div><div class="flex-1 min-w-0"><p class="contact-name truncate">'+ct.name+'</p><p class="contact-subtitle truncate">'+ct.subtitle+' • '+(ct.role==='admin'?'👑 Admin':'👷 Karyawan')+'</p></div><div class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></div></div>';}).join('');}catch(e){console.error(e);c.innerHTML='<div class="text-center text-red-500 py-8">Gagal memuat</div>';}}
-async function openChatWith(uid,un,ur,ua){const {data:roomId,error}=await _supabase.rpc('get_or_create_direct_room',{p_user1_id:session.id,p_user1_name:session.nama,p_user1_role:session.role,p_user2_id:uid,p_user2_name:un,p_user2_role:ur});if(error)return alert('Gagal: '+error.message);currentChatRoomId=roomId;lastMessageCount=0;document.getElementById('chatContactName').textContent=un;document.getElementById('chatContactStatus').textContent=ur==='admin'?'👑 Admin':'👷 Karyawan';document.getElementById('chatAvatar').textContent=ua;switchChatTab('chat');await loadMessages();subscribeToMessages();}
-async function loadMessages(){if(!currentChatRoomId)return;const c=document.getElementById('chatMessages');if(!c)return;c.innerHTML='<div class="text-center text-slate-500 py-8">Memuat...</div>';try{const {data:messages,error}=await _supabase.from('chat_messages').select('*').eq('room_id',currentChatRoomId).eq('is_deleted',false).order('created_at',{ascending:true});if(error)throw error;if(!messages||messages.length===0){c.innerHTML='<div class="text-center text-slate-500 py-8">Belum ada pesan.</div>';lastMessageCount=0;return;}lastMessageCount=messages.length;renderMessages(messages);}catch(e){console.error(e);c.innerHTML='<div class="text-center text-red-500 py-8">Gagal</div>';}}
-function renderMessages(messages){const c=document.getElementById('chatMessages');if(!c)return;c.innerHTML=messages.map(function(m){const isMe=m.sender_id===session.id;const t=new Date(m.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});let content='';if(m.message_text)content+='<p>'+m.message_text+'</p>';if(m.attachment_url){if(m.attachment_type==='image')content+='<img src="'+m.attachment_url+'" class="mt-2 rounded-lg max-w-full">';else if(m.attachment_type==='video')content+='<video src="'+m.attachment_url+'" controls class="mt-2 rounded-lg max-w-full"></video>';else content+='<a href="'+m.attachment_url+'" target="_blank" class="mt-2 inline-flex items-center gap-2 bg-blue-100 text-blue-600 px-3 py-2 rounded-lg text-sm">📎 '+(m.attachment_name||'File')+'</a>';}return'<div class="flex '+(isMe?'justify-end':'justify-start')+'"><div class="message-bubble '+(isMe?'me':'other')+'">'+content+'<p class="msg-time">'+t+'</p></div></div>';}).join('');c.scrollTop=c.scrollHeight;}
-function subscribeToMessages(){if(chatSubscription)chatSubscription.unsubscribe();if(!currentChatRoomId)return;chatSubscription=_supabase.channel('chat-room-'+currentChatRoomId).on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages',filter:'room_id=eq.'+currentChatRoomId},function(payload){console.log('📥 New chat message:',payload);playChatSound();const newMsg=payload.new;if(newMsg.sender_id!==session.id){addNotifAdmin('💬 Pesan Baru',newMsg.sender_name+': '+(newMsg.message_text||'Mengirim file'),'info');}loadMessages();}).subscribe(function(status){console.log('📡 Chat subscription:',status);});}
-function handleChatKeypress(e){if(e.key==='Enter'){e.preventDefault();sendMessage();}}
-async function sendMessage(){const input=document.getElementById('chatInput');if(!input)return;const msg=input.value.trim();if(!msg&&!selectedFile)return;if(!currentChatRoomId)return alert('Pilih kontak dulu');let aUrl=null,aType=null,aName=null,aSize=null;if(selectedFile){try{const ext=selectedFile.name.split('.').pop();const fn=Date.now()+'.'+ext;const fp=currentChatRoomId+'/'+fn;const {error:ue}=await _supabase.storage.from('chat-attachments').upload(fp,selectedFile);if(ue)throw ue;const {data:ud}=_supabase.storage.from('chat-attachments').getPublicUrl(fp);aUrl=ud.publicUrl;aName=selectedFile.name;aSize=selectedFile.size;if(selectedFile.type.startsWith('image/'))aType='image';else if(selectedFile.type.startsWith('video/'))aType='video';else aType='file';}catch(e){return alert('Upload gagal: '+e.message);}}console.log('📤 Sending message:',{room_id:currentChatRoomId,message_text:msg});const {error}=await _supabase.from('chat_messages').insert([{room_id:currentChatRoomId,sender_id:session.id,sender_name:session.nama,sender_role:session.role,message_text:msg||null,attachment_type:aType,attachment_url:aUrl,attachment_name:aName,attachment_size:aSize}]);if(error){console.error('❌ Error:',error);return alert('Gagal: '+error.message);}console.log('✅ Message sent');input.value='';removeAttachment();await loadMessages();}
-function handleFileSelect(e){const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024)return alert('Max 10MB');selectedFile=f;document.getElementById('attachmentName').textContent=f.name;document.getElementById('attachmentSize').textContent=formatFileSize(f.size);document.getElementById('attachmentPreview').style.display='flex';}
-function removeAttachment(){selectedFile=null;document.getElementById('fileInput').value='';document.getElementById('attachmentPreview').style.display='none';}
-function formatFileSize(b){if(b===0)return'0 Bytes';const k=1024;const s=['Bytes','KB','MB','GB'];const i=Math.floor(Math.log(b)/Math.log(k));return Math.round(b/Math.pow(k,i)*100)/100+' '+s[i];}
-function playChatSound(){if(localStorage.getItem('adminSoundSilent')==='true')return;try{const ctx=getAdminAudioContext();const osc=ctx.createOscillator();const gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);osc.frequency.value=800;osc.type='sine';gain.gain.setValueAtTime(0.3,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.3);osc.start(ctx.currentTime);osc.stop(ctx.currentTime+0.3);}catch(e){console.error('Failed to play chat sound:',e);}}
-const si=document.getElementById('searchContacts');if(si)si.addEventListener('input',function(e){const t=e.target.value.toLowerCase();document.querySelectorAll('#contactsList > div').forEach(function(c){const n=c.querySelector('.contact-name');if(n)c.style.display=n.textContent.toLowerCase().includes(t)?'flex':'none';});});
+// ==========================================
+// LIVE CHAT SYSTEM (FIXED)
+// ==========================================
+let chatWindowOpen = false;
+let currentChatTab = 'contacts';
+let currentChatRoomId = null;
+let currentChatContact = null;
+let chatSubscription = null;
+let selectedFile = null;
+let lastMessageCount = 0;
+
+function toggleChatWindow() {
+  console.log('🔍 toggleChatWindow called');
+  chatWindowOpen = !chatWindowOpen;
+  const chatWindow = document.getElementById('chatWindow');
+  if (chatWindow) {
+    chatWindow.style.display = chatWindowOpen ? 'flex' : 'none';
+    if (chatWindowOpen) {
+      loadContacts();
+    }
+  } else {
+    console.error('❌ chatWindow element not found!');
+  }
+}
+
+function switchChatTab(tab) {
+  currentChatTab = tab;
+  const contactsTab = document.getElementById('contactsTab');
+  const chatTab = document.getElementById('chatTab');
+  const tabContacts = document.getElementById('tabContacts');
+  const tabChat = document.getElementById('tabChat');
+  
+  if (contactsTab && chatTab) {
+    contactsTab.style.display = tab === 'contacts' ? 'block' : 'none';
+    chatTab.style.display = tab === 'chat' ? 'flex' : 'none';
+    // FIX: Remove 'hidden' class
+    if (tab === 'chat') {
+      chatTab.classList.remove('hidden');
+      contactsTab.classList.add('hidden');
+    } else {
+      contactsTab.classList.remove('hidden');
+      chatTab.classList.add('hidden');
+    }
+  }
+  
+  if (tabContacts && tabChat) {
+    tabContacts.className = tab === 'contacts' ? 'chat-tab active' : 'chat-tab';
+    tabChat.className = tab === 'chat' ? 'chat-tab active' : 'chat-tab';
+  }
+}
+
+function backToContacts() {
+  switchChatTab('contacts');
+  currentChatRoomId = null;
+  currentChatContact = null;
+  lastMessageCount = 0;
+  if (chatSubscription) {
+    chatSubscription.unsubscribe();
+    chatSubscription = null;
+  }
+}
+
+async function loadContacts() {
+  const container = document.getElementById('contactsList');
+  if (!container) return;
+  
+  container.innerHTML = '<div class="text-center text-slate-500 py-8">Memuat kontak...</div>';
+
+  try {
+    // Load presence data
+    const { data: presenceData } = await _supabase.from('chat_presence').select('*');
+    const onlineUsers = {};
+    if (presenceData) {
+      presenceData.forEach(function(p) {
+        const lastSeen = new Date(p.last_seen);
+        const now = new Date();
+        const diffMinutes = (now - lastSeen) / 1000 / 60;
+        onlineUsers[p.user_id + '_' + p.user_role] = (p.is_online && diffMinutes < 2);
+      });
+    }
+
+    const { data: admins } = await _supabase.from('admin').select('id, nama, username').order('nama');
+    const { data: karyawan } = await _supabase.from('karyawan').select('id, nama, jabatan').eq('status', 'aktif').order('nama');
+
+    let contacts = [];
+    
+    if (admins) {
+      admins.forEach(function(admin) {
+        if (admin.id !== session.id) {
+          const isOnline = onlineUsers[admin.id + '_admin'] === true;
+          contacts.push({
+            id: admin.id,
+            name: admin.nama,
+            role: 'admin',
+            subtitle: admin.username,
+            avatar: admin.nama.charAt(0).toUpperCase(),
+            isOnline: isOnline
+          });
+        }
+      });
+    }
+
+    if (karyawan) {
+      karyawan.forEach(function(k) {
+        const isOnline = onlineUsers[k.id + '_karyawan'] === true;
+        contacts.push({
+          id: k.id,
+          name: k.nama,
+          role: 'karyawan',
+          subtitle: k.jabatan || 'Karyawan',
+          avatar: k.nama.charAt(0).toUpperCase(),
+          isOnline: isOnline
+        });
+      });
+    }
+
+    contacts.sort(function(a, b) { return a.name.localeCompare(b.name); });
+
+    if (contacts.length === 0) {
+      container.innerHTML = '<div class="text-center text-slate-500 py-8">Tidak ada kontak</div>';
+      return;
+    }
+
+    container.innerHTML = contacts.map(function(contact) {
+      const statusColor = contact.isOnline ? 'bg-green-500' : 'bg-red-500';
+      const statusText = contact.isOnline ? 'Online' : 'Offline';
+      return '<div onclick="openChatWith(' + contact.id + ', \'' + contact.name + '\', \'' + contact.role + '\', \'' + contact.avatar + '\')" class="contact-item"><div class="contact-avatar">' + contact.avatar + '</div><div class="flex-1 min-w-0"><p class="contact-name truncate">' + contact.name + '</p><p class="contact-subtitle truncate">' + contact.subtitle + ' • ' + (contact.role === 'admin' ? '👑 Admin' : '👷 Karyawan') + ' • <span style="color:' + (contact.isOnline ? '#22c55e' : '#ef4444') + '">● ' + statusText + '</span></p></div><div class="w-2 h-2 rounded-full ' + statusColor + ' flex-shrink-0"></div></div>';
+    }).join('');
+  } catch (error) {
+    console.error('Error loading contacts:', error);
+    container.innerHTML = '<div class="text-center text-red-500 py-8">Gagal memuat kontak</div>';
+  }
+}
+
+async function openChatWith(userId, userName, userRole, userAvatar) {
+  currentChatContact = { id: userId, name: userName, role: userRole, avatar: userAvatar };
+  
+  const { data: roomId, error } = await _supabase.rpc('get_or_create_direct_room', {
+    p_user1_id: session.id,
+    p_user1_name: session.nama,
+    p_user1_role: session.role,
+    p_user2_id: userId,
+    p_user2_name: userName,
+    p_user2_role: userRole
+  });
+
+  if (error) {
+    alert('Gagal membuka chat: ' + error.message);
+    return;
+  }
+
+  currentChatRoomId = roomId;
+  lastMessageCount = 0;
+
+  const chatContactName = document.getElementById('chatContactName');
+  const chatContactStatus = document.getElementById('chatContactStatus');
+  const chatAvatar = document.getElementById('chatAvatar');
+  
+  if (chatContactName) chatContactName.textContent = userName;
+  if (chatContactStatus) chatContactStatus.textContent = userRole === 'admin' ? '👑 Admin' : '👷 Karyawan';
+  if (chatAvatar) chatAvatar.textContent = userAvatar;
+
+  switchChatTab('chat');
+  await loadMessages();
+  subscribeToMessages();
+}
+
+async function loadMessages() {
+  if (!currentChatRoomId) return;
+
+  const container = document.getElementById('chatMessages');
+  if (!container) return;
+  
+  container.innerHTML = '<div class="text-center text-slate-500 py-8">Memuat...</div>';
+
+  try {
+    const { data: messages, error } = await _supabase
+      .from('chat_messages')
+      .select('*')
+      .eq('room_id', currentChatRoomId)
+      .eq('is_deleted', false)
+      .order('created_at', { ascending: true });
+
+    if (error) throw error;
+
+    if (!messages || messages.length === 0) {
+      container.innerHTML = '<div class="text-center text-slate-500 py-8">Belum ada pesan.</div>';
+      lastMessageCount = 0;
+      return;
+    }
+
+    lastMessageCount = messages.length;
+    renderMessages(messages);
+  } catch (error) {
+    console.error('Error loading messages:', error);
+    container.innerHTML = '<div class="text-center text-red-500 py-8">Gagal</div>';
+  }
+}
+
+function renderMessages(messages) {
+  const container = document.getElementById('chatMessages');
+  if (!container) return;
+  
+  container.innerHTML = messages.map(function(msg) {
+    const isMe = msg.sender_id === session.id;
+    const time = new Date(msg.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    
+    let content = '';
+    if (msg.message_text) {
+      content += '<p>' + msg.message_text + '</p>';
+    }
+    if (msg.attachment_url) {
+      if (msg.attachment_type === 'image') {
+        content += '<img src="' + msg.attachment_url + '" class="mt-2 rounded-lg max-w-full">';
+      } else if (msg.attachment_type === 'video') {
+        content += '<video src="' + msg.attachment_url + '" controls class="mt-2 rounded-lg max-w-full"></video>';
+      } else {
+        content += '<a href="' + msg.attachment_url + '" target="_blank" class="mt-2 inline-flex items-center gap-2 bg-blue-100 text-blue-600 px-3 py-2 rounded-lg text-sm">📎 ' + (msg.attachment_name || 'File') + '</a>';
+      }
+    }
+
+    return '<div class="flex ' + (isMe ? 'justify-end' : 'justify-start') + '"><div class="message-bubble ' + (isMe ? 'me' : 'other') + '">' + content + '<p class="msg-time">' + time + '</p></div></div>';
+  }).join('');
+
+  container.scrollTop = container.scrollHeight;
+}
+
+function subscribeToMessages() {
+  if (chatSubscription) {
+    chatSubscription.unsubscribe();
+  }
+
+  if (!currentChatRoomId) return;
+
+  console.log('📡 Subscribing to chat room:', currentChatRoomId);
+
+  chatSubscription = _supabase
+    .channel('chat-room-' + currentChatRoomId)
+    .on('postgres_changes', 
+      { 
+        event: 'INSERT', 
+        schema: 'public', 
+        table: 'chat_messages',
+        filter: 'room_id=eq.' + currentChatRoomId
+      }, 
+      function(payload) {
+        console.log('📥 New chat message received:', payload);
+        const newMsg = payload.new;
+        if (newMsg.sender_id !== session.id) {
+          playChatSound();
+          addNotifAdmin('💬 Pesan Baru', newMsg.sender_name + ': ' + (newMsg.message_text || 'Mengirim file'), 'info');
+        }
+        loadMessages();
+      }
+    )
+    .subscribe(function(status) {
+      console.log('📡 Chat subscription status:', status);
+      if (status === 'SUBSCRIBED') {
+        console.log('✅ Real-time chat aktif untuk room:', currentChatRoomId);
+      } else if (status === 'CHANNEL_ERROR') {
+        console.error('❌ Channel error, coba refresh halaman');
+      }
+    });
+}
+
+function handleChatKeypress(event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    sendMessage();
+  }
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  if (!input) return;
+  
+  const messageText = input.value.trim();
+
+  if (!messageText && !selectedFile) {
+    return;
+  }
+
+  if (!currentChatRoomId) {
+    alert('Pilih kontak terlebih dahulu');
+    return;
+  }
+
+  let attachmentUrl = null;
+  let attachmentType = null;
+  let attachmentName = null;
+  let attachmentSize = null;
+
+  if (selectedFile) {
+    try {
+      const fileExt = selectedFile.name.split('.').pop();
+      const fileName = Date.now() + '.' + fileExt;
+      const filePath = currentChatRoomId + '/' + fileName;
+
+      const { error: uploadError } = await _supabase.storage
+        .from('chat-attachments')
+        .upload(filePath, selectedFile);
+
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = _supabase.storage
+        .from('chat-attachments')
+        .getPublicUrl(filePath);
+
+      attachmentUrl = urlData.publicUrl;
+      attachmentName = selectedFile.name;
+      attachmentSize = selectedFile.size;
+
+      if (selectedFile.type.startsWith('image/')) attachmentType = 'image';
+      else if (selectedFile.type.startsWith('video/')) attachmentType = 'video';
+      else attachmentType = 'file';
+
+    } catch (error) {
+      alert('Gagal upload file: ' + error.message);
+      return;
+    }
+  }
+
+  console.log('📤 Sending message:', { room_id: currentChatRoomId, message_text: messageText });
+
+  const { error } = await _supabase.from('chat_messages').insert([{
+    room_id: currentChatRoomId,
+    sender_id: session.id,
+    sender_name: session.nama,
+    sender_role: session.role,
+    message_text: messageText || null,
+    attachment_type: attachmentType,
+    attachment_url: attachmentUrl,
+    attachment_name: attachmentName,
+    attachment_size: attachmentSize
+  }]);
+
+  if (error) {
+    console.error('❌ Error sending message:', error);
+    alert('Gagal mengirim pesan: ' + error.message);
+    return;
+  }
+
+  console.log('✅ Message sent successfully');
+  input.value = '';
+  removeAttachment();
+  await loadMessages();
+}
+
+function handleFileSelect(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (file.size > 10 * 1024 * 1024) {
+    alert('File terlalu besar! Maksimal 10MB');
+    return;
+  }
+
+  selectedFile = file;
+  const attachmentName = document.getElementById('attachmentName');
+  const attachmentSize = document.getElementById('attachmentSize');
+  const attachmentPreview = document.getElementById('attachmentPreview');
+  
+  if (attachmentName) attachmentName.textContent = file.name;
+  if (attachmentSize) attachmentSize.textContent = formatFileSize(file.size);
+  if (attachmentPreview) attachmentPreview.style.display = 'flex';
+}
+
+function removeAttachment() {
+  selectedFile = null;
+  const fileInput = document.getElementById('fileInput');
+  const attachmentPreview = document.getElementById('attachmentPreview');
+  
+  if (fileInput) fileInput.value = '';
+  if (attachmentPreview) attachmentPreview.style.display = 'none';
+}
+
+function formatFileSize(bytes) {
+  if (bytes === 0) return '0 Bytes';
+  const k = 1024;
+  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+}
+
+function playChatSound() {
+  if (localStorage.getItem('adminSoundSilent') === 'true') return;
+  try {
+    const ctx = getAdminAudioContext();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.value = 800;
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.3);
+  } catch (e) {
+    console.error('Failed to play chat sound:', e);
+  }
+}
+
+const searchInput = document.getElementById('searchContacts');
+if (searchInput) {
+  searchInput.addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    const contacts = document.querySelectorAll('#contactsList > div');
+    contacts.forEach(function(contact) {
+      const nameElement = contact.querySelector('.contact-name');
+      if (nameElement) {
+        const name = nameElement.textContent.toLowerCase();
+        contact.style.display = name.includes(searchTerm) ? 'flex' : 'none';
+      }
+    });
+  });
+}
+
+// Heartbeat untuk update presence setiap 30 detik
+function startPresenceHeartbeat() {
+  async function updatePresence() {
+    try {
+      await _supabase.rpc('update_chat_presence', {
+        p_user_id: session.id,
+        p_user_role: session.role,
+        p_user_name: session.nama
+      });
+      console.log('💓 Presence updated');
+    } catch (e) {
+      console.error('Failed to update presence:', e);
+    }
+  }
+  
+  // Update saat load
+  updatePresence();
+  
+  // Update setiap 30 detik
+  setInterval(updatePresence, 30000);
+  
+  // Set offline saat unload
+  window.addEventListener('beforeunload', function() {
+    _supabase.rpc('set_chat_offline', {
+      p_user_id: session.id,
+      p_user_role: session.role
+    });
+  });
+}
 
 async function refreshAllData(){const icon=document.getElementById('refreshIcon');icon.classList.add('spinning');if(currentPage==='statistik'){await loadStatistik();await loadKaryawanProgressChart();}else if(currentPage==='absensi')await loadAbsensi();else if(currentPage==='karyawan')await loadKaryawan();else if(currentPage==='jobdesk'){await loadKaryawanFilter();await loadJobdesk();}else if(currentPage==='pd-nameserver')await loadPD();else if(currentPage==='pengumuman')await loadPengumuman();else if(currentPage==='izin')await loadIzin();else if(currentPage==='admin-management')await loadAdmins();setTimeout(function(){icon.classList.remove('spinning');},1000);}
 
@@ -769,6 +1198,7 @@ document.addEventListener('click',function(e){const d=document.getElementById('a
 console.log('✅ Admin dashboard loaded');
 navigateTo('statistik');
 subscribeToKaryawanChanges();
+startPresenceHeartbeat();
 </script>
 </body>
 </html>

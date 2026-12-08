@@ -213,7 +213,7 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
         <div class="mb-4"><input type="text" id="searchContacts" placeholder="🔍 Cari kontak..." class="w-full bg-slate-100 text-slate-900 rounded-lg px-4 py-2 text-sm outline-none"></div>
         <div id="contactsList" class="space-y-2"><div class="text-center text-slate-500 py-8">Memuat kontak...</div></div>
       </div>
-      <div id="chatTab" class="hidden flex-1 flex flex-col">
+      <div id="chatTab" class="flex-1 flex flex-col" style="display:none;">
         <div class="chat-contact-header">
           <button onclick="backToContacts()" class="text-blue-600 font-bold">←</button>
           <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold" id="chatAvatar">?</div>
@@ -235,7 +235,10 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
 <div id="modalPDList" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[900px] max-h-[90vh] overflow-hidden flex flex-col">
     <div class="p-5 md:p-6 border-b border-color flex justify-between items-center">
-      <div><h3 class="font-bold text-lg md:text-xl text-main">🌐 PD Nameserver (Registrar)</h3><p class="text-xs text-muted mt-0.5">Kelola request pindah nameserver</p></div>
+      <div>
+        <h3 class="font-bold text-lg md:text-xl text-main">🌐 PD Nameserver (Registrar)</h3>
+        <p class="text-xs text-muted mt-0.5">Kelola request pindah nameserver</p>
+      </div>
       <button onclick="closeModalPDList()" class="text-main text-2xl hover:text-red-500 leading-none">✕</button>
     </div>
     <div class="overflow-y-auto flex-1 p-5 md:p-6">
@@ -910,9 +913,17 @@ function switchChatTab(tab) {
   if (contactsTab && chatTab) {
     contactsTab.style.display = tab === 'contacts' ? 'block' : 'none';
     chatTab.style.display = tab === 'chat' ? 'flex' : 'none';
+    // FIX: Remove 'hidden' class
+    if (tab === 'chat') {
+      chatTab.classList.remove('hidden');
+      contactsTab.classList.add('hidden');
+    } else {
+      contactsTab.classList.remove('hidden');
+      chatTab.classList.add('hidden');
+    }
   }
   
-  if (tabContacts && tabTab) {
+  if (tabContacts && tabChat) {
     tabContacts.className = tab === 'contacts' ? 'chat-tab active' : 'chat-tab';
     tabChat.className = tab === 'chat' ? 'chat-tab active' : 'chat-tab';
   }
@@ -936,32 +947,50 @@ async function loadContacts() {
   container.innerHTML = '<div class="text-center text-slate-500 py-8">Memuat kontak...</div>';
 
   try {
+    // Load presence data
+    const { data: presenceData } = await _supabase.from('chat_presence').select('*');
+    const onlineUsers = {};
+    if (presenceData) {
+      presenceData.forEach(function(p) {
+        const lastSeen = new Date(p.last_seen);
+        const now = new Date();
+        const diffMinutes = (now - lastSeen) / 1000 / 60;
+        onlineUsers[p.user_id + '_' + p.user_role] = (p.is_online && diffMinutes < 2);
+      });
+    }
+
     const { data: admins } = await _supabase.from('admin').select('id, nama, username').order('nama');
     const { data: karyawan } = await _supabase.from('karyawan').select('id, nama, jabatan').eq('status', 'aktif').order('nama');
 
     let contacts = [];
     
+    // Tampilkan SEMUA admin (karyawan bisa chat ke admin manapun)
     if (admins) {
       admins.forEach(function(admin) {
+        const isOnline = onlineUsers[admin.id + '_admin'] === true;
         contacts.push({
           id: admin.id,
           name: admin.nama,
           role: 'admin',
           subtitle: admin.username,
-          avatar: admin.nama.charAt(0).toUpperCase()
+          avatar: admin.nama.charAt(0).toUpperCase(),
+          isOnline: isOnline
         });
       });
     }
 
+    // Tampilkan karyawan lain (exclude diri sendiri)
     if (karyawan) {
       karyawan.forEach(function(k) {
         if (k.id !== session.id) {
+          const isOnline = onlineUsers[k.id + '_karyawan'] === true;
           contacts.push({
             id: k.id,
             name: k.nama,
             role: 'karyawan',
             subtitle: k.jabatan || 'Karyawan',
-            avatar: k.nama.charAt(0).toUpperCase()
+            avatar: k.nama.charAt(0).toUpperCase(),
+            isOnline: isOnline
           });
         }
       });
@@ -975,7 +1004,9 @@ async function loadContacts() {
     }
 
     container.innerHTML = contacts.map(function(contact) {
-      return '<div onclick="openChatWith(' + contact.id + ', \'' + contact.name + '\', \'' + contact.role + '\', \'' + contact.avatar + '\')" class="contact-item"><div class="contact-avatar">' + contact.avatar + '</div><div class="flex-1 min-w-0"><p class="contact-name truncate">' + contact.name + '</p><p class="contact-subtitle truncate">' + contact.subtitle + ' • ' + (contact.role === 'admin' ? '👑 Admin' : '👷 Karyawan') + '</p></div><div class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></div></div>';
+      const statusColor = contact.isOnline ? 'bg-green-500' : 'bg-red-500';
+      const statusText = contact.isOnline ? 'Online' : 'Offline';
+      return '<div onclick="openChatWith(' + contact.id + ', \'' + contact.name + '\', \'' + contact.role + '\', \'' + contact.avatar + '\')" class="contact-item"><div class="contact-avatar">' + contact.avatar + '</div><div class="flex-1 min-w-0"><p class="contact-name truncate">' + contact.name + '</p><p class="contact-subtitle truncate">' + contact.subtitle + ' • ' + (contact.role === 'admin' ? '👑 Admin' : '👷 Karyawan') + ' • <span style="color:' + (contact.isOnline ? '#22c55e' : '#ef4444') + '">● ' + statusText + '</span></p></div><div class="w-2 h-2 rounded-full ' + statusColor + ' flex-shrink-0"></div></div>';
     }).join('');
   } catch (error) {
     console.error('Error loading contacts:', error);
@@ -1022,7 +1053,7 @@ async function loadMessages() {
   const container = document.getElementById('chatMessages');
   if (!container) return;
   
-  container.innerHTML = '<div class="text-center text-slate-500 py-8">Memuat pesan...</div>';
+  container.innerHTML = '<div class="text-center text-slate-500 py-8">Memuat...</div>';
 
   try {
     const { data: messages, error } = await _supabase
@@ -1035,7 +1066,7 @@ async function loadMessages() {
     if (error) throw error;
 
     if (!messages || messages.length === 0) {
-      container.innerHTML = '<div class="text-center text-slate-500 py-8">Belum ada pesan. Mulai chat!</div>';
+      container.innerHTML = '<div class="text-center text-slate-500 py-8">Belum ada pesan.</div>';
       lastMessageCount = 0;
       return;
     }
@@ -1044,7 +1075,7 @@ async function loadMessages() {
     renderMessages(messages);
   } catch (error) {
     console.error('Error loading messages:', error);
-    container.innerHTML = '<div class="text-center text-red-500 py-8">Gagal memuat pesan</div>';
+    container.innerHTML = '<div class="text-center text-red-500 py-8">Gagal</div>';
   }
 }
 
@@ -1062,11 +1093,11 @@ function renderMessages(messages) {
     }
     if (msg.attachment_url) {
       if (msg.attachment_type === 'image') {
-        content += '<img src="' + msg.attachment_url + '" class="mt-2 rounded-lg max-w-full cursor-pointer" onclick="window.open(\'' + msg.attachment_url + '\', \'_blank\')">';
+        content += '<img src="' + msg.attachment_url + '" class="mt-2 rounded-lg max-w-full">';
       } else if (msg.attachment_type === 'video') {
         content += '<video src="' + msg.attachment_url + '" controls class="mt-2 rounded-lg max-w-full"></video>';
       } else {
-        content += '<a href="' + msg.attachment_url + '" target="_blank" class="mt-2 inline-flex items-center gap-2 bg-blue-100 text-blue-600 px-3 py-2 rounded-lg text-sm"><span>📎</span><span>' + (msg.attachment_name || 'File') + '</span></a>';
+        content += '<a href="' + msg.attachment_url + '" target="_blank" class="mt-2 inline-flex items-center gap-2 bg-blue-100 text-blue-600 px-3 py-2 rounded-lg text-sm">📎 ' + (msg.attachment_name || 'File') + '</a>';
       }
     }
 
@@ -1083,6 +1114,8 @@ function subscribeToMessages() {
 
   if (!currentChatRoomId) return;
 
+  console.log('📡 Subscribing to chat room:', currentChatRoomId);
+
   chatSubscription = _supabase
     .channel('chat-room-' + currentChatRoomId)
     .on('postgres_changes', 
@@ -1093,7 +1126,7 @@ function subscribeToMessages() {
         filter: 'room_id=eq.' + currentChatRoomId
       }, 
       function(payload) {
-        console.log('📥 New chat message:', payload);
+        console.log('📥 New chat message received:', payload);
         const newMsg = payload.new;
         if (newMsg.sender_id !== session.id) {
           playChatSound();
@@ -1104,6 +1137,11 @@ function subscribeToMessages() {
     )
     .subscribe(function(status) {
       console.log('📡 Chat subscription status:', status);
+      if (status === 'SUBSCRIBED') {
+        console.log('✅ Real-time chat aktif untuk room:', currentChatRoomId);
+      } else if (status === 'CHANNEL_ERROR') {
+        console.error('❌ Channel error, coba refresh halaman');
+      }
     });
 }
 
@@ -1260,6 +1298,36 @@ if (searchInput) {
   });
 }
 
+// Heartbeat untuk update presence setiap 30 detik
+function startPresenceHeartbeat() {
+  async function updatePresence() {
+    try {
+      await _supabase.rpc('update_chat_presence', {
+        p_user_id: session.id,
+        p_user_role: session.role,
+        p_user_name: session.nama
+      });
+      console.log('💓 Presence updated');
+    } catch (e) {
+      console.error('Failed to update presence:', e);
+    }
+  }
+  
+  // Update saat load
+  updatePresence();
+  
+  // Update setiap 30 detik
+  setInterval(updatePresence, 30000);
+  
+  // Set offline saat unload
+  window.addEventListener('beforeunload', function() {
+    _supabase.rpc('set_chat_offline', {
+      p_user_id: session.id,
+      p_user_role: session.role
+    });
+  });
+}
+
 function subscribeToJobdesk() {
   console.log('🔌 Subscribe realtime jobdesk...');
   _supabase.channel('jobdesk-changes-karyawan-' + session.id)
@@ -1312,6 +1380,7 @@ requestNotifPermission();
 loadStatus(); loadJobdesk(); loadStatistik(); loadPengumuman();
 loadPDData().then(function() { updatePDBadge(); });
 subscribeToJobdesk();
+startPresenceHeartbeat();
 
 setInterval(loadStatus, 30000);
 
