@@ -814,6 +814,7 @@ async function loadPD() {
     } else if (p.dari_role === 'admin') {
       actionBtns += '<span class="text-xs text-muted ml-1">' + (p.status === 'done' ? '✅ Selesai' : '⏳ Menunggu') + '</span>';
     }
+    actionBtns += '<button onclick="hapusPD(' + p.id + ')" class="text-red-500 bg-red-500/10 px-2 py-1.5 rounded-lg text-xs font-medium ml-1">Hapus</button>';
     return '<tr class="hover:bg-slate-500/5"><td class="px-4 py-3 text-xs text-muted">' + waktu + '</td><td class="px-4 py-3 text-xs font-semibold text-main">' + p.dari_nama + '</td><td class="px-4 py-3 text-xs font-semibold text-main">' + p.ke_nama + '</td><td class="px-4 py-3 text-xs text-main">' + p.provider + '</td><td class="px-4 py-3 text-xs text-muted">' + (p.domain || '-') + '</td><td class="px-4 py-3 text-xs text-muted font-mono break-all">' + p.nameserver1 + '</td><td class="px-4 py-3 text-xs text-muted font-mono break-all">' + p.nameserver2 + '</td><td class="px-4 py-3"><span class="px-2 py-1 rounded-full text-xs font-semibold ' + statusBadge + '">' + statusLabel + '</span><br>' + sudahBadge + '</td><td class="px-4 py-3 text-center flex justify-center gap-1 flex-wrap">' + actionBtns + '</td></tr>';
   }).join('');
 }
@@ -863,6 +864,14 @@ async function updatePDStatus(id, status) {
   if (error) return alert('Gagal: ' + error.message);
   await _supabase.rpc('log_pd_history', { p_pd_id: id, p_action: status === 'done' ? 'mark_done' : 'mark_wait', p_performed_by: session.nama, p_role: 'admin', p_note: 'Admin ' + (status === 'done' ? 'menyelesaikan' : 'menunda') });
   alert('✅ Request ' + (status === 'done' ? 'selesai' : 'ditunda') + '.');
+  loadPD();
+}
+
+async function hapusPD(id) {
+  if (!confirm('Yakin hapus request PD ini? Tindakan ini tidak bisa dibatalkan.')) return;
+  const { error } = await _supabase.from('pd_nameserver').delete().eq('id', id);
+  if (error) return alert('Gagal: ' + error.message);
+  alert('🗑️ Request PD dihapus.');
   loadPD();
 }
 
