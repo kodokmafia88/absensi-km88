@@ -314,15 +314,19 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
     <div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl text-main">🌐 Kirim Request PD</h3><button onclick="closeModalPD()" class="text-2xl">✕</button></div>
     <div class="space-y-3">
       <div><label class="text-sm font-medium text-muted mb-1 block">Kirim Ke (Karyawan) *</label><select id="inPDKaryawan" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></select></div>
-      <div><label class="text-sm font-medium text-muted mb-1 block">registrar *</label><select id="inPDregistrar" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5">
-        <option value="">-- Pilih --</option>
-        <option value="GODADDY-1">GODADDY-1</option><option value="GODADDY-2">GODADDY-2</option><option value="GODADDY-3">GODADDY-3</option>
-        <option value="GODADDY-4">GODADDY-4</option><option value="GODADDY-5">GODADDY-5</option><option value="GODADDY-6">GODADDY-6</option>
-        <option value="GODADDY-7">GODADDY-7</option><option value="GODADDY-8">GODADDY-8</option><option value="GODADDY-9">GODADDY-9</option>
-        <option value="GODADDY-10">GODADDY-10</option><option value="GODADDY-11">GODADDY-11</option><option value="GODADDY-12">GODADDY-12</option>
-        <option value="GODADDY-13">GODADDY-13</option><option value="GODADDY-14">GODADDY-14</option><option value="GODADDY-15">GODADDY-15</option>
-        <option value="NAMECHEAP XINQIAN338">NAMECHEAP XINQIAN338</option>
-        <option value="DYNADOT XINQIAN338">DYNADOT XINQIAN338</option>
+      <div><label class="text-sm font-medium text-muted mb-1 block">Registrar *</label><select id="inPDProvider" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5">
+        <option value="">-- Pilih Registrar --</option>
+        <optgroup label="GODADDY">
+          <option value="GODADDY-1">GODADDY-1</option><option value="GODADDY-2">GODADDY-2</option><option value="GODADDY-3">GODADDY-3</option>
+          <option value="GODADDY-4">GODADDY-4</option><option value="GODADDY-5">GODADDY-5</option><option value="GODADDY-6">GODADDY-6</option>
+          <option value="GODADDY-7">GODADDY-7</option><option value="GODADDY-8">GODADDY-8</option><option value="GODADDY-9">GODADDY-9</option>
+          <option value="GODADDY-10">GODADDY-10</option><option value="GODADDY-11">GODADDY-11</option><option value="GODADDY-12">GODADDY-12</option>
+          <option value="GODADDY-13">GODADDY-13</option><option value="GODADDY-14">GODADDY-14</option><option value="GODADDY-15">GODADDY-15</option>
+        </optgroup>
+        <optgroup label="LAINNYA">
+          <option value="NAMECHEAP XINQIAN338">NAMECHEAP XINQIAN338</option>
+          <option value="DYNADOT XINQIAN338">DYNADOT XINQIAN338</option>
+        </optgroup>
       </select></div>
       <div><label class="text-sm font-medium text-muted mb-1 block">Domain (opsional)</label><input id="inPDDomain" placeholder="Contoh: contoh.com" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></div>
       <div class="grid grid-cols-2 gap-3">
@@ -355,7 +359,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL SETTINGS SUARA ADMIN -->
 <div id="modalAdminSoundSettings" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto">
     <div class="p-6 md:p-8">
@@ -387,28 +390,14 @@ const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 const session = JSON.parse(localStorage.getItem('session'));
 if (!session || session.role !== 'admin') { location.href = '/index.html'; }
 
-// ==========================================
-// SISTEM SUARA NOTIFIKASI ADMIN
-// ==========================================
 let adminAudioCtx = null;
 function getAdminAudioContext() {
-  if (!adminAudioCtx) {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    adminAudioCtx = new AudioContext();
-  }
+  if (!adminAudioCtx) { const AudioContext = window.AudioContext || window.webkitAudioContext; adminAudioCtx = new AudioContext(); }
   if (adminAudioCtx.state === 'suspended') adminAudioCtx.resume();
   return adminAudioCtx;
 }
-
-// Unlock audio saat first interaction
-document.addEventListener('click', function unlockAdminAudio() {
-  getAdminAudioContext();
-  document.removeEventListener('click', unlockAdminAudio);
-}, { once: true });
-document.addEventListener('keydown', function unlockAdminAudioKey() {
-  getAdminAudioContext();
-  document.removeEventListener('keydown', unlockAdminAudioKey);
-}, { once: true });
+document.addEventListener('click', function unlockAdminAudio() { getAdminAudioContext(); document.removeEventListener('click', unlockAdminAudio); }, { once: true });
+document.addEventListener('keydown', function unlockAdminAudioKey() { getAdminAudioContext(); document.removeEventListener('keydown', unlockAdminAudioKey); }, { once: true });
 
 const adminSoundOptions = [
   { id: 'classic', name: 'Classic Beep', desc: '3 nada naek (default)', icon: '🎵', play: () => adminPlayTones([880, 1100, 1320], [0.15, 0.15, 0.3], 'sine', 0.3) },
@@ -425,25 +414,10 @@ const adminSoundOptions = [
 
 function adminPlayTones(frequencies, durations, type, volume) {
   try {
-    const ctx = getAdminAudioContext();
-    let startTime = ctx.currentTime;
-    frequencies.forEach(function(freq, i) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.frequency.value = freq;
-      osc.type = type;
-      gain.gain.setValueAtTime(volume, startTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, startTime + durations[i]);
-      osc.start(startTime);
-      osc.stop(startTime + durations[i]);
-      startTime += durations[i];
-    });
+    const ctx = getAdminAudioContext(); let startTime = ctx.currentTime;
+    frequencies.forEach(function(freq, i) { const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value = freq; osc.type = type; gain.gain.setValueAtTime(volume, startTime); gain.gain.exponentialRampToValueAtTime(0.01, startTime + durations[i]); osc.start(startTime); osc.stop(startTime + durations[i]); startTime += durations[i]; });
     return true;
-  } catch (e) {
-    return false;
-  }
+  } catch (e) { return false; }
 }
 
 function adminPlayNotifSound(type) {
@@ -452,10 +426,7 @@ function adminPlayNotifSound(type) {
   const soundId = localStorage.getItem('adminSelectedSound') || 'classic';
   const sound = adminSoundOptions.find(function(s) { return s.id === soundId; });
   if (sound) {
-    if (type === 'urgent') {
-      const urgentSound = adminSoundOptions.find(function(s) { return s.id === 'urgent'; });
-      if (urgentSound) return urgentSound.play();
-    }
+    if (type === 'urgent') { const urgentSound = adminSoundOptions.find(function(s) { return s.id === 'urgent'; }); if (urgentSound) return urgentSound.play(); }
     return sound.play();
   }
   return false;
@@ -473,33 +444,10 @@ function openAdminSoundSettings() {
   }).join('');
   document.getElementById('modalAdminSoundSettings').style.display = 'flex';
 }
-
-function closeAdminSoundSettings() {
-  document.getElementById('modalAdminSoundSettings').style.display = 'none';
-}
-
-function previewAdminSound(soundId) {
-  const sound = adminSoundOptions.find(function(s) { return s.id === soundId; });
-  if (!sound) return;
-  const icon = document.getElementById('admin-preview-icon-' + soundId);
-  icon.textContent = '🔊';
-  icon.parentElement.classList.add('spinning');
-  sound.play();
-  setTimeout(function() { icon.textContent = '▶️'; icon.parentElement.classList.remove('spinning'); }, 1000);
-}
-
-function selectAdminSound(soundId) {
-  localStorage.setItem('adminSelectedSound', soundId);
-  const sound = adminSoundOptions.find(function(s) { return s.id === soundId; });
-  if (sound) sound.play();
-  openAdminSoundSettings();
-}
-
-function toggleAdminSilentMode() {
-  const silent = document.getElementById('adminToggleSilent').checked;
-  localStorage.setItem('adminSoundSilent', silent);
-  openAdminSoundSettings();
-}
+function closeAdminSoundSettings() { document.getElementById('modalAdminSoundSettings').style.display = 'none'; }
+function previewAdminSound(soundId) { const sound = adminSoundOptions.find(function(s) { return s.id === soundId; }); if (!sound) return; const icon = document.getElementById('admin-preview-icon-' + soundId); icon.textContent = '🔊'; icon.parentElement.classList.add('spinning'); sound.play(); setTimeout(function() { icon.textContent = '▶️'; icon.parentElement.classList.remove('spinning'); }, 1000); }
+function selectAdminSound(soundId) { localStorage.setItem('adminSelectedSound', soundId); const sound = adminSoundOptions.find(function(s) { return s.id === soundId; }); if (sound) sound.play(); openAdminSoundSettings(); }
+function toggleAdminSilentMode() { const silent = document.getElementById('adminToggleSilent').checked; localStorage.setItem('adminSoundSilent', silent); openAdminSoundSettings(); }
 
 let currentPage = 'statistik';
 let isNavigating = false;
@@ -957,7 +905,7 @@ async function loadPD() {
       actionBtns += '<span class="text-xs text-muted ml-1">' + (p.status === 'done' ? '✅ Selesai' : '⏳ Menunggu') + '</span>';
     }
     actionBtns += '<button onclick="hapusPD(' + p.id + ')" class="text-red-500 bg-red-500/10 px-2 py-1.5 rounded-lg text-xs font-medium ml-1">Hapus</button>';
-    return '<tr class="hover:bg-slate-500/5"><td class="px-4 py-3 text-xs text-muted">' + waktu + '</td><td class="px-4 py-3 text-xs font-semibold text-main">' + p.dari_nama + '</td><td class="px-4 py-3 text-xs font-semibold text-main">' + p.ke_nama + '</td><td class="px-4 py-3 text-xs text-main">' + p.registrar + '</td><td class="px-4 py-3 text-xs text-muted">' + (p.domain || '-') + '</td><td class="px-4 py-3 text-xs text-muted font-mono break-all">' + p.nameserver1 + '</td><td class="px-4 py-3 text-xs text-muted font-mono break-all">' + p.nameserver2 + '</td><td class="px-4 py-3"><span class="px-2 py-1 rounded-full text-xs font-semibold ' + statusBadge + '">' + statusLabel + '</span><br>' + sudahBadge + '</td><td class="px-4 py-3 text-center flex justify-center gap-1 flex-wrap">' + actionBtns + '</td></tr>';
+    return '<tr class="hover:bg-slate-500/5"><td class="px-4 py-3 text-xs text-muted">' + waktu + '</td><td class="px-4 py-3 text-xs font-semibold text-main">' + p.dari_nama + '</td><td class="px-4 py-3 text-xs font-semibold text-main">' + p.ke_nama + '</td><td class="px-4 py-3 text-xs text-main">' + p.provider + '</td><td class="px-4 py-3 text-xs text-muted">' + (p.domain || '-') + '</td><td class="px-4 py-3 text-xs text-muted font-mono break-all">' + p.nameserver1 + '</td><td class="px-4 py-3 text-xs text-muted font-mono break-all">' + p.nameserver2 + '</td><td class="px-4 py-3"><span class="px-2 py-1 rounded-full text-xs font-semibold ' + statusBadge + '">' + statusLabel + '</span><br>' + sudahBadge + '</td><td class="px-4 py-3 text-center flex justify-center gap-1 flex-wrap">' + actionBtns + '</td></tr>';
   }).join('');
 }
 
@@ -967,7 +915,7 @@ async function openModalPD() {
   const { data } = await _supabase.from('karyawan').select('id, nama').eq('status', 'aktif');
   if (!data || data.length === 0) return alert('Tambah karyawan dulu!');
   document.getElementById('inPDKaryawan').innerHTML = '<option value="">-- Pilih Karyawan --</option>' + data.map(function(k) { return '<option value="' + k.id + '" data-nama="' + k.nama + '">' + k.nama + '</option>'; }).join('');
-  document.getElementById('inPDregistrar').value = '';
+  document.getElementById('inPDProvider').value = '';
   document.getElementById('inPDDomain').value = '';
   document.getElementById('inPDNS1').value = '';
   document.getElementById('inPDNS2').value = '';
@@ -981,20 +929,20 @@ async function simpanPD() {
   const karyawanSelect = document.getElementById('inPDKaryawan');
   const karyawanId = +karyawanSelect.value;
   const karyawanNama = karyawanSelect.options[karyawanSelect.selectedIndex] ? karyawanSelect.options[karyawanSelect.selectedIndex].dataset.nama : '';
-  const registrar = document.getElementById('inPDregistrar').value;
+  const provider = document.getElementById('inPDProvider').value;
   const domain = document.getElementById('inPDDomain').value.trim();
   const ns1 = document.getElementById('inPDNS1').value.trim();
   const ns2 = document.getElementById('inPDNS2').value.trim();
   const catatan = document.getElementById('inPDCatatan').value.trim();
   const sudahSesuai = document.getElementById('inPDSudahSesuai').checked;
   if (!karyawanId) return alert('Pilih karyawan!');
-  if (!registrar) return alert('Pilih registrar!');
+  if (!provider) return alert('Pilih registrar!');
   if (!ns1) return alert('NS1 wajib!');
   if (!ns2) return alert('NS2 wajib!');
-  const payload = { dari_role: 'admin', dari_id: session.id, dari_nama: session.nama, ke_role: 'karyawan', ke_id: karyawanId, ke_nama: karyawanNama, registrar: registrar, domain: domain || null, nameserver1: ns1, nameserver2: ns2, sudah_sesuai: sudahSesuai, catatan: catatan || null, status: 'wait' };
+  const payload = { dari_role: 'admin', dari_id: session.id, dari_nama: session.nama, ke_role: 'karyawan', ke_id: karyawanId, ke_nama: karyawanNama, provider: provider, domain: domain || null, nameserver1: ns1, nameserver2: ns2, sudah_sesuai: sudahSesuai, catatan: catatan || null, status: 'wait' };
   const { data, error } = await _supabase.from('pd_nameserver').insert([payload]).select().single();
   if (error) return alert('Gagal: ' + error.message);
-  await _supabase.rpc('log_pd_history', { p_pd_id: data.id, p_action: 'create', p_performed_by: session.nama, p_role: 'admin', p_note: 'Request PD ke ' + karyawanNama + ' - ' + registrar });
+  await _supabase.rpc('log_pd_history', { p_pd_id: data.id, p_action: 'create', p_performed_by: session.nama, p_role: 'admin', p_note: 'Request PD ke ' + karyawanNama + ' - Registrar: ' + provider });
   alert('🌐 Request PD terkirim!');
   closeModalPD();
   loadPD();
@@ -1030,7 +978,7 @@ async function openDetailPD(id) {
     const roleBadge = h.performed_by_role === 'admin' ? '<span class="bg-blue-500/20 text-blue-500 px-1.5 py-0.5 rounded text-[9px] font-bold">ADMIN</span>' : '<span class="bg-green-500/20 text-green-500 px-1.5 py-0.5 rounded text-[9px] font-bold">KARYAWAN</span>';
     return '<div class="flex items-start gap-2 py-2 border-b border-color last:border-0"><div class="flex-1"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-semibold text-xs text-main">' + h.action + '</span>' + roleBadge + '</div><p class="text-[10px] text-muted mt-0.5">oleh <span class="font-medium">' + h.performed_by + '</span> • ' + hWaktu + '</p>' + (h.note ? '<div class="mt-1 text-[10px] text-muted italic">💬 ' + h.note + '</div>' : '') + '</div></div>';
   }).join('');
-  document.getElementById('detailPDContent').innerHTML = '<div class="bg-slate-500/5 rounded-xl p-3 border border-color mb-3"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2 py-0.5 rounded text-xs font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '</div><h2 class="font-bold text-lg text-main mb-1">' + data.registrar + '</h2>' + (data.domain ? '<p class="text-xs text-muted">Domain: ' + data.domain + '</p>' : '') + '<p class="text-xs text-muted mt-1">Dibuat: ' + waktu + '</p></div><div class="grid grid-cols-2 gap-3 mb-3"><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📤 Dari</p><p class="text-sm font-semibold text-main">' + data.dari_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.dari_role + '</p></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📥 Ke</p><p class="text-sm font-semibold text-main">' + data.ke_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.ke_role + '</p></div></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color mb-3"><h4 class="font-semibold text-xs text-main mb-2">🌐 Nameserver</h4><div class="space-y-2"><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS1</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver1 + '</p></div><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS2</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver2 + '</p></div></div></div>' + (data.catatan ? '<div class="bg-slate-500/5 rounded-xl p-3 border border-color mb-3"><h4 class="font-semibold text-xs text-main mb-1">📝 Catatan</h4><p class="text-xs text-main whitespace-pre-wrap">' + data.catatan + '</p></div>' : '') + '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-2">📜 Riwayat (' + (historyData ? historyData.length : 0) + ')</h4><div class="max-h-48 overflow-y-auto">' + (historyData && historyData.length > 0 ? historyHtml : '<p class="text-xs text-muted text-center py-2">Belum ada riwayat</p>') + '</div></div>';
+  document.getElementById('detailPDContent').innerHTML = '<div class="bg-slate-500/5 rounded-xl p-3 border border-color mb-3"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2 py-0.5 rounded text-xs font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '</div><h2 class="font-bold text-lg text-main mb-1">' + data.provider + '</h2>' + (data.domain ? '<p class="text-xs text-muted">Domain: ' + data.domain + '</p>' : '') + '<p class="text-xs text-muted mt-1">Dibuat: ' + waktu + '</p></div><div class="grid grid-cols-2 gap-3 mb-3"><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📤 Dari</p><p class="text-sm font-semibold text-main">' + data.dari_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.dari_role + '</p></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📥 Ke</p><p class="text-sm font-semibold text-main">' + data.ke_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.ke_role + '</p></div></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color mb-3"><h4 class="font-semibold text-xs text-main mb-2">🌐 Nameserver</h4><div class="space-y-2"><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS1</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver1 + '</p></div><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS2</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver2 + '</p></div></div></div>' + (data.catatan ? '<div class="bg-slate-500/5 rounded-xl p-3 border border-color mb-3"><h4 class="font-semibold text-xs text-main mb-1">📝 Catatan</h4><p class="text-xs text-main whitespace-pre-wrap">' + data.catatan + '</p></div>' : '') + '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-2">📜 Riwayat (' + (historyData ? historyData.length : 0) + ')</h4><div class="max-h-48 overflow-y-auto">' + (historyData && historyData.length > 0 ? historyHtml : '<p class="text-xs text-muted text-center py-2">Belum ada riwayat</p>') + '</div></div>';
   document.getElementById('modalDetailPD').style.display = 'flex';
 }
 function closeModalDetailPD() { document.getElementById('modalDetailPD').style.display = 'none'; }
@@ -1084,7 +1032,7 @@ function addNotifAdmin(title, message, type) {
   adminNotifData.unshift(notif);
   adminUnreadCount++;
   updateAdminNotifUI();
-  adminPlayNotifSound(type); // ← INI YANG BUNYIKAN SUARA!
+  adminPlayNotifSound(type);
   const icon = document.getElementById('adminIconLonceng');
   if (icon) { icon.classList.add('bell-ring'); setTimeout(function() { icon.classList.remove('bell-ring'); }, 800); }
 }
@@ -1121,7 +1069,7 @@ function subscribeToKaryawanChanges() {
     })
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'pd_nameserver' }, function(payload) {
       const newPD = payload.new;
-      if (newPD.ke_role === 'admin') { addNotifAdmin('🌐 Request PD Nameserver', newPD.dari_nama + ' → ' + newPD.ke_nama + ' (' + newPD.registrar + ')', 'info'); if (currentPage === 'pd-nameserver') loadPD(); }
+      if (newPD.ke_role === 'admin') { addNotifAdmin('🌐 Request PD Nameserver', newPD.dari_nama + ' → ' + newPD.ke_nama + ' (Registrar: ' + newPD.provider + ')', 'info'); if (currentPage === 'pd-nameserver') loadPD(); }
     })
     .subscribe();
 }
