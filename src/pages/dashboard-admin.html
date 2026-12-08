@@ -42,9 +42,54 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 .desc-truncate { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .desc-full { display: block; }
 
-/* ADMIN MANAGEMENT - FIXED SIZE */
-.admin-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.admin-table { width: 100%; min-width: 600px; max-width: 100%; table-layout: fixed; }
+/* CHAT WIDGET - FIXED */
+.chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 100; }
+.chat-button { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; border-radius: 50px; padding: 12px 20px; box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4); display: flex; align-items: center; gap: 8px; cursor: pointer; border: none; font-weight: 600; transition: all 0.3s; font-size: 14px; }
+.chat-button:hover { transform: scale(1.05); }
+.chat-window { position: absolute; bottom: 70px; right: 0; width: 380px; height: 550px; background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: flex; flex-direction: column; overflow: hidden; }
+body.theme-dark .chat-window { background: #1e293b; }
+.chat-header { background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; padding: 16px; display: flex; justify-content: space-between; align-items: center; }
+.chat-tabs { display: flex; border-bottom: 1px solid #e2e8f0; }
+body.theme-dark .chat-tabs { border-bottom-color: #334155; }
+.chat-tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.2s; border: none; background: none; color: #64748b; }
+body.theme-dark .chat-tab { color: #94a3b8; }
+.chat-tab.active { color: #3b82f6; border-bottom: 2px solid #3b82f6; background: #eff6ff; }
+body.theme-dark .chat-tab.active { background: #1e3a8a; }
+.chat-messages { flex: 1; overflow-y: auto; padding: 16px; background: #f8fafc; }
+body.theme-dark .chat-messages { background: #0f172a; }
+.message-bubble { max-width: 75%; padding: 10px 14px; border-radius: 16px; margin-bottom: 8px; word-wrap: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.message-bubble.me { background: #3b82f6; color: white; margin-left: auto; border-bottom-right-radius: 4px; }
+.message-bubble.other { background: white; color: #0f172a; border-bottom-left-radius: 4px; }
+body.theme-dark .message-bubble.other { background: #334155; color: #f8fafc; }
+.message-bubble p { margin: 0; }
+.message-bubble .msg-time { font-size: 10px; opacity: 0.7; margin-top: 4px; text-align: right; }
+.chat-input-area { padding: 12px; border-top: 1px solid #e2e8f0; display: flex; gap: 8px; align-items: center; background: white; }
+body.theme-dark .chat-input-area { background: #1e293b; border-top-color: #334155; }
+.chat-input { flex: 1; padding: 10px 14px; border-radius: 20px; border: 1px solid #e2e8f0; outline: none; font-size: 14px; background: white; color: #0f172a; }
+body.theme-dark .chat-input { background: #334155; border-color: #475569; color: #f8fafc; }
+.chat-input::placeholder { color: #94a3b8; }
+.send-button { background: #3b82f6; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.send-button:hover { background: #2563eb; }
+.contact-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+.contact-item:hover { background: #f1f5f9; }
+body.theme-dark .contact-item:hover { background: #334155; }
+.contact-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+.contact-item .contact-name { font-weight: 600; font-size: 14px; color: #0f172a; }
+body.theme-dark .contact-item .contact-name { color: #f8fafc; }
+.contact-item .contact-subtitle { font-size: 12px; color: #64748b; }
+body.theme-dark .contact-item .contact-subtitle { color: #94a3b8; }
+.attachment-preview { background: #f1f5f9; padding: 8px 12px; border-radius: 8px; display: flex; align-items: center; gap: 8px; font-size: 12px; border-top: 1px solid #e2e8f0; }
+body.theme-dark .attachment-preview { background: #334155; border-top-color: #475569; color: #f8fafc; }
+.chat-contact-header { background: #f1f5f9; padding: 12px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #e2e8f0; }
+body.theme-dark .chat-contact-header { background: #334155; border-bottom-color: #475569; }
+.chat-contact-header .name { font-weight: 600; color: #0f172a; }
+body.theme-dark .chat-contact-header .name { color: #f8fafc; }
+.chat-contact-header .status { font-size: 12px; color: #64748b; }
+body.theme-dark .chat-contact-header .status { color: #94a3b8; }
+
+/* ADMIN TABLE */
+.admin-table-wrap { width: 100%; overflow-x: auto; }
+.admin-table { width: 100%; min-width: 600px; table-layout: fixed; }
 .admin-table th, .admin-table td { padding: 12px 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .admin-table .col-nama { width: 22%; }
 .admin-table .col-user { width: 18%; }
@@ -56,33 +101,11 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 .perm-limited { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
 .perm-none { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
 
-/* PERM MODAL CHECKBOX */
 .perm-check { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: 10px; cursor: pointer; transition: all 0.2s; background: var(--bg-main); }
 .perm-check:hover { border-color: #3b82f6; background: rgba(59, 130, 246, 0.05); }
 .perm-check input { width: 18px; height: 18px; accent-color: #3b82f6; cursor: pointer; }
 .perm-check label { cursor: pointer; font-size: 13px; font-weight: 500; color: var(--text-main); flex: 1; }
 .perm-check small { display: block; font-size: 11px; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
-
-/* CHAT WIDGET */
-.chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 100; }
-.chat-button { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; border-radius: 50px; padding: 12px 20px; box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4); display: flex; align-items: center; gap: 8px; cursor: pointer; border: none; font-weight: 600; transition: all 0.3s; font-size: 14px; }
-.chat-button:hover { transform: scale(1.05); }
-.chat-window { position: absolute; bottom: 70px; right: 0; width: 380px; height: 550px; background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: flex; flex-direction: column; overflow: hidden; }
-.chat-header { background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; padding: 16px; display: flex; justify-content: space-between; align-items: center; }
-.chat-tabs { display: flex; border-bottom: 1px solid #e2e8f0; }
-.chat-tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; font-weight: 600; font-size: 14px; border: none; background: none; }
-.chat-tab.active { color: #3b82f6; border-bottom: 2px solid #3b82f6; background: #eff6ff; }
-.chat-messages { flex: 1; overflow-y: auto; padding: 16px; background: #f8fafc; }
-.message-bubble { max-width: 75%; padding: 10px 14px; border-radius: 16px; margin-bottom: 8px; word-wrap: break-word; }
-.message-bubble.me { background: #3b82f6; color: white; margin-left: auto; }
-.message-bubble.other { background: white; color: #0f172a; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-.chat-input-area { padding: 12px; border-top: 1px solid #e2e8f0; display: flex; gap: 8px; align-items: center; background: white; }
-.chat-input { flex: 1; padding: 10px 14px; border-radius: 20px; border: 1px solid #e2e8f0; outline: none; font-size: 14px; }
-.send-button { background: #3b82f6; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.contact-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; cursor: pointer; }
-.contact-item:hover { background: #f1f5f9; }
-.contact-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
-.attachment-preview { background: #f1f5f9; padding: 8px 12px; border-radius: 8px; display: flex; align-items: center; gap: 8px; font-size: 12px; border-top: 1px solid #e2e8f0; }
 </style>
 </head>
 <body class="bg-main text-main min-h-screen">
@@ -278,26 +301,16 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Tipe</th><th class="px-4 py-3">Keterangan</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblIzin"></tbody></table></div></div>
     </section>
 
-    <!-- ADMIN MANAGEMENT - FIXED SIZE -->
     <section id="page-admin-management" class="page-section" style="display:none;">
       <div class="bg-card rounded-xl shadow-sm border border-color p-5">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-3">
-          <div>
-            <h3 class="text-xl font-bold text-main">👑 Admin Management</h3>
-            <p class="text-sm text-muted mt-1">Kelola admin dan permissions</p>
-          </div>
+          <div><h3 class="text-xl font-bold text-main">👑 Admin Management</h3><p class="text-sm text-muted mt-1">Kelola admin dan permissions</p></div>
           <button onclick="openModalAddAdmin()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold text-sm">+ Tambah Admin</button>
         </div>
         <div class="admin-table-wrap">
           <table class="admin-table text-left text-sm">
             <thead class="bg-slate-500/10 text-muted border-b border-color">
-              <tr>
-                <th class="col-nama">Nama</th>
-                <th class="col-user">Username</th>
-                <th class="col-role">Role</th>
-                <th class="col-perm">Permissions</th>
-                <th class="col-aksi">Aksi</th>
-              </tr>
+              <tr><th class="col-nama">Nama</th><th class="col-user">Username</th><th class="col-role">Role</th><th class="col-perm">Permissions</th><th class="col-aksi">Aksi</th></tr>
             </thead>
             <tbody id="tblAdmins"></tbody>
           </table>
@@ -307,18 +320,14 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </main>
 
-<!-- MODAL DETAIL JOBDESK -->
+<!-- MODALS -->
 <div id="modalDetailJobdesk" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[650px] max-h-[90vh] overflow-hidden flex flex-col">
-    <div class="p-5 border-b border-color flex justify-between items-center">
-      <h3 class="font-bold text-lg text-main">📋 Detail Jobdesk</h3>
-      <button onclick="closeModalDetailJobdesk()" class="text-2xl">✕</button>
-    </div>
+    <div class="p-5 border-b border-color flex justify-between items-center"><h3 class="font-bold text-lg text-main">📋 Detail Jobdesk</h3><button onclick="closeModalDetailJobdesk()" class="text-2xl">✕</button></div>
     <div class="overflow-y-auto flex-1 p-5"><div class="space-y-4" id="detailJobdeskContent"></div></div>
   </div>
 </div>
 
-<!-- MODAL BATAL REVISI -->
 <div id="modalBatalRevisi" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-[60] p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[450px] p-6">
     <div class="text-center mb-6"><div class="text-5xl mb-3">🔄</div><h3 class="font-bold text-xl text-main">Batal Revisi</h3><p class="text-xs text-muted mt-1">Pilih status setelah batal revisi</p></div>
@@ -330,42 +339,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL EDIT PERMISSIONS (BARU - POPUP CHECKBOX!) -->
-<div id="modalEditPerm" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-[60] p-4">
-  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] max-h-[90vh] overflow-y-auto">
-    <div class="p-6">
-      <div class="flex justify-between items-center mb-5">
-        <div>
-          <h3 class="font-bold text-xl text-main">🔐 Edit Permissions</h3>
-          <p class="text-xs text-muted mt-1">Untuk: <span id="permAdminName" class="font-semibold text-blue-500">-</span></p>
-        </div>
-        <button onclick="closeModalEditPerm()" class="text-2xl">✕</button>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="permCheckboxGrid">
-        <label class="perm-check"><input type="checkbox" id="edit_perm_manage_admins"><div><span>👑 Manage Admins</span><small>Kelola admin lain</small></div></label>
-        <label class="perm-check"><input type="checkbox" id="edit_perm_manage_karyawan"><div><span>👥 Manage Karyawan</span><small>Kelola karyawan</small></div></label>
-        <label class="perm-check"><input type="checkbox" id="edit_perm_manage_jobdesk"><div><span>📋 Manage Jobdesk</span><small>Kelola jobdesk</small></div></label>
-        <label class="perm-check"><input type="checkbox" id="edit_perm_manage_pd"><div><span>🌐 Manage PD</span><small>Kelola PD Nameserver</small></div></label>
-        <label class="perm-check"><input type="checkbox" id="edit_perm_manage_pengumuman"><div><span>📢 Manage Pengumuman</span><small>Kelola pengumuman</small></div></label>
-        <label class="perm-check"><input type="checkbox" id="edit_perm_manage_izin"><div><span>🏖️ Manage Izin</span><small>Kelola izin & off day</small></div></label>
-        <label class="perm-check"><input type="checkbox" id="edit_perm_view_statistik"><div><span>📊 View Statistik</span><small>Lihat statistik</small></div></label>
-        <label class="perm-check"><input type="checkbox" id="edit_perm_view_absensi"><div><span>🕒 View Absensi</span><small>Lihat data absensi</small></div></label>
-      </div>
-      <div class="flex items-center justify-between mt-5 pt-4 border-t border-color">
-        <div class="flex gap-2">
-          <button onclick="setAllPerms(true)" class="text-xs bg-green-500/10 text-green-600 px-3 py-1.5 rounded-lg font-semibold hover:bg-green-500/20">✓ Semua Access</button>
-          <button onclick="setAllPerms(false)" class="text-xs bg-red-500/10 text-red-600 px-3 py-1.5 rounded-lg font-semibold hover:bg-red-500/20">✕ Reset</button>
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 mt-6">
-        <button onclick="closeModalEditPerm()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main">Batal</button>
-        <button onclick="simpanEditPerm()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold">Simpan</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL KARYAWAN -->
 <div id="modalKaryawan" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[450px] p-6">
     <div class="flex justify-between items-center mb-4"><h3 id="titleModalKaryawan" class="font-bold text-xl text-main">Tambah Karyawan</h3><button onclick="closeModalKaryawan()" class="text-2xl">✕</button></div>
@@ -380,7 +353,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL EDIT PIN -->
 <div id="modalEditPin" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[400px] p-6">
     <h3 class="font-bold text-xl text-main mb-4">✏️ Edit PIN</h3>
@@ -392,7 +364,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL JOBDESK -->
 <div id="modalJobdesk" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] p-6 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center mb-4"><h3 id="titleModalJobdesk" class="font-bold text-xl text-main">Buat Jobdesk</h3><button onclick="closeModalJobdesk()" class="text-2xl">✕</button></div>
@@ -409,7 +380,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL PD -->
 <div id="modalPD" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[600px] p-6 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl text-main">🌐 Kirim Request PD</h3><button onclick="closeModalPD()" class="text-2xl">✕</button></div>
@@ -417,17 +387,8 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div><label class="text-sm text-muted mb-1 block">Kirim Ke (Karyawan) *</label><select id="inPDKaryawan" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></select></div>
       <div><label class="text-sm text-muted mb-1 block">Registrar *</label><select id="inPDProvider" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5">
         <option value="">-- Pilih Registrar --</option>
-        <optgroup label="GODADDY">
-          <option value="GODADDY-1">GODADDY-1</option><option value="GODADDY-2">GODADDY-2</option><option value="GODADDY-3">GODADDY-3</option>
-          <option value="GODADDY-4">GODADDY-4</option><option value="GODADDY-5">GODADDY-5</option><option value="GODADDY-6">GODADDY-6</option>
-          <option value="GODADDY-7">GODADDY-7</option><option value="GODADDY-8">GODADDY-8</option><option value="GODADDY-9">GODADDY-9</option>
-          <option value="GODADDY-10">GODADDY-10</option><option value="GODADDY-11">GODADDY-11</option><option value="GODADDY-12">GODADDY-12</option>
-          <option value="GODADDY-13">GODADDY-13</option><option value="GODADDY-14">GODADDY-14</option><option value="GODADDY-15">GODADDY-15</option>
-        </optgroup>
-        <optgroup label="LAINNYA">
-          <option value="NAMECHEAP XINQIAN338">NAMECHEAP XINQIAN338</option>
-          <option value="DYNADOT XINQIAN338">DYNADOT XINQIAN338</option>
-        </optgroup>
+        <optgroup label="GODADDY"><option value="GODADDY-1">GODADDY-1</option><option value="GODADDY-2">GODADDY-2</option><option value="GODADDY-3">GODADDY-3</option><option value="GODADDY-4">GODADDY-4</option><option value="GODADDY-5">GODADDY-5</option><option value="GODADDY-6">GODADDY-6</option><option value="GODADDY-7">GODADDY-7</option><option value="GODADDY-8">GODADDY-8</option><option value="GODADDY-9">GODADDY-9</option><option value="GODADDY-10">GODADDY-10</option><option value="GODADDY-11">GODADDY-11</option><option value="GODADDY-12">GODADDY-12</option><option value="GODADDY-13">GODADDY-13</option><option value="GODADDY-14">GODADDY-14</option><option value="GODADDY-15">GODADDY-15</option></optgroup>
+        <optgroup label="LAINNYA"><option value="NAMECHEAP XINQIAN338">NAMECHEAP XINQIAN338</option><option value="DYNADOT XINQIAN338">DYNADOT XINQIAN338</option></optgroup>
       </select></div>
       <div><label class="text-sm text-muted mb-1 block">Domain (opsional)</label><input id="inPDDomain" placeholder="Contoh: contoh.com" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></div>
       <div class="grid grid-cols-2 gap-3">
@@ -441,7 +402,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL DETAIL PD -->
 <div id="modalDetailPD" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[600px] p-6 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl text-main">🌐 Detail PD</h3><button onclick="closeModalDetailPD()" class="text-2xl">✕</button></div>
@@ -449,7 +409,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL PENGUMUMAN -->
 <div id="modalPengumuman" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] p-6">
     <div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl text-main">📢 Pengumuman</h3><button onclick="closeModalPengumuman()" class="text-2xl">✕</button></div>
@@ -462,7 +421,6 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL TAMBAH ADMIN -->
 <div id="modalAddAdmin" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[600px] max-h-[90vh] overflow-y-auto">
     <div class="p-6">
@@ -490,7 +448,34 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
-<!-- MODAL SOUND SETTINGS -->
+<div id="modalEditPerm" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-[60] p-4">
+  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] max-h-[90vh] overflow-y-auto">
+    <div class="p-6">
+      <div class="flex justify-between items-center mb-5">
+        <div><h3 class="font-bold text-xl text-main">🔐 Edit Permissions</h3><p class="text-xs text-muted mt-1">Untuk: <span id="permAdminName" class="font-semibold text-blue-500">-</span></p></div>
+        <button onclick="closeModalEditPerm()" class="text-2xl">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="permCheckboxGrid">
+        <label class="perm-check"><input type="checkbox" id="edit_perm_manage_admins"><div><span>👑 Manage Admins</span><small>Kelola admin lain</small></div></label>
+        <label class="perm-check"><input type="checkbox" id="edit_perm_manage_karyawan"><div><span>👥 Manage Karyawan</span><small>Kelola karyawan</small></div></label>
+        <label class="perm-check"><input type="checkbox" id="edit_perm_manage_jobdesk"><div><span>📋 Manage Jobdesk</span><small>Kelola jobdesk</small></div></label>
+        <label class="perm-check"><input type="checkbox" id="edit_perm_manage_pd"><div><span>🌐 Manage PD</span><small>Kelola PD Nameserver</small></div></label>
+        <label class="perm-check"><input type="checkbox" id="edit_perm_manage_pengumuman"><div><span>📢 Manage Pengumuman</span><small>Kelola pengumuman</small></div></label>
+        <label class="perm-check"><input type="checkbox" id="edit_perm_manage_izin"><div><span>🏖️ Manage Izin</span><small>Kelola izin & off day</small></div></label>
+        <label class="perm-check"><input type="checkbox" id="edit_perm_view_statistik"><div><span>📊 View Statistik</span><small>Lihat statistik</small></div></label>
+        <label class="perm-check"><input type="checkbox" id="edit_perm_view_absensi"><div><span>🕒 View Absensi</span><small>Lihat data absensi</small></div></label>
+      </div>
+      <div class="flex items-center justify-between mt-5 pt-4 border-t border-color">
+        <div class="flex gap-2">
+          <button onclick="setAllPerms(true)" class="text-xs bg-green-500/10 text-green-600 px-3 py-1.5 rounded-lg font-semibold hover:bg-green-500/20">✓ Semua Access</button>
+          <button onclick="setAllPerms(false)" class="text-xs bg-red-500/10 text-red-600 px-3 py-1.5 rounded-lg font-semibold hover:bg-red-500/20">✕ Reset</button>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 mt-6"><button onclick="closeModalEditPerm()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main">Batal</button><button onclick="simpanEditPerm()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white">Simpan</button></div>
+    </div>
+  </div>
+</div>
+
 <div id="modalAdminSoundSettings" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto">
     <div class="p-6">
@@ -522,10 +507,10 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
         <div id="contactsList" class="space-y-2"><div class="text-center text-slate-500 py-8">Memuat kontak...</div></div>
       </div>
       <div id="chatTab" class="hidden flex-1 flex flex-col">
-        <div class="bg-slate-100 p-3 flex items-center gap-3 border-b border-slate-200">
+        <div class="chat-contact-header">
           <button onclick="backToContacts()" class="text-blue-600 font-bold">←</button>
           <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold" id="chatAvatar">?</div>
-          <div class="flex-1 min-w-0"><p class="font-semibold text-sm text-slate-900 truncate" id="chatContactName">Pilih Kontak</p><p class="text-xs text-slate-500" id="chatContactStatus">Online</p></div>
+          <div class="flex-1 min-w-0"><p class="name truncate" id="chatContactName">Pilih Kontak</p><p class="status truncate" id="chatContactStatus">Online</p></div>
         </div>
         <div id="chatMessages" class="chat-messages"><div class="text-center text-slate-500 py-8">Pilih kontak untuk mulai chat</div></div>
         <div id="attachmentPreview" class="attachment-preview" style="display:none;"><div class="flex items-center gap-3 flex-1 min-w-0"><div class="flex-1 min-w-0"><p class="text-sm font-medium text-slate-900 truncate" id="attachmentName">file.jpg</p><p class="text-xs text-slate-500" id="attachmentSize">0 KB</p></div><button onclick="removeAttachment()" class="text-red-500">✕</button></div></div>
@@ -714,138 +699,17 @@ async function hapusPengumuman(id){if(!confirm('Yakin hapus?'))return;await _sup
 async function loadIzin(){const d=document.getElementById('filterIzinDari').value||'2000-01-01';const s=document.getElementById('filterIzinSampai').value||'2100-01-01';const {data}=await _supabase.from('log_izin').select('*, karyawan(nama)').gte('tanggal',d).lte('tanggal',s).order('tanggal',{ascending:false});const list=data||[];if(list.length===0){document.getElementById('tblIzin').innerHTML='<tr><td colspan="5" class="px-6 py-10 text-center text-muted">Belum ada data izin.</td></tr>';return;}document.getElementById('tblIzin').innerHTML=list.map(function(p){const tipeBadge=p.tipe==='off_day'?'bg-purple-500/20 text-purple-500':'bg-orange-500/20 text-orange-500';const tipeLabel=p.tipe==='off_day'?'🏖️ Off Day':'📝 Izin';return'<tr class="hover:bg-slate-500/5"><td class="px-4 py-3 text-xs text-muted">'+p.tanggal+'</td><td class="px-4 py-3 font-semibold text-main">'+(p.karyawan?p.karyawan.nama:'Unknown')+'</td><td class="px-4 py-3"><span class="px-2 py-1 rounded-full text-xs font-semibold '+tipeBadge+'">'+tipeLabel+'</span></td><td class="px-4 py-3 text-muted">'+(p.keterangan||'-')+'</td><td class="px-4 py-3 text-center"><button onclick="hapusIzin('+p.id+')" class="text-red-500 bg-red-500/10 px-2 py-1.5 rounded-lg text-xs font-medium">Hapus</button></td></tr>';}).join('');}
 async function hapusIzin(id){if(!confirm('Yakin hapus?'))return;await _supabase.from('log_izin').delete().eq('id',id);loadIzin();}
 
-// ==========================================
-// ADMIN MANAGEMENT - FIXED
-// ==========================================
-var editingPermAdminId = null;
+var editingPermAdminId=null;
+async function loadAdmins(){const {data:admins,error}=await _supabase.from('admin').select('*').order('nama');if(error){console.error(error);return;}const {data:permissions}=await _supabase.from('admin_permissions').select('*');const tbody=document.getElementById('tblAdmins');if(!admins||admins.length===0){tbody.innerHTML='<tr><td colspan="5" class="px-4 py-10 text-center text-muted">Belum ada admin</td></tr>';return;}tbody.innerHTML=admins.map(function(admin){const perm=permissions?permissions.find(function(p){return p.admin_id===admin.id;}):null;const isOriginalAdmin=['adminkodok','adminkuda'].includes(admin.username);let permBadge='<span class="perm-badge perm-none">⚠️ None</span>';if(perm){if(perm.can_manage_admins)permBadge='<span class="perm-badge perm-full">👑 Full Access</span>';else permBadge='<span class="perm-badge perm-limited">✅ Limited</span>';}const roleBadge=isOriginalAdmin?'<span class="perm-badge perm-full">👑 Original</span>':'<span class="perm-badge perm-limited">👤 Admin</span>';let aksiBtn='<span class="text-xs text-muted">Protected</span>';if(!isOriginalAdmin){aksiBtn='<button onclick="openEditPermModal('+admin.id+')" class="text-blue-500 bg-blue-500/10 px-3 py-1.5 rounded-lg text-xs font-medium mr-1">Edit</button><button onclick="deleteAdmin('+admin.id+')" class="text-red-500 bg-red-500/10 px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button>';}return'<tr class="hover:bg-slate-500/5"><td class="col-nama font-semibold text-main">'+admin.nama+'</td><td class="col-user text-muted">'+admin.username+'</td><td class="col-role">'+roleBadge+'</td><td class="col-perm">'+permBadge+'</td><td class="col-aksi">'+aksiBtn+'</td></tr>';}).join('');}
+async function openEditPermModal(adminId){editingPermAdminId=adminId;const {data:admin}=await _supabase.from('admin').select('*').eq('id',adminId).single();const {data:perm}=await _supabase.from('admin_permissions').select('*').eq('admin_id',adminId).single();if(!admin)return alert('Admin tidak ditemukan');document.getElementById('permAdminName').textContent=admin.nama;const fields=[['edit_perm_manage_admins',perm?perm.can_manage_admins:false],['edit_perm_manage_karyawan',perm?perm.can_manage_karyawan:true],['edit_perm_manage_jobdesk',perm?perm.can_manage_jobdesk:true],['edit_perm_manage_pd',perm?perm.can_manage_pd:true],['edit_perm_manage_pengumuman',perm?perm.can_manage_pengumuman:true],['edit_perm_manage_izin',perm?perm.can_manage_izin:true],['edit_perm_view_statistik',perm?perm.can_view_statistik:true],['edit_perm_view_absensi',perm?perm.can_view_absensi:true]];fields.forEach(function(f){document.getElementById(f[0]).checked=f[1];});document.getElementById('modalEditPerm').style.display='flex';}
+function setAllPerms(val){['edit_perm_manage_admins','edit_perm_manage_karyawan','edit_perm_manage_jobdesk','edit_perm_manage_pd','edit_perm_manage_pengumuman','edit_perm_manage_izin','edit_perm_view_statistik','edit_perm_view_absensi'].forEach(function(id){document.getElementById(id).checked=val;});}
+function closeModalEditPerm(){document.getElementById('modalEditPerm').style.display='none';editingPermAdminId=null;}
+async function simpanEditPerm(){if(!editingPermAdminId)return;const {data:admin}=await _supabase.from('admin').select('nama').eq('id',editingPermAdminId).single();const payload={can_manage_admins:document.getElementById('edit_perm_manage_admins').checked,can_manage_karyawan:document.getElementById('edit_perm_manage_karyawan').checked,can_manage_jobdesk:document.getElementById('edit_perm_manage_jobdesk').checked,can_manage_pd:document.getElementById('edit_perm_manage_pd').checked,can_manage_pengumuman:document.getElementById('edit_perm_manage_pengumuman').checked,can_manage_izin:document.getElementById('edit_perm_manage_izin').checked,can_view_statistik:document.getElementById('edit_perm_view_statistik').checked,can_view_absensi:document.getElementById('edit_perm_view_absensi').checked,updated_at:new Date().toISOString()};const {data:existing}=await _supabase.from('admin_permissions').select('id').eq('admin_id',editingPermAdminId);let error;if(existing&&existing.length>0){const res=await _supabase.from('admin_permissions').update(payload).eq('admin_id',editingPermAdminId);error=res.error;}else{payload.admin_id=editingPermAdminId;payload.admin_name=admin.nama;payload.created_by=session.id;const res=await _supabase.from('admin_permissions').insert([payload]);error=res.error;}if(error)return alert('Gagal: '+error.message);alert('✅ Permissions berhasil diupdate!');closeModalEditPerm();loadAdmins();}
+function openModalAddAdmin(){document.getElementById('modalAddAdmin').style.display='flex';}
+function closeModalAddAdmin(){document.getElementById('modalAddAdmin').style.display='none';['newAdminNama','newAdminUsername','newAdminPassword'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('permManageAdmins').checked=false;['permManageKaryawan','permManageJobdesk','permManagePD','permManagePengumuman','permManageIzin','permViewStatistik','permViewAbsensi'].forEach(function(id){document.getElementById(id).checked=true;});}
+async function simpanAdminBaru(){const nama=document.getElementById('newAdminNama').value.trim();const username=document.getElementById('newAdminUsername').value.trim();const password=document.getElementById('newAdminPassword').value.trim();if(!nama||!username||!password)return alert('Semua field wajib diisi!');const {data:existing}=await _supabase.from('admin').select('id').eq('username',username);if(existing&&existing.length>0)return alert('Username sudah digunakan!');const {data:hashedPassword,error:hashError}=await _supabase.rpc('hash_password',{p_password:password});if(hashError)return alert('Gagal hash password: '+hashError.message);const {data:newAdmin,error:insertError}=await _supabase.from('admin').insert([{nama:nama,username:username,password:hashedPassword}]).select().single();if(insertError)return alert('Gagal tambah admin: '+insertError.message);const {error:permError}=await _supabase.from('admin_permissions').insert([{admin_id:newAdmin.id,admin_name:nama,can_manage_admins:document.getElementById('permManageAdmins').checked,can_manage_karyawan:document.getElementById('permManageKaryawan').checked,can_manage_jobdesk:document.getElementById('permManageJobdesk').checked,can_manage_pd:document.getElementById('permManagePD').checked,can_manage_pengumuman:document.getElementById('permManagePengumuman').checked,can_manage_izin:document.getElementById('permManageIzin').checked,can_view_statistik:document.getElementById('permViewStatistik').checked,can_view_absensi:document.getElementById('permViewAbsensi').checked,created_by:session.id}]);if(permError)return alert('Gagal simpan permissions: '+permError.message);alert('✅ Admin berhasil ditambahkan!');closeModalAddAdmin();loadAdmins();}
+async function deleteAdmin(adminId){if(!confirm('Yakin hapus admin ini?'))return;const {error:permError}=await _supabase.from('admin_permissions').delete().eq('admin_id',adminId);if(permError)return alert('Gagal hapus permissions: '+permError.message);const {error:adminError}=await _supabase.from('admin').delete().eq('id',adminId);if(adminError)return alert('Gagal hapus admin: '+adminError.message);alert('✅ Admin berhasil dihapus!');loadAdmins();}
 
-async function loadAdmins() {
-  const { data: admins, error } = await _supabase.from('admin').select('*').order('nama');
-  if (error) { console.error(error); return; }
-  const { data: permissions } = await _supabase.from('admin_permissions').select('*');
-  const tbody = document.getElementById('tblAdmins');
-  if (!admins || admins.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-10 text-center text-muted">Belum ada admin</td></tr>';
-    return;
-  }
-  tbody.innerHTML = admins.map(function(admin) {
-    const perm = permissions ? permissions.find(function(p) { return p.admin_id === admin.id; }) : null;
-    const isOriginalAdmin = ['adminkodok', 'adminkuda'].includes(admin.username);
-    let permBadge = '<span class="perm-badge perm-none">⚠️ None</span>';
-    if (perm) {
-      if (perm.can_manage_admins) permBadge = '<span class="perm-badge perm-full">👑 Full Access</span>';
-      else permBadge = '<span class="perm-badge perm-limited">✅ Limited</span>';
-    }
-    const roleBadge = isOriginalAdmin ? '<span class="perm-badge perm-full">👑 Original</span>' : '<span class="perm-badge perm-limited">👤 Admin</span>';
-    let aksiBtn = '<span class="text-xs text-muted">Protected</span>';
-    if (!isOriginalAdmin) {
-      aksiBtn = '<button onclick="openEditPermModal(' + admin.id + ')" class="text-blue-500 bg-blue-500/10 px-3 py-1.5 rounded-lg text-xs font-medium mr-1">Edit</button><button onclick="deleteAdmin(' + admin.id + ')" class="text-red-500 bg-red-500/10 px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button>';
-    }
-    return '<tr class="hover:bg-slate-500/5">' +
-      '<td class="col-nama font-semibold text-main">' + admin.nama + '</td>' +
-      '<td class="col-user text-muted">' + admin.username + '</td>' +
-      '<td class="col-role">' + roleBadge + '</td>' +
-      '<td class="col-perm">' + permBadge + '</td>' +
-      '<td class="col-aksi">' + aksiBtn + '</td>' +
-    '</tr>';
-  }).join('');
-}
-
-async function openEditPermModal(adminId) {
-  editingPermAdminId = adminId;
-  const { data: admin } = await _supabase.from('admin').select('*').eq('id', adminId).single();
-  const { data: perm } = await _supabase.from('admin_permissions').select('*').eq('admin_id', adminId).single();
-  if (!admin) return alert('Admin tidak ditemukan');
-  document.getElementById('permAdminName').textContent = admin.nama;
-  const fields = [
-    ['edit_perm_manage_admins', perm ? perm.can_manage_admins : false],
-    ['edit_perm_manage_karyawan', perm ? perm.can_manage_karyawan : true],
-    ['edit_perm_manage_jobdesk', perm ? perm.can_manage_jobdesk : true],
-    ['edit_perm_manage_pd', perm ? perm.can_manage_pd : true],
-    ['edit_perm_manage_pengumuman', perm ? perm.can_manage_pengumuman : true],
-    ['edit_perm_manage_izin', perm ? perm.can_manage_izin : true],
-    ['edit_perm_view_statistik', perm ? perm.can_view_statistik : true],
-    ['edit_perm_view_absensi', perm ? perm.can_view_absensi : true]
-  ];
-  fields.forEach(function(f) { document.getElementById(f[0]).checked = f[1]; });
-  document.getElementById('modalEditPerm').style.display = 'flex';
-}
-
-function setAllPerms(val) {
-  ['edit_perm_manage_admins','edit_perm_manage_karyawan','edit_perm_manage_jobdesk','edit_perm_manage_pd','edit_perm_manage_pengumuman','edit_perm_manage_izin','edit_perm_view_statistik','edit_perm_view_absensi'].forEach(function(id) {
-    document.getElementById(id).checked = val;
-  });
-}
-
-function closeModalEditPerm() {
-  document.getElementById('modalEditPerm').style.display = 'none';
-  editingPermAdminId = null;
-}
-
-async function simpanEditPerm() {
-  if (!editingPermAdminId) return;
-  const { data: admin } = await _supabase.from('admin').select('nama').eq('id', editingPermAdminId).single();
-  const payload = {
-    can_manage_admins: document.getElementById('edit_perm_manage_admins').checked,
-    can_manage_karyawan: document.getElementById('edit_perm_manage_karyawan').checked,
-    can_manage_jobdesk: document.getElementById('edit_perm_manage_jobdesk').checked,
-    can_manage_pd: document.getElementById('edit_perm_manage_pd').checked,
-    can_manage_pengumuman: document.getElementById('edit_perm_manage_pengumuman').checked,
-    can_manage_izin: document.getElementById('edit_perm_manage_izin').checked,
-    can_view_statistik: document.getElementById('edit_perm_view_statistik').checked,
-    can_view_absensi: document.getElementById('edit_perm_view_absensi').checked,
-    updated_at: new Date().toISOString()
-  };
-  const { data: existing } = await _supabase.from('admin_permissions').select('id').eq('admin_id', editingPermAdminId);
-  let error;
-  if (existing && existing.length > 0) {
-    const res = await _supabase.from('admin_permissions').update(payload).eq('admin_id', editingPermAdminId);
-    error = res.error;
-  } else {
-    payload.admin_id = editingPermAdminId;
-    payload.admin_name = admin.nama;
-    payload.created_by = session.id;
-    const res = await _supabase.from('admin_permissions').insert([payload]);
-    error = res.error;
-  }
-  if (error) return alert('Gagal: ' + error.message);
-  alert('✅ Permissions berhasil diupdate!');
-  closeModalEditPerm();
-  loadAdmins();
-}
-
-function openModalAddAdmin() { document.getElementById('modalAddAdmin').style.display='flex'; }
-function closeModalAddAdmin() { document.getElementById('modalAddAdmin').style.display='none'; ['newAdminNama','newAdminUsername','newAdminPassword'].forEach(function(id){document.getElementById(id).value='';}); document.getElementById('permManageAdmins').checked=false; ['permManageKaryawan','permManageJobdesk','permManagePD','permManagePengumuman','permManageIzin','permViewStatistik','permViewAbsensi'].forEach(function(id){document.getElementById(id).checked=true;}); }
-async function simpanAdminBaru() {
-  const nama=document.getElementById('newAdminNama').value.trim();
-  const username=document.getElementById('newAdminUsername').value.trim();
-  const password=document.getElementById('newAdminPassword').value.trim();
-  if(!nama||!username||!password)return alert('Semua field wajib diisi!');
-  const {data:existing}=await _supabase.from('admin').select('id').eq('username',username);
-  if(existing&&existing.length>0)return alert('Username sudah digunakan!');
-  const {data:hashedPassword,error:hashError}=await _supabase.rpc('hash_password',{p_password:password});
-  if(hashError)return alert('Gagal hash password: '+hashError.message);
-  const {data:newAdmin,error:insertError}=await _supabase.from('admin').insert([{nama:nama,username:username,password:hashedPassword}]).select().single();
-  if(insertError)return alert('Gagal tambah admin: '+insertError.message);
-  const {error:permError}=await _supabase.from('admin_permissions').insert([{admin_id:newAdmin.id,admin_name:nama,can_manage_admins:document.getElementById('permManageAdmins').checked,can_manage_karyawan:document.getElementById('permManageKaryawan').checked,can_manage_jobdesk:document.getElementById('permManageJobdesk').checked,can_manage_pd:document.getElementById('permManagePD').checked,can_manage_pengumuman:document.getElementById('permManagePengumuman').checked,can_manage_izin:document.getElementById('permManageIzin').checked,can_view_statistik:document.getElementById('permViewStatistik').checked,can_view_absensi:document.getElementById('permViewAbsensi').checked,created_by:session.id}]);
-  if(permError)return alert('Gagal simpan permissions: '+permError.message);
-  alert('✅ Admin berhasil ditambahkan!');
-  closeModalAddAdmin();
-  loadAdmins();
-}
-async function deleteAdmin(adminId) {
-  if(!confirm('Yakin hapus admin ini?'))return;
-  const {error:permError}=await _supabase.from('admin_permissions').delete().eq('admin_id',adminId);
-  if(permError)return alert('Gagal hapus permissions: '+permError.message);
-  const {error:adminError}=await _supabase.from('admin').delete().eq('id',adminId);
-  if(adminError)return alert('Gagal hapus admin: '+adminError.message);
-  alert('✅ Admin berhasil dihapus!');
-  loadAdmins();
-}
-
-// ==========================================
-// SOUND SYSTEM
-// ==========================================
 let adminAudioCtx=null;
 function getAdminAudioContext(){if(!adminAudioCtx){const AC=window.AudioContext||window.webkitAudioContext;adminAudioCtx=new AC();}if(adminAudioCtx.state==='suspended')adminAudioCtx.resume();return adminAudioCtx;}
 document.addEventListener('click',function u(){getAdminAudioContext();document.removeEventListener('click',u);},{once:true});
@@ -870,9 +734,6 @@ function previewAdminSound(id){const s=adminSoundOptions.find(function(x){return
 function selectAdminSound(id){localStorage.setItem('adminSelectedSound',id);const s=adminSoundOptions.find(function(x){return x.id===id;});if(s)s.play();openAdminSoundSettings();}
 function toggleAdminSilentMode(){const sil=document.getElementById('adminToggleSilent').checked;localStorage.setItem('adminSoundSilent',sil);openAdminSoundSettings();}
 
-// ==========================================
-// NOTIFIKASI
-// ==========================================
 let adminNotifData=[];let adminUnreadCount=0;
 function addNotifAdmin(title,message,type){type=type||'info';const notif={id:Date.now(),title:title,message:message,type:type,time:new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),read:false};adminNotifData.unshift(notif);adminUnreadCount++;updateAdminNotifUI();adminPlayNotifSound(type);const icon=document.getElementById('adminIconLonceng');if(icon){icon.classList.add('bell-ring');setTimeout(function(){icon.classList.remove('bell-ring');},800);}}
 function updateAdminNotifUI(){const badge=document.getElementById('adminBadgeNotif');const list=document.getElementById('adminNotifList');if(adminUnreadCount>0){badge.textContent=adminUnreadCount>99?'99+':adminUnreadCount;badge.style.display='flex';}else{badge.style.display='none';}if(adminNotifData.length===0){list.innerHTML='<div class="p-4 text-center text-muted text-sm">Belum ada notifikasi</div>';}else{list.innerHTML=adminNotifData.map(function(n){const bg=n.type==='urgent'?'bg-red-500/10':n.type==='warning'?'bg-yellow-500/10':'bg-blue-500/10';const ic=n.type==='urgent'?'🚨':n.type==='warning'?'⚠️':'📋';return'<div class="p-4 '+bg+' '+(n.read?'opacity-60':'')+' cursor-pointer" onclick="markAdminNotifRead('+n.id+')"><div class="flex items-start gap-3"><span class="text-xl">'+ic+'</span><div class="flex-1"><div class="flex justify-between mb-1"><h4 class="font-bold text-sm text-main">'+n.title+'</h4><span class="text-[10px] text-muted">'+n.time+'</span></div><p class="text-xs text-muted">'+n.message+'</p></div>'+(n.read?'':'<span class="w-2 h-2 bg-blue-500 rounded-full"></span>')+'</div></div>';}).join('');}}
@@ -882,24 +743,22 @@ function toggleAdminNotifDropdown(){const d=document.getElementById('adminNotifD
 
 function subscribeToKaryawanChanges(){_supabase.channel('admin-karyawan-changes').on('postgres_changes',{event:'INSERT',schema:'public',table:'jobdesk'},function(p){const j=p.new;if(j.is_self_assigned&&j.status==='menunggu_acc'){addNotifAdmin('📝 Jobdesk Baru',j.judul+' oleh '+j.created_by_admin,'warning');if(currentPage==='jobdesk')loadJobdesk();}}).on('postgres_changes',{event:'UPDATE',schema:'public',table:'jobdesk'},function(p){const u=p.new;if(u.updated_by_admin&&u.updated_by_admin.indexOf('(Karyawan)')!==-1){addNotifAdmin('✏️ Jobdesk Diedit',u.judul,'info');if(currentPage==='jobdesk')loadJobdesk();}}).on('postgres_changes',{event:'INSERT',schema:'public',table:'pd_nameserver'},function(p){const n=p.new;if(n.ke_role==='admin'){addNotifAdmin('🌐 Request PD',n.dari_nama+' → '+n.ke_nama+' ('+n.provider+')','info');if(currentPage==='pd-nameserver')loadPD();}}).subscribe();}
 
-// ==========================================
-// LIVE CHAT
-// ==========================================
-let chatWindowOpen=false;let currentChatRoomId=null;let chatSubscription=null;let selectedFile=null;
+let chatWindowOpen=false;let currentChatRoomId=null;let chatSubscription=null;let selectedFile=null;let lastMessageCount=0;
 function toggleChatWindow(){chatWindowOpen=!chatWindowOpen;const w=document.getElementById('chatWindow');if(w){w.style.display=chatWindowOpen?'flex':'none';if(chatWindowOpen)loadContacts();}}
 function switchChatTab(tab){const c=document.getElementById('contactsTab');const ch=document.getElementById('chatTab');const tc=document.getElementById('tabContacts');const tch=document.getElementById('tabChat');if(c&&ch){c.style.display=tab==='contacts'?'block':'none';ch.style.display=tab==='chat'?'flex':'none';}if(tc&&tch){tc.className=tab==='contacts'?'chat-tab active':'chat-tab';tch.className=tab==='chat'?'chat-tab active':'chat-tab';}}
-function backToContacts(){switchChatTab('contacts');currentChatRoomId=null;if(chatSubscription){chatSubscription.unsubscribe();chatSubscription=null;}}
-async function loadContacts(){const c=document.getElementById('contactsList');if(!c)return;c.innerHTML='<div class="text-center text-slate-500 py-8">Memuat kontak...</div>';try{const {data:admins}=await _supabase.from('admin').select('id, nama, username').order('nama');const {data:karyawan}=await _supabase.from('karyawan').select('id, nama, jabatan').eq('status','aktif').order('nama');let contacts=[];if(admins)admins.forEach(function(a){if(a.id!==session.id)contacts.push({id:a.id,name:a.nama,role:'admin',subtitle:a.username,avatar:a.nama.charAt(0).toUpperCase()});});if(karyawan)karyawan.forEach(function(k){contacts.push({id:k.id,name:k.nama,role:'karyawan',subtitle:k.jabatan||'Karyawan',avatar:k.nama.charAt(0).toUpperCase()});});contacts.sort(function(a,b){return a.name.localeCompare(b.name);});if(contacts.length===0){c.innerHTML='<div class="text-center text-slate-500 py-8">Tidak ada kontak</div>';return;}c.innerHTML=contacts.map(function(ct){return'<div onclick="openChatWith('+ct.id+',\''+ct.name+'\',\''+ct.role+'\',\''+ct.avatar+'\')" class="contact-item"><div class="contact-avatar">'+ct.avatar+'</div><div class="flex-1 min-w-0"><p class="font-semibold text-sm text-slate-900 truncate">'+ct.name+'</p><p class="text-xs text-slate-500 truncate">'+ct.subtitle+' • '+(ct.role==='admin'?'👑 Admin':'👷 Karyawan')+'</p></div><div class="w-2 h-2 rounded-full bg-green-500"></div></div>';}).join('');}catch(e){console.error(e);c.innerHTML='<div class="text-center text-red-500 py-8">Gagal memuat</div>';}}
-async function openChatWith(uid,un,ur,ua){const {data:roomId,error}=await _supabase.rpc('get_or_create_direct_room',{p_user1_id:session.id,p_user1_name:session.nama,p_user1_role:session.role,p_user2_id:uid,p_user2_name:un,p_user2_role:ur});if(error)return alert('Gagal: '+error.message);currentChatRoomId=roomId;document.getElementById('chatContactName').textContent=un;document.getElementById('chatContactStatus').textContent=ur==='admin'?'👑 Admin':'👷 Karyawan';document.getElementById('chatAvatar').textContent=ua;switchChatTab('chat');await loadMessages();subscribeToMessages();}
-async function loadMessages(){if(!currentChatRoomId)return;const c=document.getElementById('chatMessages');if(!c)return;c.innerHTML='<div class="text-center text-slate-500 py-8">Memuat...</div>';try{const {data:messages,error}=await _supabase.from('chat_messages').select('*').eq('room_id',currentChatRoomId).eq('is_deleted',false).order('created_at',{ascending:true});if(error)throw error;if(!messages||messages.length===0){c.innerHTML='<div class="text-center text-slate-500 py-8">Belum ada pesan.</div>';return;}renderMessages(messages);}catch(e){console.error(e);c.innerHTML='<div class="text-center text-red-500 py-8">Gagal</div>';}}
-function renderMessages(messages){const c=document.getElementById('chatMessages');if(!c)return;c.innerHTML=messages.map(function(m){const isMe=m.sender_id===session.id;const t=new Date(m.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});let content='';if(m.message_text)content+='<p class="text-sm">'+m.message_text+'</p>';if(m.attachment_url){if(m.attachment_type==='image')content+='<img src="'+m.attachment_url+'" class="mt-2 rounded-lg max-w-full">';else if(m.attachment_type==='video')content+='<video src="'+m.attachment_url+'" controls class="mt-2 rounded-lg max-w-full"></video>';else content+='<a href="'+m.attachment_url+'" target="_blank" class="mt-2 inline-flex items-center gap-2 bg-blue-100 text-blue-600 px-3 py-2 rounded-lg text-sm">📎 '+(m.attachment_name||'File')+'</a>';}return'<div class="flex '+(isMe?'justify-end':'justify-start')+'"><div class="message-bubble '+(isMe?'me':'other')+'">'+content+'<p class="text-[10px] '+(isMe?'text-blue-100':'text-slate-500')+' mt-1 text-right">'+t+'</p></div></div>';}).join('');c.scrollTop=c.scrollHeight;}
-function subscribeToMessages(){if(chatSubscription)chatSubscription.unsubscribe();chatSubscription=_supabase.channel('chat-room-'+currentChatRoomId).on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages',filter:'room_id=eq.'+currentChatRoomId},function(){loadMessages();}).subscribe();}
+function backToContacts(){switchChatTab('contacts');currentChatRoomId=null;lastMessageCount=0;if(chatSubscription){chatSubscription.unsubscribe();chatSubscription=null;}}
+async function loadContacts(){const c=document.getElementById('contactsList');if(!c)return;c.innerHTML='<div class="text-center text-slate-500 py-8">Memuat kontak...</div>';try{const {data:admins}=await _supabase.from('admin').select('id, nama, username').order('nama');const {data:karyawan}=await _supabase.from('karyawan').select('id, nama, jabatan').eq('status','aktif').order('nama');let contacts=[];if(admins)admins.forEach(function(a){if(a.id!==session.id)contacts.push({id:a.id,name:a.nama,role:'admin',subtitle:a.username,avatar:a.nama.charAt(0).toUpperCase()});});if(karyawan)karyawan.forEach(function(k){contacts.push({id:k.id,name:k.nama,role:'karyawan',subtitle:k.jabatan||'Karyawan',avatar:k.nama.charAt(0).toUpperCase()});});contacts.sort(function(a,b){return a.name.localeCompare(b.name);});if(contacts.length===0){c.innerHTML='<div class="text-center text-slate-500 py-8">Tidak ada kontak</div>';return;}c.innerHTML=contacts.map(function(ct){return'<div onclick="openChatWith('+ct.id+',\''+ct.name+'\',\''+ct.role+'\',\''+ct.avatar+'\')" class="contact-item"><div class="contact-avatar">'+ct.avatar+'</div><div class="flex-1 min-w-0"><p class="contact-name truncate">'+ct.name+'</p><p class="contact-subtitle truncate">'+ct.subtitle+' • '+(ct.role==='admin'?'👑 Admin':'👷 Karyawan')+'</p></div><div class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></div></div>';}).join('');}catch(e){console.error(e);c.innerHTML='<div class="text-center text-red-500 py-8">Gagal memuat</div>';}}
+async function openChatWith(uid,un,ur,ua){const {data:roomId,error}=await _supabase.rpc('get_or_create_direct_room',{p_user1_id:session.id,p_user1_name:session.nama,p_user1_role:session.role,p_user2_id:uid,p_user2_name:un,p_user2_role:ur});if(error)return alert('Gagal: '+error.message);currentChatRoomId=roomId;lastMessageCount=0;document.getElementById('chatContactName').textContent=un;document.getElementById('chatContactStatus').textContent=ur==='admin'?'👑 Admin':'👷 Karyawan';document.getElementById('chatAvatar').textContent=ua;switchChatTab('chat');await loadMessages();subscribeToMessages();}
+async function loadMessages(){if(!currentChatRoomId)return;const c=document.getElementById('chatMessages');if(!c)return;c.innerHTML='<div class="text-center text-slate-500 py-8">Memuat...</div>';try{const {data:messages,error}=await _supabase.from('chat_messages').select('*').eq('room_id',currentChatRoomId).eq('is_deleted',false).order('created_at',{ascending:true});if(error)throw error;if(!messages||messages.length===0){c.innerHTML='<div class="text-center text-slate-500 py-8">Belum ada pesan.</div>';lastMessageCount=0;return;}lastMessageCount=messages.length;renderMessages(messages);}catch(e){console.error(e);c.innerHTML='<div class="text-center text-red-500 py-8">Gagal</div>';}}
+function renderMessages(messages){const c=document.getElementById('chatMessages');if(!c)return;c.innerHTML=messages.map(function(m){const isMe=m.sender_id===session.id;const t=new Date(m.created_at).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});let content='';if(m.message_text)content+='<p>'+m.message_text+'</p>';if(m.attachment_url){if(m.attachment_type==='image')content+='<img src="'+m.attachment_url+'" class="mt-2 rounded-lg max-w-full">';else if(m.attachment_type==='video')content+='<video src="'+m.attachment_url+'" controls class="mt-2 rounded-lg max-w-full"></video>';else content+='<a href="'+m.attachment_url+'" target="_blank" class="mt-2 inline-flex items-center gap-2 bg-blue-100 text-blue-600 px-3 py-2 rounded-lg text-sm">📎 '+(m.attachment_name||'File')+'</a>';}return'<div class="flex '+(isMe?'justify-end':'justify-start')+'"><div class="message-bubble '+(isMe?'me':'other')+'">'+content+'<p class="msg-time">'+t+'</p></div></div>';}).join('');c.scrollTop=c.scrollHeight;}
+function subscribeToMessages(){if(chatSubscription)chatSubscription.unsubscribe();if(!currentChatRoomId)return;chatSubscription=_supabase.channel('chat-room-'+currentChatRoomId).on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages',filter:'room_id=eq.'+currentChatRoomId},function(payload){console.log('📥 New chat message:',payload);playChatSound();const newMsg=payload.new;if(newMsg.sender_id!==session.id){addNotifAdmin('💬 Pesan Baru',newMsg.sender_name+': '+(newMsg.message_text||'Mengirim file'),'info');}loadMessages();}).subscribe(function(status){console.log('📡 Chat subscription:',status);});}
 function handleChatKeypress(e){if(e.key==='Enter'){e.preventDefault();sendMessage();}}
-async function sendMessage(){const input=document.getElementById('chatInput');if(!input)return;const msg=input.value.trim();if(!msg&&!selectedFile)return;if(!currentChatRoomId)return alert('Pilih kontak dulu');let aUrl=null,aType=null,aName=null,aSize=null;if(selectedFile){try{const ext=selectedFile.name.split('.').pop();const fn=Date.now()+'.'+ext;const fp=currentChatRoomId+'/'+fn;const {error:ue}=await _supabase.storage.from('chat-attachments').upload(fp,selectedFile);if(ue)throw ue;const {data:ud}=_supabase.storage.from('chat-attachments').getPublicUrl(fp);aUrl=ud.publicUrl;aName=selectedFile.name;aSize=selectedFile.size;if(selectedFile.type.startsWith('image/'))aType='image';else if(selectedFile.type.startsWith('video/'))aType='video';else aType='file';}catch(e){return alert('Upload gagal: '+e.message);}}const {error}=await _supabase.from('chat_messages').insert([{room_id:currentChatRoomId,sender_id:session.id,sender_name:session.nama,sender_role:session.role,message_text:msg||null,attachment_type:aType,attachment_url:aUrl,attachment_name:aName,attachment_size:aSize}]);if(error)return alert('Gagal: '+error.message);input.value='';removeAttachment();await loadMessages();}
+async function sendMessage(){const input=document.getElementById('chatInput');if(!input)return;const msg=input.value.trim();if(!msg&&!selectedFile)return;if(!currentChatRoomId)return alert('Pilih kontak dulu');let aUrl=null,aType=null,aName=null,aSize=null;if(selectedFile){try{const ext=selectedFile.name.split('.').pop();const fn=Date.now()+'.'+ext;const fp=currentChatRoomId+'/'+fn;const {error:ue}=await _supabase.storage.from('chat-attachments').upload(fp,selectedFile);if(ue)throw ue;const {data:ud}=_supabase.storage.from('chat-attachments').getPublicUrl(fp);aUrl=ud.publicUrl;aName=selectedFile.name;aSize=selectedFile.size;if(selectedFile.type.startsWith('image/'))aType='image';else if(selectedFile.type.startsWith('video/'))aType='video';else aType='file';}catch(e){return alert('Upload gagal: '+e.message);}}console.log('📤 Sending message:',{room_id:currentChatRoomId,message_text:msg});const {error}=await _supabase.from('chat_messages').insert([{room_id:currentChatRoomId,sender_id:session.id,sender_name:session.nama,sender_role:session.role,message_text:msg||null,attachment_type:aType,attachment_url:aUrl,attachment_name:aName,attachment_size:aSize}]);if(error){console.error('❌ Error:',error);return alert('Gagal: '+error.message);}console.log('✅ Message sent');input.value='';removeAttachment();await loadMessages();}
 function handleFileSelect(e){const f=e.target.files[0];if(!f)return;if(f.size>10*1024*1024)return alert('Max 10MB');selectedFile=f;document.getElementById('attachmentName').textContent=f.name;document.getElementById('attachmentSize').textContent=formatFileSize(f.size);document.getElementById('attachmentPreview').style.display='flex';}
 function removeAttachment(){selectedFile=null;document.getElementById('fileInput').value='';document.getElementById('attachmentPreview').style.display='none';}
 function formatFileSize(b){if(b===0)return'0 Bytes';const k=1024;const s=['Bytes','KB','MB','GB'];const i=Math.floor(Math.log(b)/Math.log(k));return Math.round(b/Math.pow(k,i)*100)/100+' '+s[i];}
-const si=document.getElementById('searchContacts');if(si)si.addEventListener('input',function(e){const t=e.target.value.toLowerCase();document.querySelectorAll('#contactsList > div').forEach(function(c){const n=c.querySelector('p.font-semibold');if(n)c.style.display=n.textContent.toLowerCase().includes(t)?'flex':'none';});});
+function playChatSound(){if(localStorage.getItem('adminSoundSilent')==='true')return;try{const ctx=getAdminAudioContext();const osc=ctx.createOscillator();const gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);osc.frequency.value=800;osc.type='sine';gain.gain.setValueAtTime(0.3,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.3);osc.start(ctx.currentTime);osc.stop(ctx.currentTime+0.3);}catch(e){console.error('Failed to play chat sound:',e);}}
+const si=document.getElementById('searchContacts');if(si)si.addEventListener('input',function(e){const t=e.target.value.toLowerCase();document.querySelectorAll('#contactsList > div').forEach(function(c){const n=c.querySelector('.contact-name');if(n)c.style.display=n.textContent.toLowerCase().includes(t)?'flex':'none';});});
 
 async function refreshAllData(){const icon=document.getElementById('refreshIcon');icon.classList.add('spinning');if(currentPage==='statistik'){await loadStatistik();await loadKaryawanProgressChart();}else if(currentPage==='absensi')await loadAbsensi();else if(currentPage==='karyawan')await loadKaryawan();else if(currentPage==='jobdesk'){await loadKaryawanFilter();await loadJobdesk();}else if(currentPage==='pd-nameserver')await loadPD();else if(currentPage==='pengumuman')await loadPengumuman();else if(currentPage==='izin')await loadIzin();else if(currentPage==='admin-management')await loadAdmins();setTimeout(function(){icon.classList.remove('spinning');},1000);}
 
