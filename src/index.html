@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Login - Absensi App</title>
+
+<!-- PWA Meta Tags -->
+<meta name="theme-color" content="#3b82f6">
+<meta name="description" content="Aplikasi Absensi & Jobdesk KM88">
+<link rel="manifest" href="/favicon/manifest.json">
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+<link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Absensi KM88">
+<meta name="mobile-web-app-capable" content="yes">
+
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -46,10 +59,41 @@ body.dark input:-webkit-autofill {
 @media (max-width: 600px) {
   input, select, textarea { font-size: 16px !important; }
 }
+
+/* PWA Install Button */
+#installBtn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: none;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+  transition: all 0.3s;
+  animation: slideUp 0.5s ease-out;
+}
+#installBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5);
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 </style>
 </head>
 <body class="bg-image h-screen flex items-center justify-center relative overflow-hidden transition-colors duration-300" id="bodyTheme">
 <div class="absolute inset-0 bg-black/40 transition-colors duration-300" id="bgOverlay"></div>
+
+<!-- PWA Install Button -->
+<button id="installBtn" onclick="installPWA()">📱 Install Aplikasi</button>
 
 <div class="absolute top-4 right-4 z-20">
   <select id="themeSelector" onchange="gantiTema(this.value)" class="bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 shadow-sm outline-none cursor-pointer font-medium">
@@ -109,6 +153,58 @@ const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 
 document.getElementById('tahunSekarang').textContent = new Date().getFullYear();
 
+// ==========================================
+// PWA INSTALL PROMPT
+// ==========================================
+let deferredPrompt;
+const installBtn = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = 'block';
+  console.log('📱 PWA install prompt available');
+});
+
+function installPWA() {
+  if (!deferredPrompt) {
+    alert('Untuk install aplikasi:\n\n📱 Android: Buka menu Chrome (⋮) → "Tambahkan ke Layar Utama"\n\n🍎 iPhone: Buka Safari → Klik Share → "Tambah ke Layar Utama"');
+    return;
+  }
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(choiceResult) {
+    if (choiceResult.outcome === 'accepted') {
+      console.log('✅ User accepted PWA install');
+      installBtn.style.display = 'none';
+    }
+    deferredPrompt = null;
+  });
+}
+
+// Hide install button after 10 seconds if not clicked
+setTimeout(function() {
+  if (installBtn.style.display === 'block') {
+    installBtn.style.animation = 'slideUp 0.5s ease-out reverse';
+    setTimeout(function() { installBtn.style.display = 'none'; }, 500);
+  }
+}, 10000);
+
+// Register Service Worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/sw.js')
+      .then(function(registration) {
+        console.log('✅ SW registered:', registration.scope);
+      })
+      .catch(function(error) {
+        console.log('❌ SW registration failed:', error);
+      });
+  });
+}
+
+// ==========================================
+// LOGIN FUNCTIONS
+// ==========================================
 function gantiTema(tema) {
   const body = document.getElementById('bodyTheme');
   const overlay = document.getElementById('bgOverlay');
@@ -205,6 +301,7 @@ async function loginKaryawan() {
   if (!pin) return alert('Masukkan PIN kamu');
   const { data, error } = await _supabase.from('karyawan').select('*').eq('id', karyawan_id);
   if (error || !data || data.length === 0) return alert('Data karyawan tidak ditemukan!');
+  if (data[0].status !== 'aktif') return alert('Akun karyawan ini di-suspend. Hubungi admin.');
   if (data[0].pin !== pin) return alert('PIN salah!');
   localStorage.setItem('session', JSON.stringify({ id: data[0].id, nama: data[0].nama, jabatan: data[0].jabatan, role: 'karyawan' }));
   location.href = '/pages/absensi-karyawan.html';
@@ -213,7 +310,6 @@ async function loginKaryawan() {
 document.getElementById('password').addEventListener('keypress', function (e) { if (e.key === 'Enter') loginAdmin(); });
 document.getElementById('pinKaryawan').addEventListener('keypress', function (e) { if (e.key === 'Enter') loginKaryawan(); });
 
-// ANTI CTRL+U + ANTI INSPECT (AMAN DI HP)
 document.addEventListener('keydown', function(e) {
   if (e.ctrlKey && e.key === 'u') { e.preventDefault(); return false; }
   if (e.ctrlKey && e.shiftKey && e.key === 'I') { e.preventDefault(); return false; }
