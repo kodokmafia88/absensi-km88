@@ -8,6 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <!-- PWA Meta Tags -->
 <meta name="theme-color" content="#3b82f6">
 <meta name="description" content="Dashboard Admin - Absensi KM88">
@@ -19,6 +20,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Admin Panel">
 <meta name="mobile-web-app-capable" content="yes">
+
 <style>
 body { font-family: 'Inter', sans-serif; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -51,12 +53,42 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 .sidebar-link.active { background-color: rgba(59, 130, 246, 0.1); border-left-color: #3b82f6 !important; color: white; }
 .desc-truncate { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .desc-full { display: block; }
+
+/* Chat Widget Styles */
+.chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 100; }
+.chat-button { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; border-radius: 50px; padding: 12px 20px; box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4); display: flex; align-items: center; gap: 8px; cursor: pointer; border: none; font-weight: 600; transition: all 0.3s; }
+.chat-button:hover { transform: scale(1.05); box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5); }
+.chat-window { position: absolute; bottom: 70px; right: 0; width: 380px; height: 550px; background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: flex; flex-direction: column; overflow: hidden; }
+.chat-window.dark { background: #1e293b; }
+.chat-header { background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; padding: 16px; display: flex; justify-content: space-between; align-items: center; }
+.chat-tabs { display: flex; border-bottom: 1px solid #e2e8f0; }
+.chat-tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.2s; }
+.chat-tab.active { color: #3b82f6; border-bottom: 2px solid #3b82f6; background: #eff6ff; }
+.chat-messages { flex: 1; overflow-y: auto; padding: 16px; background: #f8fafc; }
+.chat-messages.dark { background: #0f172a; }
+.message-bubble { max-width: 75%; padding: 10px 14px; border-radius: 16px; margin-bottom: 8px; }
+.message-bubble.me { background: #3b82f6; color: white; margin-left: auto; border-bottom-right-radius: 4px; }
+.message-bubble.other { background: white; color: #0f172a; border-bottom-left-radius: 4px; }
+.message-bubble.dark { background: #334155; color: white; }
+.chat-input-area { padding: 12px; border-top: 1px solid #e2e8f0; display: flex; gap: 8px; align-items: center; }
+.chat-input-area.dark { border-top-color: #334155; }
+.chat-input { flex: 1; padding: 10px 14px; border-radius: 20px; border: 1px solid #e2e8f0; outline: none; font-size: 14px; }
+.chat-input:focus { border-color: #3b82f6; }
+.chat-input.dark { background: #334155; border-color: #475569; color: white; }
+.send-button { background: #3b82f6; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.send-button:hover { background: #2563eb; }
+.contact-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+.contact-item:hover { background: #f1f5f9; }
+.contact-item.dark:hover { background: #334155; }
+.contact-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; }
+.attachment-preview { background: #f1f5f9; padding: 8px 12px; border-radius: 8px; display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.attachment-preview.dark { background: #334155; }
 </style>
 </head>
 <body class="bg-main text-main min-h-screen">
 
+<!-- SIDEBAR MOBILE -->
 <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
-
 <aside id="sidebarMobile" class="sidebar-mobile bg-slate-900 text-slate-300 flex flex-col shadow-2xl">
   <div class="h-16 flex items-center justify-between px-6 border-b border-slate-800">
     <span class="text-xl font-bold text-white">🏢 Admin<span class="text-blue-500">Panel</span></span>
@@ -70,12 +102,14 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
     <a href="#" onclick="navigateTo('pd-nameserver');return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="pd-nameserver"><span class="text-lg">🌐</span><span class="font-medium">PD Nameserver</span></a>
     <a href="#" onclick="navigateTo('pengumuman');return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="pengumuman"><span class="text-lg">📢</span><span class="font-medium">Pengumuman</span></a>
     <a href="#" onclick="navigateTo('izin');return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="izin"><span class="text-lg">🏖️</span><span class="font-medium">Izin & Off Day</span></a>
+    <a href="#" onclick="navigateTo('admin-management');return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="admin-management"><span class="text-lg">👑</span><span class="font-medium">Admin Management</span></a>
   </nav>
   <div class="p-4 border-t border-slate-800">
     <button onclick="logout()" class="w-full bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white font-semibold py-2.5 rounded-lg transition-all">🚪 Logout</button>
   </div>
 </aside>
 
+<!-- SIDEBAR DESKTOP -->
 <aside class="hidden md:flex w-64 bg-slate-900 text-slate-300 flex-col shadow-2xl fixed h-screen">
   <div class="h-16 flex items-center px-6 border-b border-slate-800">
     <span class="text-xl font-bold text-white">🏢 Admin<span class="text-blue-500">Panel</span></span>
@@ -88,7 +122,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
     <a href="#" onclick="navigateTo('pd-nameserver');return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="pd-nameserver"><span class="text-lg">🌐</span><span class="font-medium">PD Nameserver</span></a>
     <a href="#" onclick="navigateTo('pengumuman');return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="pengumuman"><span class="text-lg">📢</span><span class="font-medium">Pengumuman</span></a>
     <a href="#" onclick="navigateTo('izin');return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="izin"><span class="text-lg">🏖️</span><span class="font-medium">Izin & Off Day</span></a>
-	<a href="#" onclick="navigateTo('admin-management');return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="admin-management"><span class="text-lg">👑</span><span class="font-medium">Admin Management</span></a>
+    <a href="#" onclick="navigateTo('admin-management');return false;" class="sidebar-link flex items-center gap-3 px-6 py-3 hover:bg-slate-800 hover:text-white transition-colors border-l-4 border-transparent" data-page="admin-management"><span class="text-lg">👑</span><span class="font-medium">Admin Management</span></a>
   </nav>
   <div class="p-4 border-t border-slate-800">
     <button onclick="logout()" class="w-full bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white font-semibold py-2.5 rounded-lg transition-all">🚪 Logout</button>
@@ -96,6 +130,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 </aside>
 
 <main class="md:ml-64 min-h-screen bg-main">
+  <!-- TOP BAR MOBILE -->
   <div class="md:hidden sticky top-0 z-10 bg-card border-b border-color px-4 py-3 flex items-center justify-between">
     <button onclick="toggleSidebar()" class="text-main text-2xl p-1">☰</button>
     <span class="font-bold text-main">🏢 AdminPanel</span>
@@ -103,6 +138,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 
   <div class="p-4 md:p-8 max-w-7xl mx-auto">
+    <!-- HEADER -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 gap-4">
       <div>
         <h2 id="sapaanAdmin" class="text-xl md:text-2xl font-bold text-main">Halo!</h2>
@@ -147,6 +183,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       </div>
     </div>
 
+    <!-- STATISTIK -->
     <section id="page-statistik" class="page-section">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 mb-6">
         <div class="bg-card rounded-xl p-4 md:p-6 shadow-sm border border-color"><p class="text-xs md:text-sm font-medium text-muted mb-1">Total Karyawan</p><h3 id="statTotal" class="text-2xl md:text-4xl font-extrabold text-main">0</h3></div>
@@ -172,6 +209,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       </div>
     </section>
 
+    <!-- ABSENSI -->
     <section id="page-absensi" class="page-section" style="display:none;">
       <div class="bg-card rounded-xl shadow-sm border border-color p-4 mb-6 flex flex-col md:flex-row gap-3">
         <div class="flex-1"><label class="text-xs font-medium text-muted mb-1 block">Dari Tanggal</label><input type="date" id="filterDari" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm"></div>
@@ -182,11 +220,13 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Masuk</th><th class="px-4 py-3">Keluar</th><th class="px-4 py-3">Status</th></tr></thead><tbody id="tblAbsensi"></tbody></table></div></div>
     </section>
 
+    <!-- KARYAWAN -->
     <section id="page-karyawan" class="page-section" style="display:none;">
       <div class="flex justify-end mb-4"><button onclick="openModalKaryawan()" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-semibold">+ Tambah Karyawan</button></div>
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Jabatan</th><th class="px-4 py-3">Departemen</th><th class="px-4 py-3">Email</th><th class="px-4 py-3">Status</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblKaryawan"></tbody></table></div></div>
     </section>
 
+    <!-- JOBDESK -->
     <section id="page-jobdesk" class="page-section" style="display:none;">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-3">
         <div class="flex flex-wrap bg-card p-1.5 rounded-xl shadow-sm border border-color">
@@ -225,6 +265,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm min-w-[900px]"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Karyawan</th><th class="px-4 py-3">Judul</th><th class="px-4 py-3">Deadline</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">ACC</th><th class="px-4 py-3">Dibuat Oleh</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblJobdesk"></tbody></table></div></div>
     </section>
 
+    <!-- PD NAMESERVER -->
     <section id="page-pd-nameserver" class="page-section" style="display:none;">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-3">
         <div class="flex flex-wrap bg-card p-1.5 rounded-xl shadow-sm border border-color">
@@ -239,11 +280,13 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm min-w-[1100px]"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Dari</th><th class="px-4 py-3">Ke</th><th class="px-4 py-3">Registrar</th><th class="px-4 py-3">Domain</th><th class="px-4 py-3">NS1</th><th class="px-4 py-3">NS2</th><th class="px-4 py-3">Status</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblPD"></tbody></table></div></div>
     </section>
 
+    <!-- PENGUMUMAN -->
     <section id="page-pengumuman" class="page-section" style="display:none;">
       <div class="flex justify-end mb-4"><button onclick="openModalPengumuman()" class="bg-blue-600 text-white px-5 py-2.5 rounded-xl font-semibold">📢 Tulis Pengumuman</button></div>
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="p-4 border-b border-color"><h3 class="font-bold text-main">Daftar Pengumuman</h3></div><div class="table-scroll"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Waktu</th><th class="px-4 py-3">Judul</th><th class="px-4 py-3">Tipe</th><th class="px-4 py-3">Isi</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblPengumuman"></tbody></table></div></div>
     </section>
 
+    <!-- IZIN -->
     <section id="page-izin" class="page-section" style="display:none;">
       <div class="bg-card rounded-xl shadow-sm border border-color p-4 mb-6 flex flex-col md:flex-row gap-3">
         <div class="flex-1"><label class="text-xs font-medium text-muted mb-1 block">Dari Tanggal</label><input type="date" id="filterIzinDari" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm"></div>
@@ -252,103 +295,37 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       </div>
       <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden"><div class="table-scroll"><table class="w-full text-left text-sm"><thead class="bg-slate-500/10 text-muted border-b border-color"><tr><th class="px-4 py-3">Tanggal</th><th class="px-4 py-3">Nama</th><th class="px-4 py-3">Tipe</th><th class="px-4 py-3">Keterangan</th><th class="px-4 py-3 text-center">Aksi</th></tr></thead><tbody id="tblIzin"></tbody></table></div></div>
     </section>
-  </div>
-  <!-- ADMIN MANAGEMENT -->
-<section id="page-admin-management" class="page-section" style="display:none;">
-  <div class="flex justify-between items-center mb-6">
-    <div>
-      <h3 class="text-2xl font-bold text-main">👑 Admin Management</h3>
-      <p class="text-sm text-muted mt-1">Kelola admin dan permissions</p>
-    </div>
-    <button onclick="openModalAddAdmin()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-semibold">+ Tambah Admin</button>
-  </div>
 
-  <div class="bg-card rounded-xl shadow-sm border border-color overflow-hidden">
-    <div class="table-scroll">
-      <table class="w-full text-left text-sm">
-        <thead class="bg-slate-500/10 text-muted border-b border-color">
-          <tr>
-            <th class="px-4 py-3">Nama</th>
-            <th class="px-4 py-3">Username</th>
-            <th class="px-4 py-3">Role</th>
-            <th class="px-4 py-3">Permissions</th>
-            <th class="px-4 py-3 text-center">Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="tblAdmins"></tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- MODAL TAMBAH ADMIN -->
-<div id="modalAddAdmin" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
-  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[600px] max-h-[90vh] overflow-y-auto">
-    <div class="p-6">
-      <div class="flex justify-between items-center mb-6">
-        <h3 class="font-bold text-xl text-main">👑 Tambah Admin Baru</h3>
-        <button onclick="closeModalAddAdmin()" class="text-2xl">✕</button>
-      </div>
-      <div class="space-y-4">
-        <div>
-          <label class="text-sm font-medium text-muted mb-1 block">Nama Lengkap *</label>
-          <input id="newAdminNama" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5">
-        </div>
-        <div>
-          <label class="text-sm font-medium text-muted mb-1 block">Username *</label>
-          <input id="newAdminUsername" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5">
-        </div>
-        <div>
-          <label class="text-sm font-medium text-muted mb-1 block">Password *</label>
-          <input id="newAdminPassword" type="password" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5">
-        </div>
-        <div class="bg-blue-500/5 border border-blue-500/20 rounded-xl p-4">
-          <h4 class="font-semibold text-sm text-main mb-3">🔐 Permissions</h4>
-          <div class="grid grid-cols-2 gap-3">
-            <label class="flex items-center gap-2">
-              <input type="checkbox" id="permManageAdmins" class="w-4 h-4">
-              <span class="text-sm text-main">Manage Admins</span>
-            </label>
-            <label class="flex items-center gap-2">
-              <input type="checkbox" id="permManageKaryawan" checked class="w-4 h-4">
-              <span class="text-sm text-main">Manage Karyawan</span>
-            </label>
-            <label class="flex items-center gap-2">
-              <input type="checkbox" id="permManageJobdesk" checked class="w-4 h-4">
-              <span class="text-sm text-main">Manage Jobdesk</span>
-            </label>
-            <label class="flex items-center gap-2">
-              <input type="checkbox" id="permManagePD" checked class="w-4 h-4">
-              <span class="text-sm text-main">Manage PD</span>
-            </label>
-            <label class="flex items-center gap-2">
-              <input type="checkbox" id="permManagePengumuman" checked class="w-4 h-4">
-              <span class="text-sm text-main">Manage Pengumuman</span>
-            </label>
-            <label class="flex items-center gap-2">
-              <input type="checkbox" id="permManageIzin" checked class="w-4 h-4">
-              <span class="text-sm text-main">Manage Izin</span>
-            </label>
-            <label class="flex items-center gap-2">
-              <input type="checkbox" id="permViewStatistik" checked class="w-4 h-4">
-              <span class="text-sm text-main">View Statistik</span>
-            </label>
-            <label class="flex items-center gap-2">
-              <input type="checkbox" id="permViewAbsensi" checked class="w-4 h-4">
-              <span class="text-sm text-main">View Absensi</span>
-            </label>
+    <!-- ADMIN MANAGEMENT -->
+    <section id="page-admin-management" class="page-section" style="display:none;">
+      <div class="bg-card rounded-xl shadow-sm border border-color p-6">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h3 class="text-2xl font-bold text-main">👑 Admin Management</h3>
+            <p class="text-sm text-muted mt-1">Kelola admin dan permissions</p>
           </div>
+          <button onclick="openModalAddAdmin()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-semibold">+ Tambah Admin</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-500/10 text-muted border-b border-color">
+              <tr>
+                <th class="px-4 py-3 w-[200px]">Nama</th>
+                <th class="px-4 py-3 w-[150px]">Username</th>
+                <th class="px-4 py-3 w-[150px]">Role</th>
+                <th class="px-4 py-3 w-[200px]">Permissions</th>
+                <th class="px-4 py-3 w-[150px] text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tblAdmins"></tbody>
+          </table>
         </div>
       </div>
-      <div class="flex justify-end gap-2 mt-6">
-        <button onclick="closeModalAddAdmin()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main">Batal</button>
-        <button onclick="simpanAdminBaru()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white">Simpan</button>
-      </div>
-    </div>
+    </section>
   </div>
-</div>
 </main>
 
+<!-- MODAL DETAIL JOBDESK -->
 <div id="modalDetailJobdesk" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[650px] max-h-[90vh] overflow-hidden flex flex-col">
     <div class="p-5 md:p-6 border-b border-color flex justify-between items-center">
@@ -359,6 +336,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
+<!-- MODAL BATAL REVISI -->
 <div id="modalBatalRevisi" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-[60] p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[450px] p-6">
     <div class="text-center mb-6">
@@ -374,6 +352,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
+<!-- MODAL KARYAWAN -->
 <div id="modalKaryawan" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[450px] p-6">
     <div class="flex justify-between items-center mb-4"><h3 id="titleModalKaryawan" class="font-bold text-xl text-main">Tambah Karyawan</h3><button onclick="closeModalKaryawan()" class="text-2xl">✕</button></div>
@@ -388,6 +367,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
+<!-- MODAL EDIT PIN -->
 <div id="modalEditPin" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[400px] p-6">
     <h3 class="font-bold text-xl text-main mb-4">✏️ Edit PIN</h3>
@@ -399,6 +379,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
+<!-- MODAL JOBDESK -->
 <div id="modalJobdesk" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] p-6 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center mb-4"><h3 id="titleModalJobdesk" class="font-bold text-xl text-main">Buat Jobdesk</h3><button onclick="closeModalJobdesk()" class="text-2xl">✕</button></div>
@@ -415,6 +396,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
+<!-- MODAL PD -->
 <div id="modalPD" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[600px] p-6 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl text-main">🌐 Kirim Request PD</h3><button onclick="closeModalPD()" class="text-2xl">✕</button></div>
@@ -446,6 +428,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
+<!-- MODAL DETAIL PD -->
 <div id="modalDetailPD" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[600px] p-6 max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl text-main">🌐 Detail PD</h3><button onclick="closeModalDetailPD()" class="text-2xl">✕</button></div>
@@ -453,6 +436,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
+<!-- MODAL PENGUMUMAN -->
 <div id="modalPengumuman" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[550px] p-6">
     <div class="flex justify-between items-center mb-4"><h3 class="font-bold text-xl text-main">📢 Pengumuman</h3><button onclick="closeModalPengumuman()" class="text-2xl">✕</button></div>
@@ -465,6 +449,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
+<!-- MODAL ADMIN SOUND SETTINGS -->
 <div id="modalAdminSoundSettings" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto">
     <div class="p-6 md:p-8">
@@ -489,193 +474,156 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
+<!-- MODAL TAMBAH ADMIN -->
+<div id="modalAddAdmin" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
+  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[600px] max-h-[90vh] overflow-y-auto">
+    <div class="p-6">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-bold text-xl text-main">👑 Tambah Admin Baru</h3>
+        <button onclick="closeModalAddAdmin()" class="text-2xl">✕</button>
+      </div>
+      <div class="space-y-4">
+        <div><label class="text-sm font-medium text-muted mb-1 block">Nama Lengkap *</label><input id="newAdminNama" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Username *</label><input id="newAdminUsername" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Password *</label><input id="newAdminPassword" type="password" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5"></div>
+        <div class="bg-blue-500/5 border border-blue-500/20 rounded-xl p-4">
+          <h4 class="font-semibold text-sm text-main mb-3">🔐 Permissions</h4>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center gap-2"><input type="checkbox" id="permManageAdmins" class="w-4 h-4"><span class="text-sm text-main">Manage Admins</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" id="permManageKaryawan" checked class="w-4 h-4"><span class="text-sm text-main">Manage Karyawan</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" id="permManageJobdesk" checked class="w-4 h-4"><span class="text-sm text-main">Manage Jobdesk</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" id="permManagePD" checked class="w-4 h-4"><span class="text-sm text-main">Manage PD</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" id="permManagePengumuman" checked class="w-4 h-4"><span class="text-sm text-main">Manage Pengumuman</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" id="permManageIzin" checked class="w-4 h-4"><span class="text-sm text-main">Manage Izin</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" id="permViewStatistik" checked class="w-4 h-4"><span class="text-sm text-main">View Statistik</span></label>
+            <label class="flex items-center gap-2"><input type="checkbox" id="permViewAbsensi" checked class="w-4 h-4"><span class="text-sm text-main">View Absensi</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 mt-6">
+        <button onclick="closeModalAddAdmin()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main">Batal</button>
+        <button onclick="simpanAdminBaru()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white">Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE CHAT WIDGET -->
+<div class="chat-widget">
+  <button onclick="toggleChatWindow()" class="chat-button">
+    <span class="relative">
+      💬
+      <span id="chatNotifBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center" style="display:none;">0</span>
+    </span>
+    <span class="text-sm font-semibold">ONLINE</span>
+  </button>
+
+  <div id="chatWindow" class="chat-window" style="display:none;">
+    <div class="chat-header">
+      <div>
+        <h3 class="font-bold text-lg">💬 Live Chat</h3>
+        <p class="text-xs opacity-90" id="chatStatus">Online</p>
+      </div>
+      <button onclick="toggleChatWindow()" class="text-white hover:bg-white/20 rounded-full p-1">✕</button>
+    </div>
+
+    <div class="flex-1 flex flex-col overflow-hidden">
+      <div class="chat-tabs">
+        <button onclick="switchChatTab('contacts')" id="tabContacts" class="chat-tab active">Kontak</button>
+        <button onclick="switchChatTab('chat')" id="tabChat" class="chat-tab">Chat</button>
+      </div>
+
+      <div id="contactsTab" class="flex-1 overflow-y-auto p-4">
+        <div class="mb-4">
+          <input type="text" id="searchContacts" placeholder="🔍 Cari kontak..." class="w-full bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div id="contactsList" class="space-y-2">
+          <div class="text-center text-slate-500 py-8">Memuat kontak...</div>
+        </div>
+      </div>
+
+      <div id="chatTab" class="hidden flex-1 flex flex-col">
+        <div class="bg-slate-100 dark:bg-slate-700 p-3 flex items-center gap-3 border-b border-slate-200 dark:border-slate-600">
+          <button onclick="backToContacts()" class="text-blue-600 hover:text-blue-700">←</button>
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold" id="chatAvatar">?</div>
+          <div class="flex-1">
+            <p class="font-semibold text-sm text-slate-900 dark:text-white" id="chatContactName">Pilih Kontak</p>
+            <p class="text-xs text-slate-500" id="chatContactStatus">Online</p>
+          </div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+          <div class="text-center text-slate-500 py-8">Pilih kontak untuk mulai chat</div>
+        </div>
+
+        <div id="attachmentPreview" class="attachment-preview" style="display:none;">
+          <div class="flex items-center gap-3">
+            <div class="flex-1">
+              <p class="text-sm font-medium text-slate-900 dark:text-white" id="attachmentName">file.jpg</p>
+              <p class="text-xs text-slate-500" id="attachmentSize">0 KB</p>
+            </div>
+            <button onclick="removeAttachment()" class="text-red-500 hover:text-red-700">✕</button>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <label class="cursor-pointer text-slate-500 hover:text-blue-600 transition-colors">
+            📎
+            <input type="file" id="fileInput" class="hidden" accept="image/*,video/*,.pdf,.doc,.docx" onchange="handleFileSelect(event)">
+          </label>
+          <input type="text" id="chatInput" placeholder="Ketik pesan..." class="chat-input" onkeypress="handleChatKeypress(event)">
+          <button onclick="sendMessage()" class="send-button">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 // ==========================================
-// ADMIN MANAGEMENT
+// PWA - Register Service Worker
 // ==========================================
-async function loadAdmins() {
-  const { data: admins, error } = await _supabase.from('admin').select('*').order('nama');
-  if (error) { console.error(error); return; }
-
-  const { data: permissions } = await _supabase.from('admin_permissions').select('*');
-
-  const tbody = document.getElementById('tblAdmins');
-  if (!admins || admins.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-10 text-center text-muted">Belum ada admin</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML = admins.map(admin => {
-    const perm = permissions?.find(p => p.admin_id === admin.id);
-    const isOriginalAdmin = ['adminkodok', 'adminkuda'].includes(admin.username);
-    const permText = perm ? 
-      (perm.can_manage_admins ? '👑 Full Access' : '✅ Limited Access') : 
-      '⚠️ No Permissions';
-
-    return `
-      <tr class="hover:bg-slate-500/5">
-        <td class="px-4 py-3 font-semibold text-main">${admin.nama}</td>
-        <td class="px-4 py-3 text-muted">${admin.username}</td>
-        <td class="px-4 py-3">
-          <span class="px-2 py-1 rounded-full text-xs font-semibold ${isOriginalAdmin ? 'bg-purple-500/20 text-purple-500' : 'bg-blue-500/20 text-blue-500'}">
-            ${isOriginalAdmin ? '👑 Original Admin' : '👤 Admin'}
-          </span>
-        </td>
-        <td class="px-4 py-3 text-sm">${permText}</td>
-        <td class="px-4 py-3 text-center">
-          ${!isOriginalAdmin ? `
-            <button onclick="editAdminPermissions(${admin.id})" class="text-blue-500 bg-blue-500/10 px-3 py-1.5 rounded-lg text-xs font-medium mr-1">Edit</button>
-            <button onclick="deleteAdmin(${admin.id})" class="text-red-500 bg-red-500/10 px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button>
-          ` : '<span class="text-xs text-muted">Protected</span>'}
-        </td>
-      </tr>
-    `;
-  }).join('');
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/sw.js')
+      .then(function(registration) {
+        console.log('✅ SW registered:', registration.scope);
+      })
+      .catch(function(error) {
+        console.log('❌ SW registration failed:', error);
+      });
+  });
 }
 
-function openModalAddAdmin() {
-  document.getElementById('modalAddAdmin').style.display = 'flex';
-}
+// ==========================================
+// KONFIGURASI
+// ==========================================
+const supabaseUrl = 'https://upwuakrzoiinwpgeeiyh.supabase.co';
+const supabaseKey = 'sb_publishable_je89Iq2LMg1CVdpL2FD6Cw_23b81oEO';
+const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+const session = JSON.parse(localStorage.getItem('session'));
+if (!session || session.role !== 'admin') { location.href = '/index.html'; }
 
-function closeModalAddAdmin() {
-  document.getElementById('modalAddAdmin').style.display = 'none';
-  ['newAdminNama', 'newAdminUsername', 'newAdminPassword'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('permManageAdmins').checked = false;
-  ['permManageKaryawan', 'permManageJobdesk', 'permManagePD', 'permManagePengumuman', 'permManageIzin', 'permViewStatistik', 'permViewAbsensi'].forEach(id => document.getElementById(id).checked = true);
-}
+// ==========================================
+// NAVIGATION
+// ==========================================
+let currentPage = 'statistik';
+let isNavigating = false;
 
-async function simpanAdminBaru() {
-  const nama = document.getElementById('newAdminNama').value.trim();
-  const username = document.getElementById('newAdminUsername').value.trim();
-  const password = document.getElementById('newAdminPassword').value.trim();
-
-  if (!nama || !username || !password) {
-    return alert('Semua field wajib diisi!');
-  }
-
-  // Check if username already exists
-  const { data: existing } = await _supabase.from('admin').select('id').eq('username', username);
-  if (existing && existing.length > 0) {
-    return alert('Username sudah digunakan!');
-  }
-
-  // Hash password
-  const { data: hashedPassword, error: hashError } = await _supabase.rpc('hash_password', { p_password: password });
-  if (hashError) {
-    return alert('Gagal hash password: ' + hashError.message);
-  }
-
-  // Insert admin
-  const { data: newAdmin, error: insertError } = await _supabase.from('admin').insert([{
-    nama: nama,
-    username: username,
-    password: hashedPassword
-  }]).select().single();
-
-  if (insertError) {
-    return alert('Gagal tambah admin: ' + insertError.message);
-  }
-
-  // Insert permissions
-  const { error: permError } = await _supabase.from('admin_permissions').insert([{
-    admin_id: newAdmin.id,
-    admin_name: nama,
-    can_manage_admins: document.getElementById('permManageAdmins').checked,
-    can_manage_karyawan: document.getElementById('permManageKaryawan').checked,
-    can_manage_jobdesk: document.getElementById('permManageJobdesk').checked,
-    can_manage_pd: document.getElementById('permManagePD').checked,
-    can_manage_pengumuman: document.getElementById('permManagePengumuman').checked,
-    can_manage_izin: document.getElementById('permManageIzin').checked,
-    can_view_statistik: document.getElementById('permViewStatistik').checked,
-    can_view_absensi: document.getElementById('permViewAbsensi').checked,
-    created_by: session.id
-  }]);
-
-  if (permError) {
-    return alert('Gagal simpan permissions: ' + permError.message);
-  }
-
-  alert('✅ Admin berhasil ditambahkan!');
-  closeModalAddAdmin();
-  loadAdmins();
-}
-
-async function editAdminPermissions(adminId) {
-  const { data: admin } = await _supabase.from('admin').select('*').eq('id', adminId).single();
-  const { data: perm } = await _supabase.from('admin_permissions').select('*').eq('admin_id', adminId).single();
-
-  if (!admin || !perm) {
-    alert('Admin atau permissions tidak ditemukan');
-    return;
-  }
-
-  const newPerms = prompt(
-    `Edit Permissions untuk ${admin.nama}\n\n` +
-    `Format: manage_admins,manage_karyawan,manage_jobdesk,manage_pd,manage_pengumuman,manage_izin,view_statistik,view_absensi\n` +
-    `Contoh: true,true,true,true,true,true,true,true (full access)\n\n` +
-    `Current: ${perm.can_manage_admins},${perm.can_manage_karyawan},${perm.can_manage_jobdesk},${perm.can_manage_pd},${perm.can_manage_pengumuman},${perm.can_manage_izin},${perm.can_view_statistik},${perm.can_view_absensi}`,
-    `${perm.can_manage_admins},${perm.can_manage_karyawan},${perm.can_manage_jobdesk},${perm.can_manage_pd},${perm.can_manage_pengumuman},${perm.can_manage_izin},${perm.can_view_statistik},${perm.can_view_absensi}`
-  );
-
-  if (newPerms === null) return;
-
-  const perms = newPerms.split(',').map(p => p.trim().toLowerCase() === 'true');
-  if (perms.length !== 8) {
-    alert('Format salah! Harus 8 values (true/false)');
-    return;
-  }
-
-  const { error } = await _supabase.from('admin_permissions').update({
-    can_manage_admins: perms[0],
-    can_manage_karyawan: perms[1],
-    can_manage_jobdesk: perms[2],
-    can_manage_pd: perms[3],
-    can_manage_pengumuman: perms[4],
-    can_manage_izin: perms[5],
-    can_view_statistik: perms[6],
-    can_view_absensi: perms[7],
-    updated_at: new Date().toISOString()
-  }).eq('admin_id', adminId);
-
-  if (error) {
-    alert('Gagal update permissions: ' + error.message);
-    return;
-  }
-
-  alert('✅ Permissions berhasil diupdate!');
-  loadAdmins();
-}
-
-async function deleteAdmin(adminId) {
-  if (!confirm('Yakin hapus admin ini? Tindakan ini tidak bisa dibatalkan.')) return;
-
-  const { error: permError } = await _supabase.from('admin_permissions').delete().eq('admin_id', adminId);
-  if (permError) {
-    return alert('Gagal hapus permissions: ' + permError.message);
-  }
-
-  const { error: adminError } = await _supabase.from('admin').delete().eq('id', adminId);
-  if (adminError) {
-    return alert('Gagal hapus admin: ' + adminError.message);
-  }
-
-  alert('✅ Admin berhasil dihapus!');
-  loadAdmins();
-}
-
-// Update navigateTo function untuk handle admin-management
 function navigateTo(pageName) {
   if (isNavigating) return;
   if (currentPage === pageName) return;
   isNavigating = true;
 
-  document.querySelectorAll('.page-section').forEach(section => section.style.display = 'none');
-  document.querySelectorAll('.sidebar-link').forEach(link => link.classList.remove('active'));
+  document.querySelectorAll('.page-section').forEach(function(section) { section.style.display = 'none'; });
+  document.querySelectorAll('.sidebar-link').forEach(function(link) { link.classList.remove('active'); });
 
   const targetSection = document.getElementById('page-' + pageName);
   if (targetSection) targetSection.style.display = 'block';
 
-  document.querySelectorAll('.sidebar-link[data-page="' + pageName + '"]').forEach(link => link.classList.add('active'));
+  document.querySelectorAll('.sidebar-link[data-page="' + pageName + '"]').forEach(function(link) { link.classList.add('active'); });
 
   const titles = {
     'statistik': 'Statistik Hari Ini',
@@ -699,110 +647,6 @@ function navigateTo(pageName) {
   else if (pageName === 'admin-management') loadAdmins();
 
   currentPage = pageName;
-  isNavigating = false;
-}
-
-// ==========================================
-// PWA - Register Service Worker
-// ==========================================
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('/sw.js')
-      .then(function(registration) {
-        console.log('✅ SW registered:', registration.scope);
-      })
-      .catch(function(error) {
-        console.log('❌ SW registration failed:', error);
-      });
-  });
-}
-const supabaseUrl = 'https://upwuakrzoiinwpgeeiyh.supabase.co';
-const supabaseKey = 'sb_publishable_je89Iq2LMg1CVdpL2FD6Cw_23b81oEO';
-const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
-const session = JSON.parse(localStorage.getItem('session'));
-if (!session || session.role !== 'admin') { location.href = '/index.html'; }
-
-let adminAudioCtx = null;
-function getAdminAudioContext() {
-  if (!adminAudioCtx) { const AudioContext = window.AudioContext || window.webkitAudioContext; adminAudioCtx = new AudioContext(); }
-  if (adminAudioCtx.state === 'suspended') adminAudioCtx.resume();
-  return adminAudioCtx;
-}
-document.addEventListener('click', function unlockAdminAudio() { getAdminAudioContext(); document.removeEventListener('click', unlockAdminAudio); }, { once: true });
-document.addEventListener('keydown', function unlockAdminAudioKey() { getAdminAudioContext(); document.removeEventListener('keydown', unlockAdminAudioKey); }, { once: true });
-
-const adminSoundOptions = [
-  { id: 'classic', name: 'Classic Beep', desc: '3 nada naek (default)', icon: '🎵', play: () => adminPlayTones([880, 1100, 1320], [0.15, 0.15, 0.3], 'sine', 0.3) },
-  { id: 'double-ding', name: 'Double Ding', desc: '2 nada lembut', icon: '🔔', play: () => adminPlayTones([1200, 1600], [0.2, 0.4], 'sine', 0.25) },
-  { id: 'chime', name: 'Chime', desc: '4 nada lembut ala lonceng angin', icon: '🎐', play: () => adminPlayTones([1047, 1319, 1568, 2093], [0.2, 0.2, 0.2, 0.5], 'sine', 0.2) },
-  { id: 'alert', name: 'Alert', desc: 'Nada turun (seperti alarm)', icon: '🚨', play: () => adminPlayTones([1000, 700, 500], [0.2, 0.2, 0.4], 'square', 0.2) },
-  { id: 'pop', name: 'Pop', desc: '1 nada pendek & tajam', icon: '💥', play: () => adminPlayTones([600], [0.15], 'sine', 0.4) },
-  { id: 'bell', name: 'Bell', desc: 'Simulasi lonceng gereja', icon: '⛪', play: () => adminPlayTones([830, 830], [0.1, 0.8], 'sine', 0.3) },
-  { id: 'ios', name: 'iOS Style', desc: 'Mirip notifikasi iPhone', icon: '🍎', play: () => adminPlayTones([1000, 1200, 1000], [0.1, 0.1, 0.3], 'sine', 0.2) },
-  { id: 'whatsapp', name: 'WhatsApp Style', desc: 'Mirip pesan masuk WA', icon: '💬', play: () => adminPlayTones([800, 1000], [0.08, 0.15], 'sine', 0.25) },
-  { id: 'urgent', name: 'Urgent', desc: '5 nada cepat (untuk penting)', icon: '⚡', play: () => adminPlayTones([800, 900, 1000, 1100, 1200], [0.1, 0.1, 0.1, 0.1, 0.3], 'sawtooth', 0.2) },
-  { id: 'mandarin', name: 'Mandarin Style', desc: 'Nada khas Asia (3 nada)', icon: '🀄', play: () => adminPlayTones([523, 659, 784, 1047], [0.15, 0.15, 0.15, 0.4], 'sine', 0.25) }
-];
-
-function adminPlayTones(frequencies, durations, type, volume) {
-  try {
-    const ctx = getAdminAudioContext(); let startTime = ctx.currentTime;
-    frequencies.forEach(function(freq, i) { const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value = freq; osc.type = type; gain.gain.setValueAtTime(volume, startTime); gain.gain.exponentialRampToValueAtTime(0.01, startTime + durations[i]); osc.start(startTime); osc.stop(startTime + durations[i]); startTime += durations[i]; });
-    return true;
-  } catch (e) { return false; }
-}
-
-function adminPlayNotifSound(type) {
-  const silent = localStorage.getItem('adminSoundSilent') === 'true';
-  if (silent) return false;
-  const soundId = localStorage.getItem('adminSelectedSound') || 'classic';
-  const sound = adminSoundOptions.find(function(s) { return s.id === soundId; });
-  if (sound) {
-    if (type === 'urgent') { const urgentSound = adminSoundOptions.find(function(s) { return s.id === 'urgent'; }); if (urgentSound) return urgentSound.play(); }
-    return sound.play();
-  }
-  return false;
-}
-
-function openAdminSoundSettings() {
-  const list = document.getElementById('adminSoundList');
-  const selectedId = localStorage.getItem('adminSelectedSound') || 'classic';
-  const silent = localStorage.getItem('adminSoundSilent') === 'true';
-  document.getElementById('adminToggleSilent').checked = silent;
-  list.innerHTML = adminSoundOptions.map(function(s) {
-    const isSelected = s.id === selectedId;
-    const disabled = silent ? 'opacity-50 pointer-events-none' : '';
-    return '<div class="flex items-center justify-between p-3 rounded-xl border ' + (isSelected ? 'border-blue-500 bg-blue-500/10' : 'border-color bg-main') + ' ' + disabled + ' transition-all"><div class="flex items-center gap-3 flex-1 min-w-0"><span class="text-2xl">' + s.icon + '</span><div class="flex-1 min-w-0"><p class="font-semibold text-sm text-main truncate">' + s.name + '</p><p class="text-xs text-muted truncate">' + s.desc + '</p></div></div><div class="flex items-center gap-2 ml-2"><button onclick="previewAdminSound(\'' + s.id + '\')" class="bg-slate-500/10 hover:bg-slate-500/20 text-main px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1"><span id="admin-preview-icon-' + s.id + '">▶️</span> Preview</button><button onclick="selectAdminSound(\'' + s.id + '\')" class="' + (isSelected ? 'bg-blue-600 text-white' : 'bg-slate-500/10 hover:bg-slate-500/20 text-main') + ' px-3 py-1.5 rounded-lg text-xs font-medium transition-all">' + (isSelected ? '✓ Dipilih' : 'Pilih') + '</button></div></div>';
-  }).join('');
-  document.getElementById('modalAdminSoundSettings').style.display = 'flex';
-}
-function closeAdminSoundSettings() { document.getElementById('modalAdminSoundSettings').style.display = 'none'; }
-function previewAdminSound(soundId) { const sound = adminSoundOptions.find(function(s) { return s.id === soundId; }); if (!sound) return; const icon = document.getElementById('admin-preview-icon-' + soundId); icon.textContent = '🔊'; icon.parentElement.classList.add('spinning'); sound.play(); setTimeout(function() { icon.textContent = '▶️'; icon.parentElement.classList.remove('spinning'); }, 1000); }
-function selectAdminSound(soundId) { localStorage.setItem('adminSelectedSound', soundId); const sound = adminSoundOptions.find(function(s) { return s.id === soundId; }); if (sound) sound.play(); openAdminSoundSettings(); }
-function toggleAdminSilentMode() { const silent = document.getElementById('adminToggleSilent').checked; localStorage.setItem('adminSoundSilent', silent); openAdminSoundSettings(); }
-
-let currentPage = 'statistik';
-let isNavigating = false;
-
-function navigateTo(pageName) {
-  if (isNavigating) return;
-  if (currentPage === pageName) return;
-  isNavigating = true;
-  document.querySelectorAll('.page-section').forEach(function(section) { section.style.display = 'none'; });
-  document.querySelectorAll('.sidebar-link').forEach(function(link) { link.classList.remove('active'); });
-  const targetSection = document.getElementById('page-' + pageName);
-  if (targetSection) targetSection.style.display = 'block';
-  document.querySelectorAll('.sidebar-link[data-page="' + pageName + '"]').forEach(function(link) { link.classList.add('active'); });
-  const titles = { 'statistik': 'Statistik Hari Ini', 'absensi': 'Riwayat Absensi', 'karyawan': 'Manajemen Karyawan', 'jobdesk': 'Manajemen Jobdesk', 'pd-nameserver': 'PD Nameserver', 'pengumuman': 'Pengumuman', 'izin': 'Izin & Off Day' };
-  document.getElementById('pageTitle').textContent = titles[pageName] || pageName;
-  if (pageName === 'statistik') { loadStatistik(); loadKaryawanProgressChart(); }
-  else if (pageName === 'absensi') { loadAbsensi(); }
-  else if (pageName === 'karyawan') { loadKaryawan(); }
-  else if (pageName === 'jobdesk') { loadKaryawanFilter(); loadJobdesk(); }
-  else if (pageName === 'pd-nameserver') { loadPD(); }
-  else if (pageName === 'pengumuman') { loadPengumuman(); }
-  else if (pageName === 'izin') { loadIzin(); }
-  currentPage = pageName;
   const sidebarMobile = document.getElementById('sidebarMobile');
   const sidebarOverlay = document.getElementById('sidebarOverlay');
   if (sidebarMobile.classList.contains('active')) { sidebarMobile.classList.remove('active'); sidebarOverlay.classList.remove('active'); }
@@ -814,6 +658,9 @@ function toggleSidebar() {
   document.getElementById('sidebarOverlay').classList.toggle('active');
 }
 
+// ==========================================
+// HELPER FUNCTIONS
+// ==========================================
 function getLocalDate(date) {
   date = date || new Date();
   const y = date.getFullYear();
@@ -840,6 +687,9 @@ function formatDateTimeIndo(isoStr) {
   return date.toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
+// ==========================================
+// SAPAAN & TEMA & JAM
+// ==========================================
 function updateSapaan() {
   const j = new Date().getHours();
   let s = "Halo";
@@ -871,6 +721,9 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
+// ==========================================
+// AUTO-REFRESH
+// ==========================================
 let autoRefreshEnabled = false;
 let autoRefreshInterval = null;
 
@@ -893,6 +746,9 @@ function stopAutoRefresh() {
 const savedAutoRefresh = localStorage.getItem('autoRefreshEnabled');
 if (savedAutoRefresh === 'true') { autoRefreshEnabled = true; document.getElementById('toggleAutoRefresh').checked = true; startAutoRefresh(); }
 
+// ==========================================
+// FILTER VARIABLES
+// ==========================================
 var filterJobdeskStatus = 'semua';
 var filterTanggalMode = 'today';
 var filterTanggalDari = null;
@@ -900,6 +756,9 @@ var filterTanggalSampai = null;
 var filterKaryawanId = 'all';
 var filterPDStatus = 'semua';
 
+// ==========================================
+// STATISTIK
+// ==========================================
 async function loadStatistik() {
   const today = getLocalDate();
   const { data: kar } = await _supabase.from('karyawan').select('id').eq('status', 'aktif');
@@ -923,6 +782,9 @@ async function loadStatistik() {
   document.getElementById('tblHariIni').innerHTML = html || '<tr><td colspan="5" class="px-6 py-8 text-center text-muted">Belum ada aktivitas hari ini.</td></tr>';
 }
 
+// ==========================================
+// CHART
+// ==========================================
 var chartHarian = null;
 var chartTotal = null;
 
@@ -986,6 +848,9 @@ async function loadKaryawanProgressChart() {
   });
 }
 
+// ==========================================
+// ABSENSI
+// ==========================================
 async function loadAbsensi() {
   const d = document.getElementById('filterDari').value || '2000-01-01';
   const s = document.getElementById('filterSampai').value || '2100-01-01';
@@ -1007,6 +872,9 @@ window.exportCSV = async function() {
   a.click();
 };
 
+// ==========================================
+// KARYAWAN
+// ==========================================
 async function loadKaryawan() {
   const { data } = await _supabase.from('karyawan').select('*').order('nama', { ascending: true });
   document.getElementById('tblKaryawan').innerHTML = (data || []).map(function(k) {
@@ -1046,6 +914,9 @@ async function simpanPinBaru() {
   loadKaryawan();
 }
 
+// ==========================================
+// JOBDESK
+// ==========================================
 async function loadKaryawanFilter() {
   const { data } = await _supabase.from('karyawan').select('id, nama').eq('status', 'aktif').order('nama', { ascending: true });
   const select = document.getElementById('filterKaryawan');
@@ -1214,6 +1085,9 @@ function toggleDescFull(btn) {
 
 function closeModalDetailJobdesk() { document.getElementById('modalDetailJobdesk').style.display = 'none'; }
 
+// ==========================================
+// PD NAMESERVER
+// ==========================================
 async function loadPD() {
   const { data, error } = await _supabase.from('pd_nameserver').select('*').order('created_at', { ascending: false });
   if (error) { console.error(error); return; }
@@ -1310,11 +1184,14 @@ async function openDetailPD(id) {
     const roleBadge = h.performed_by_role === 'admin' ? '<span class="bg-blue-500/20 text-blue-500 px-1.5 py-0.5 rounded text-[9px] font-bold">ADMIN</span>' : '<span class="bg-green-500/20 text-green-500 px-1.5 py-0.5 rounded text-[9px] font-bold">KARYAWAN</span>';
     return '<div class="flex items-start gap-2 py-2 border-b border-color last:border-0"><div class="flex-1"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-semibold text-xs text-main">' + h.action + '</span>' + roleBadge + '</div><p class="text-[10px] text-muted mt-0.5">oleh <span class="font-medium">' + h.performed_by + '</span> • ' + hWaktu + '</p>' + (h.note ? '<div class="mt-1 text-[10px] text-muted italic">💬 ' + h.note + '</div>' : '') + '</div></div>';
   }).join('');
-  document.getElementById('detailPDContent').innerHTML = '<div class="bg-slate-500/5 rounded-xl p-3 border border-color mb-3"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2 py-0.5 rounded text-xs font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '</div><h2 class="font-bold text-lg text-main mb-1">' + data.provider + '</h2>' + (data.domain ? '<p class="text-xs text-muted">Domain: ' + data.domain + '</p>' : '') + '<p class="text-xs text-muted mt-1">Dibuat: ' + waktu + '</p></div><div class="grid grid-cols-2 gap-3 mb-3"><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📤 Dari</p><p class="text-sm font-semibold text-main">' + data.dari_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.dari_role + '</p></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📥 Ke</p><p class="text-sm font-semibold text-main">' + data.ke_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.ke_role + '</p></div></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color mb-3"><h4 class="font-semibold text-xs text-main mb-2">🌐 Nameserver</h4><div class="space-y-2"><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS1</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver1 + '</p></div><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS2</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver2 + '</p></div></div></div>' + (data.catatan ? '<div class="bg-slate-500/5 rounded-xl p-3 border border-color mb-3"><h4 class="font-semibold text-xs text-main mb-1">📝 Catatan</h4><p class="text-xs text-main whitespace-pre-wrap">' + data.catatan + '</p></div>' : '') + '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-2">📜 Riwayat (' + (historyData ? historyData.length : 0) + ')</h4><div class="max-h-48 overflow-y-auto">' + (historyData && historyData.length > 0 ? historyHtml : '<p class="text-xs text-muted text-center py-2">Belum ada riwayat</p>') + '</div></div>';
+  document.getElementById('detailPDContent').innerHTML = '<div class="bg-slate-500/5 rounded-xl p-3 border border-color mb-3"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2 py-0.5 rounded text-xs font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '</div><h2 class="font-bold text-lg text-main mb-1">Registrar: ' + data.provider + '</h2>' + (data.domain ? '<p class="text-xs text-muted">Domain: ' + data.domain + '</p>' : '') + '<p class="text-xs text-muted mt-1">Dibuat: ' + waktu + '</p></div><div class="grid grid-cols-2 gap-3 mb-3"><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📤 Dari</p><p class="text-sm font-semibold text-main">' + data.dari_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.dari_role + '</p></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📥 Ke</p><p class="text-sm font-semibold text-main">' + data.ke_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.ke_role + '</p></div></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color mb-3"><h4 class="font-semibold text-xs text-main mb-2">🌐 Nameserver</h4><div class="space-y-2"><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS1</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver1 + '</p></div><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS2</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver2 + '</p></div></div></div>' + (data.catatan ? '<div class="bg-slate-500/5 rounded-xl p-3 border border-color mb-3"><h4 class="font-semibold text-xs text-main mb-1">📝 Catatan</h4><p class="text-xs text-main whitespace-pre-wrap">' + data.catatan + '</p></div>' : '') + '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-2">📜 Riwayat (' + (historyData ? historyData.length : 0) + ')</h4><div class="max-h-48 overflow-y-auto">' + (historyData && historyData.length > 0 ? historyHtml : '<p class="text-xs text-muted text-center py-2">Belum ada riwayat</p>') + '</div></div>';
   document.getElementById('modalDetailPD').style.display = 'flex';
 }
 function closeModalDetailPD() { document.getElementById('modalDetailPD').style.display = 'none'; }
 
+// ==========================================
+// PENGUMUMAN
+// ==========================================
 async function loadPengumuman() {
   const { data } = await _supabase.from('pengumuman').select('*').order('created_at', { ascending: false });
   const list = data || [];
@@ -1341,6 +1218,9 @@ async function simpanPengumuman() {
 }
 async function hapusPengumuman(id) { if (!confirm('Yakin hapus?')) return; await _supabase.from('pengumuman').delete().eq('id', id); loadPengumuman(); }
 
+// ==========================================
+// IZIN
+// ==========================================
 async function loadIzin() {
   const d = document.getElementById('filterIzinDari').value || '2000-01-01';
   const s = document.getElementById('filterIzinSampai').value || '2100-01-01';
@@ -1355,6 +1235,221 @@ async function loadIzin() {
 }
 async function hapusIzin(id) { if (!confirm('Yakin hapus?')) return; await _supabase.from('log_izin').delete().eq('id', id); loadIzin(); }
 
+// ==========================================
+// ADMIN MANAGEMENT
+// ==========================================
+async function loadAdmins() {
+  const { data: admins, error } = await _supabase.from('admin').select('*').order('nama');
+  if (error) { console.error(error); return; }
+
+  const { data: permissions } = await _supabase.from('admin_permissions').select('*');
+
+  const tbody = document.getElementById('tblAdmins');
+  if (!admins || admins.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-10 text-center text-muted">Belum ada admin</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = admins.map(function(admin) {
+    const perm = permissions ? permissions.find(function(p) { return p.admin_id === admin.id; }) : null;
+    const isOriginalAdmin = ['adminkodok', 'adminkuda'].includes(admin.username);
+    const permText = perm ? (perm.can_manage_admins ? '👑 Full Access' : '✅ Limited Access') : '⚠️ No Permissions';
+
+    return '<tr class="hover:bg-slate-500/5"><td class="px-4 py-3 font-semibold text-main">' + admin.nama + '</td><td class="px-4 py-3 text-muted">' + admin.username + '</td><td class="px-4 py-3"><span class="px-2 py-1 rounded-full text-xs font-semibold ' + (isOriginalAdmin ? 'bg-purple-500/20 text-purple-500' : 'bg-blue-500/20 text-blue-500') + '">' + (isOriginalAdmin ? '👑 Original Admin' : '👤 Admin') + '</span></td><td class="px-4 py-3 text-sm">' + permText + '</td><td class="px-4 py-3 text-center">' + (!isOriginalAdmin ? '<button onclick="editAdminPermissions(' + admin.id + ')" class="text-blue-500 bg-blue-500/10 px-3 py-1.5 rounded-lg text-xs font-medium mr-1">Edit</button><button onclick="deleteAdmin(' + admin.id + ')" class="text-red-500 bg-red-500/10 px-3 py-1.5 rounded-lg text-xs font-medium">Hapus</button>' : '<span class="text-xs text-muted">Protected</span>') + '</td></tr>';
+  }).join('');
+}
+
+function openModalAddAdmin() {
+  document.getElementById('modalAddAdmin').style.display = 'flex';
+}
+
+function closeModalAddAdmin() {
+  document.getElementById('modalAddAdmin').style.display = 'none';
+  ['newAdminNama', 'newAdminUsername', 'newAdminPassword'].forEach(function(id) { document.getElementById(id).value = ''; });
+  document.getElementById('permManageAdmins').checked = false;
+  ['permManageKaryawan', 'permManageJobdesk', 'permManagePD', 'permManagePengumuman', 'permManageIzin', 'permViewStatistik', 'permViewAbsensi'].forEach(function(id) { document.getElementById(id).checked = true; });
+}
+
+async function simpanAdminBaru() {
+  const nama = document.getElementById('newAdminNama').value.trim();
+  const username = document.getElementById('newAdminUsername').value.trim();
+  const password = document.getElementById('newAdminPassword').value.trim();
+
+  if (!nama || !username || !password) {
+    return alert('Semua field wajib diisi!');
+  }
+
+  const { data: existing } = await _supabase.from('admin').select('id').eq('username', username);
+  if (existing && existing.length > 0) {
+    return alert('Username sudah digunakan!');
+  }
+
+  const { data: hashedPassword, error: hashError } = await _supabase.rpc('hash_password', { p_password: password });
+  if (hashError) {
+    return alert('Gagal hash password: ' + hashError.message);
+  }
+
+  const { data: newAdmin, error: insertError } = await _supabase.from('admin').insert([{
+    nama: nama,
+    username: username,
+    password: hashedPassword
+  }]).select().single();
+
+  if (insertError) {
+    return alert('Gagal tambah admin: ' + insertError.message);
+  }
+
+  const { error: permError } = await _supabase.from('admin_permissions').insert([{
+    admin_id: newAdmin.id,
+    admin_name: nama,
+    can_manage_admins: document.getElementById('permManageAdmins').checked,
+    can_manage_karyawan: document.getElementById('permManageKaryawan').checked,
+    can_manage_jobdesk: document.getElementById('permManageJobdesk').checked,
+    can_manage_pd: document.getElementById('permManagePD').checked,
+    can_manage_pengumuman: document.getElementById('permManagePengumuman').checked,
+    can_manage_izin: document.getElementById('permManageIzin').checked,
+    can_view_statistik: document.getElementById('permViewStatistik').checked,
+    can_view_absensi: document.getElementById('permViewAbsensi').checked,
+    created_by: session.id
+  }]);
+
+  if (permError) {
+    return alert('Gagal simpan permissions: ' + permError.message);
+  }
+
+  alert('✅ Admin berhasil ditambahkan!');
+  closeModalAddAdmin();
+  loadAdmins();
+}
+
+async function editAdminPermissions(adminId) {
+  const { data: admin } = await _supabase.from('admin').select('*').eq('id', adminId).single();
+  const { data: perm } = await _supabase.from('admin_permissions').select('*').eq('admin_id', adminId).single();
+
+  if (!admin || !perm) {
+    alert('Admin atau permissions tidak ditemukan');
+    return;
+  }
+
+  const newPerms = prompt(
+    'Edit Permissions untuk ' + admin.nama + '\n\n' +
+    'Format: manage_admins,manage_karyawan,manage_jobdesk,manage_pd,manage_pengumuman,manage_izin,view_statistik,view_absensi\n' +
+    'Contoh: true,true,true,true,true,true,true,true (full access)\n\n' +
+    'Current: ' + perm.can_manage_admins + ',' + perm.can_manage_karyawan + ',' + perm.can_manage_jobdesk + ',' + perm.can_manage_pd + ',' + perm.can_manage_pengumuman + ',' + perm.can_manage_izin + ',' + perm.can_view_statistik + ',' + perm.can_view_absensi,
+    perm.can_manage_admins + ',' + perm.can_manage_karyawan + ',' + perm.can_manage_jobdesk + ',' + perm.can_manage_pd + ',' + perm.can_manage_pengumuman + ',' + perm.can_manage_izin + ',' + perm.can_view_statistik + ',' + perm.can_view_absensi
+  );
+
+  if (newPerms === null) return;
+
+  const perms = newPerms.split(',').map(function(p) { return p.trim().toLowerCase() === 'true'; });
+  if (perms.length !== 8) {
+    alert('Format salah! Harus 8 values (true/false)');
+    return;
+  }
+
+  const { error } = await _supabase.from('admin_permissions').update({
+    can_manage_admins: perms[0],
+    can_manage_karyawan: perms[1],
+    can_manage_jobdesk: perms[2],
+    can_manage_pd: perms[3],
+    can_manage_pengumuman: perms[4],
+    can_manage_izin: perms[5],
+    can_view_statistik: perms[6],
+    can_view_absensi: perms[7],
+    updated_at: new Date().toISOString()
+  }).eq('admin_id', adminId);
+
+  if (error) {
+    alert('Gagal update permissions: ' + error.message);
+    return;
+  }
+
+  alert('✅ Permissions berhasil diupdate!');
+  loadAdmins();
+}
+
+async function deleteAdmin(adminId) {
+  if (!confirm('Yakin hapus admin ini? Tindakan ini tidak bisa dibatalkan.')) return;
+
+  const { error: permError } = await _supabase.from('admin_permissions').delete().eq('admin_id', adminId);
+  if (permError) {
+    return alert('Gagal hapus permissions: ' + permError.message);
+  }
+
+  const { error: adminError } = await _supabase.from('admin').delete().eq('id', adminId);
+  if (adminError) {
+    return alert('Gagal hapus admin: ' + adminError.message);
+  }
+
+  alert('✅ Admin berhasil dihapus!');
+  loadAdmins();
+}
+
+// ==========================================
+// SOUND NOTIFICATIONS
+// ==========================================
+let adminAudioCtx = null;
+function getAdminAudioContext() {
+  if (!adminAudioCtx) { const AudioContext = window.AudioContext || window.webkitAudioContext; adminAudioCtx = new AudioContext(); }
+  if (adminAudioCtx.state === 'suspended') adminAudioCtx.resume();
+  return adminAudioCtx;
+}
+document.addEventListener('click', function unlockAdminAudio() { getAdminAudioContext(); document.removeEventListener('click', unlockAdminAudio); }, { once: true });
+document.addEventListener('keydown', function unlockAdminAudioKey() { getAdminAudioContext(); document.removeEventListener('keydown', unlockAdminAudioKey); }, { once: true });
+
+const adminSoundOptions = [
+  { id: 'classic', name: 'Classic Beep', desc: '3 nada naek (default)', icon: '🎵', play: function() { return adminPlayTones([880, 1100, 1320], [0.15, 0.15, 0.3], 'sine', 0.3); } },
+  { id: 'double-ding', name: 'Double Ding', desc: '2 nada lembut', icon: '🔔', play: function() { return adminPlayTones([1200, 1600], [0.2, 0.4], 'sine', 0.25); } },
+  { id: 'chime', name: 'Chime', desc: '4 nada lembut ala lonceng angin', icon: '🎐', play: function() { return adminPlayTones([1047, 1319, 1568, 2093], [0.2, 0.2, 0.2, 0.5], 'sine', 0.2); } },
+  { id: 'alert', name: 'Alert', desc: 'Nada turun (seperti alarm)', icon: '🚨', play: function() { return adminPlayTones([1000, 700, 500], [0.2, 0.2, 0.4], 'square', 0.2); } },
+  { id: 'pop', name: 'Pop', desc: '1 nada pendek & tajam', icon: '💥', play: function() { return adminPlayTones([600], [0.15], 'sine', 0.4); } },
+  { id: 'bell', name: 'Bell', desc: 'Simulasi lonceng gereja', icon: '⛪', play: function() { return adminPlayTones([830, 830], [0.1, 0.8], 'sine', 0.3); } },
+  { id: 'ios', name: 'iOS Style', desc: 'Mirip notifikasi iPhone', icon: '🍎', play: function() { return adminPlayTones([1000, 1200, 1000], [0.1, 0.1, 0.3], 'sine', 0.2); } },
+  { id: 'whatsapp', name: 'WhatsApp Style', desc: 'Mirip pesan masuk WA', icon: '💬', play: function() { return adminPlayTones([800, 1000], [0.08, 0.15], 'sine', 0.25); } },
+  { id: 'urgent', name: 'Urgent', desc: '5 nada cepat (untuk penting)', icon: '⚡', play: function() { return adminPlayTones([800, 900, 1000, 1100, 1200], [0.1, 0.1, 0.1, 0.1, 0.3], 'sawtooth', 0.2); } },
+  { id: 'mandarin', name: 'Mandarin Style', desc: 'Nada khas Asia (3 nada)', icon: '🀄', play: function() { return adminPlayTones([523, 659, 784, 1047], [0.15, 0.15, 0.15, 0.4], 'sine', 0.25); } }
+];
+
+function adminPlayTones(frequencies, durations, type, volume) {
+  try {
+    const ctx = getAdminAudioContext(); let startTime = ctx.currentTime;
+    frequencies.forEach(function(freq, i) { const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value = freq; osc.type = type; gain.gain.setValueAtTime(volume, startTime); gain.gain.exponentialRampToValueAtTime(0.01, startTime + durations[i]); osc.start(startTime); osc.stop(startTime + durations[i]); startTime += durations[i]; });
+    return true;
+  } catch (e) { return false; }
+}
+
+function adminPlayNotifSound(type) {
+  const silent = localStorage.getItem('adminSoundSilent') === 'true';
+  if (silent) return false;
+  const soundId = localStorage.getItem('adminSelectedSound') || 'classic';
+  const sound = adminSoundOptions.find(function(s) { return s.id === soundId; });
+  if (sound) {
+    if (type === 'urgent') { const urgentSound = adminSoundOptions.find(function(s) { return s.id === 'urgent'; }); if (urgentSound) return urgentSound.play(); }
+    return sound.play();
+  }
+  return false;
+}
+
+function openAdminSoundSettings() {
+  const list = document.getElementById('adminSoundList');
+  const selectedId = localStorage.getItem('adminSelectedSound') || 'classic';
+  const silent = localStorage.getItem('adminSoundSilent') === 'true';
+  document.getElementById('adminToggleSilent').checked = silent;
+  list.innerHTML = adminSoundOptions.map(function(s) {
+    const isSelected = s.id === selectedId;
+    const disabled = silent ? 'opacity-50 pointer-events-none' : '';
+    return '<div class="flex items-center justify-between p-3 rounded-xl border ' + (isSelected ? 'border-blue-500 bg-blue-500/10' : 'border-color bg-main') + ' ' + disabled + ' transition-all"><div class="flex items-center gap-3 flex-1 min-w-0"><span class="text-2xl">' + s.icon + '</span><div class="flex-1 min-w-0"><p class="font-semibold text-sm text-main truncate">' + s.name + '</p><p class="text-xs text-muted truncate">' + s.desc + '</p></div></div><div class="flex items-center gap-2 ml-2"><button onclick="previewAdminSound(\'' + s.id + '\')" class="bg-slate-500/10 hover:bg-slate-500/20 text-main px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1"><span id="admin-preview-icon-' + s.id + '">▶️</span> Preview</button><button onclick="selectAdminSound(\'' + s.id + '\')" class="' + (isSelected ? 'bg-blue-600 text-white' : 'bg-slate-500/10 hover:bg-slate-500/20 text-main') + ' px-3 py-1.5 rounded-lg text-xs font-medium transition-all">' + (isSelected ? '✓ Dipilih' : 'Pilih') + '</button></div></div>';
+  }).join('');
+  document.getElementById('modalAdminSoundSettings').style.display = 'flex';
+}
+function closeAdminSoundSettings() { document.getElementById('modalAdminSoundSettings').style.display = 'none'; }
+function previewAdminSound(soundId) { const sound = adminSoundOptions.find(function(s) { return s.id === soundId; }); if (!sound) return; const icon = document.getElementById('admin-preview-icon-' + soundId); icon.textContent = '🔊'; icon.parentElement.classList.add('spinning'); sound.play(); setTimeout(function() { icon.textContent = '▶️'; icon.parentElement.classList.remove('spinning'); }, 1000); }
+function selectAdminSound(soundId) { localStorage.setItem('adminSelectedSound', soundId); const sound = adminSoundOptions.find(function(s) { return s.id === soundId; }); if (sound) sound.play(); openAdminSoundSettings(); }
+function toggleAdminSilentMode() { const silent = document.getElementById('adminToggleSilent').checked; localStorage.setItem('adminSoundSilent', silent); openAdminSoundSettings(); }
+
+// ==========================================
+// NOTIFICATIONS
+// ==========================================
 let adminNotifData = [];
 let adminUnreadCount = 0;
 
@@ -1406,118 +1501,6 @@ function subscribeToKaryawanChanges() {
     .subscribe();
 }
 
-async function refreshAllData() {
-  const icon = document.getElementById('refreshIcon');
-  icon.classList.add('spinning');
-  if (currentPage === 'statistik') { await loadStatistik(); await loadKaryawanProgressChart(); }
-  else if (currentPage === 'absensi') { await loadAbsensi(); }
-  else if (currentPage === 'karyawan') { await loadKaryawan(); }
-  else if (currentPage === 'jobdesk') { await loadKaryawanFilter(); await loadJobdesk(); }
-  else if (currentPage === 'pd-nameserver') { await loadPD(); }
-  else if (currentPage === 'pengumuman') { await loadPengumuman(); }
-  else if (currentPage === 'izin') { await loadIzin(); }
-  setTimeout(function() { icon.classList.remove('spinning'); }, 1000);
-}
-
-function logout() { localStorage.removeItem('session'); location.href = '/index.html'; }
-
-document.addEventListener('click', function(e) {
-  const dropdown = document.getElementById('adminNotifDropdown');
-  const btn = e.target.closest('button[onclick*="toggleAdminNotifDropdown"]');
-  if (dropdown && dropdown.style.display !== 'none' && !dropdown.contains(e.target) && !btn) { dropdown.style.display = 'none'; }
-});
-
-console.log('✅ Admin dashboard loaded');
-navigateTo('statistik');
-subscribeToKaryawanChanges();
-</script>
-<!-- LIVE CHAT WIDGET -->
-<div id="chatWidget" class="fixed bottom-4 right-4 z-50">
-  <!-- Chat Button -->
-  <button onclick="toggleChatWindow()" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg flex items-center gap-2 px-4 py-3 transition-all transform hover:scale-105">
-    <span class="relative">
-      💬
-      <span id="chatNotifBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center" style="display:none;">0</span>
-    </span>
-    <span class="text-sm font-semibold">ONLINE</span>
-  </button>
-
-  <!-- Chat Window -->
-  <div id="chatWindow" class="hidden absolute bottom-16 right-0 w-96 h-[600px] bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden">
-    <!-- Chat Header -->
-    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-4 flex justify-between items-center">
-      <div>
-        <h3 class="font-bold text-lg">💬 Live Chat</h3>
-        <p class="text-xs opacity-90" id="chatStatus">Online</p>
-      </div>
-      <button onclick="toggleChatWindow()" class="text-white hover:bg-white/20 rounded-full p-1">✕</button>
-    </div>
-
-    <!-- Chat Content (Tabs) -->
-    <div class="flex-1 flex flex-col overflow-hidden">
-      <!-- Tab Buttons -->
-      <div class="flex border-b border-slate-200 dark:border-slate-700">
-        <button onclick="switchChatTab('contacts')" id="tabContacts" class="flex-1 py-3 text-sm font-semibold text-blue-600 border-b-2 border-blue-600 bg-blue-50 dark:bg-blue-900/20">Kontak</button>
-        <button onclick="switchChatTab('chat')" id="tabChat" class="flex-1 py-3 text-sm font-semibold text-slate-600 dark:text-slate-400">Chat</button>
-      </div>
-
-      <!-- Contacts Tab -->
-      <div id="contactsTab" class="flex-1 overflow-y-auto p-4">
-        <div class="mb-4">
-          <input type="text" id="searchContacts" placeholder="🔍 Cari kontak..." class="w-full bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500">
-        </div>
-        <div id="contactsList" class="space-y-2">
-          <div class="text-center text-slate-500 py-8">Memuat kontak...</div>
-        </div>
-      </div>
-
-      <!-- Chat Tab -->
-      <div id="chatTab" class="hidden flex-1 flex flex-col">
-        <!-- Chat Header dengan nama kontak -->
-        <div class="bg-slate-100 dark:bg-slate-700 p-3 flex items-center gap-3 border-b border-slate-200 dark:border-slate-600">
-          <button onclick="backToContacts()" class="text-blue-600 hover:text-blue-700">←</button>
-          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold" id="chatAvatar">?</div>
-          <div class="flex-1">
-            <p class="font-semibold text-sm text-slate-900 dark:text-white" id="chatContactName">Pilih Kontak</p>
-            <p class="text-xs text-slate-500" id="chatContactStatus">Online</p>
-          </div>
-        </div>
-
-        <!-- Messages Area -->
-        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50 dark:bg-slate-900">
-          <div class="text-center text-slate-500 py-8">Pilih kontak untuk mulai chat</div>
-        </div>
-
-        <!-- Attachment Preview -->
-        <div id="attachmentPreview" class="hidden bg-slate-100 dark:bg-slate-700 p-3 border-t border-slate-200 dark:border-slate-600">
-          <div class="flex items-center gap-3">
-            <div class="flex-1">
-              <p class="text-sm font-medium text-slate-900 dark:text-white" id="attachmentName">file.jpg</p>
-              <p class="text-xs text-slate-500" id="attachmentSize">0 KB</p>
-            </div>
-            <button onclick="removeAttachment()" class="text-red-500 hover:text-red-700">✕</button>
-          </div>
-        </div>
-
-        <!-- Input Area -->
-        <div class="bg-white dark:bg-slate-800 p-3 border-t border-slate-200 dark:border-slate-700">
-          <div class="flex items-center gap-2">
-            <label class="cursor-pointer text-slate-500 hover:text-blue-600 transition-colors">
-              📎
-              <input type="file" id="fileInput" class="hidden" accept="image/*,video/*,.pdf,.doc,.docx" onchange="handleFileSelect(event)">
-            </label>
-            <input type="text" id="chatInput" placeholder="Ketik pesan..." class="flex-1 bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white rounded-full px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" onkeypress="handleChatKeypress(event)">
-            <button onclick="sendMessage()" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-2 transition-colors">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
 // ==========================================
 // LIVE CHAT SYSTEM
 // ==========================================
@@ -1529,19 +1512,35 @@ let chatSubscription = null;
 let selectedFile = null;
 
 function toggleChatWindow() {
+  console.log('🔍 toggleChatWindow called');
   chatWindowOpen = !chatWindowOpen;
-  document.getElementById('chatWindow').classList.toggle('hidden', !chatWindowOpen);
-  if (chatWindowOpen) {
-    loadContacts();
+  const chatWindow = document.getElementById('chatWindow');
+  if (chatWindow) {
+    chatWindow.style.display = chatWindowOpen ? 'flex' : 'none';
+    if (chatWindowOpen) {
+      loadContacts();
+    }
+  } else {
+    console.error('❌ chatWindow element not found!');
   }
 }
 
 function switchChatTab(tab) {
   currentChatTab = tab;
-  document.getElementById('contactsTab').classList.toggle('hidden', tab !== 'contacts');
-  document.getElementById('chatTab').classList.toggle('hidden', tab !== 'chat');
-  document.getElementById('tabContacts').className = tab === 'contacts' ? 'flex-1 py-3 text-sm font-semibold text-blue-600 border-b-2 border-blue-600 bg-blue-50 dark:bg-blue-900/20' : 'flex-1 py-3 text-sm font-semibold text-slate-600 dark:text-slate-400';
-  document.getElementById('tabChat').className = tab === 'chat' ? 'flex-1 py-3 text-sm font-semibold text-blue-600 border-b-2 border-blue-600 bg-blue-50 dark:bg-blue-900/20' : 'flex-1 py-3 text-sm font-semibold text-slate-600 dark:text-slate-400';
+  const contactsTab = document.getElementById('contactsTab');
+  const chatTab = document.getElementById('chatTab');
+  const tabContacts = document.getElementById('tabContacts');
+  const tabChat = document.getElementById('tabChat');
+  
+  if (contactsTab && chatTab) {
+    contactsTab.style.display = tab === 'contacts' ? 'block' : 'none';
+    chatTab.style.display = tab === 'chat' ? 'flex' : 'none';
+  }
+  
+  if (tabContacts && tabChat) {
+    tabContacts.className = tab === 'contacts' ? 'chat-tab active' : 'chat-tab';
+    tabChat.className = tab === 'chat' ? 'chat-tab active' : 'chat-tab';
+  }
 }
 
 function backToContacts() {
@@ -1556,18 +1555,18 @@ function backToContacts() {
 
 async function loadContacts() {
   const container = document.getElementById('contactsList');
+  if (!container) return;
+  
   container.innerHTML = '<div class="text-center text-slate-500 py-8">Memuat kontak...</div>';
 
   try {
-    // Load semua admin dan karyawan aktif
     const { data: admins } = await _supabase.from('admin').select('id, nama, username').order('nama');
     const { data: karyawan } = await _supabase.from('karyawan').select('id, nama, jabatan').eq('status', 'aktif').order('nama');
 
     let contacts = [];
     
-    // Add admins (exclude current user)
     if (admins) {
-      admins.forEach(admin => {
+      admins.forEach(function(admin) {
         if (admin.id !== session.id) {
           contacts.push({
             id: admin.id,
@@ -1580,9 +1579,8 @@ async function loadContacts() {
       });
     }
 
-    // Add karyawan
     if (karyawan) {
-      karyawan.forEach(k => {
+      karyawan.forEach(function(k) {
         contacts.push({
           id: k.id,
           name: k.nama,
@@ -1593,24 +1591,16 @@ async function loadContacts() {
       });
     }
 
-    // Sort by name
-    contacts.sort((a, b) => a.name.localeCompare(b.name));
+    contacts.sort(function(a, b) { return a.name.localeCompare(b.name); });
 
     if (contacts.length === 0) {
       container.innerHTML = '<div class="text-center text-slate-500 py-8">Tidak ada kontak</div>';
       return;
     }
 
-    container.innerHTML = contacts.map(contact => `
-      <div onclick="openChatWith(${contact.id}, '${contact.name}', '${contact.role}', '${contact.avatar}')" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer transition-colors">
-        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-lg">${contact.avatar}</div>
-        <div class="flex-1">
-          <p class="font-semibold text-sm text-slate-900 dark:text-white">${contact.name}</p>
-          <p class="text-xs text-slate-500">${contact.subtitle} • ${contact.role === 'admin' ? '👑 Admin' : '👷 Karyawan'}</p>
-        </div>
-        <div class="w-2 h-2 rounded-full bg-green-500"></div>
-      </div>
-    `).join('');
+    container.innerHTML = contacts.map(function(contact) {
+      return '<div onclick="openChatWith(' + contact.id + ', \'' + contact.name + '\', \'' + contact.role + '\', \'' + contact.avatar + '\')" class="contact-item"><div class="contact-avatar">' + contact.avatar + '</div><div class="flex-1"><p class="font-semibold text-sm text-slate-900 dark:text-white">' + contact.name + '</p><p class="text-xs text-slate-500">' + contact.subtitle + ' • ' + (contact.role === 'admin' ? '👑 Admin' : '👷 Karyawan') + '</p></div><div class="w-2 h-2 rounded-full bg-green-500"></div></div>';
+    }).join('');
   } catch (error) {
     console.error('Error loading contacts:', error);
     container.innerHTML = '<div class="text-center text-red-500 py-8">Gagal memuat kontak</div>';
@@ -1620,7 +1610,6 @@ async function loadContacts() {
 async function openChatWith(userId, userName, userRole, userAvatar) {
   currentChatContact = { id: userId, name: userName, role: userRole, avatar: userAvatar };
   
-  // Get or create room
   const { data: roomId, error } = await _supabase.rpc('get_or_create_direct_room', {
     p_user1_id: session.id,
     p_user1_name: session.nama,
@@ -1637,18 +1626,16 @@ async function openChatWith(userId, userName, userRole, userAvatar) {
 
   currentChatRoomId = roomId;
 
-  // Update UI
-  document.getElementById('chatContactName').textContent = userName;
-  document.getElementById('chatContactStatus').textContent = userRole === 'admin' ? '👑 Admin' : '👷 Karyawan';
-  document.getElementById('chatAvatar').textContent = userAvatar;
+  const chatContactName = document.getElementById('chatContactName');
+  const chatContactStatus = document.getElementById('chatContactStatus');
+  const chatAvatar = document.getElementById('chatAvatar');
+  
+  if (chatContactName) chatContactName.textContent = userName;
+  if (chatContactStatus) chatContactStatus.textContent = userRole === 'admin' ? '👑 Admin' : '👷 Karyawan';
+  if (chatAvatar) chatAvatar.textContent = userAvatar;
 
-  // Switch to chat tab
   switchChatTab('chat');
-
-  // Load messages
   await loadMessages();
-
-  // Subscribe to real-time updates
   subscribeToMessages();
 }
 
@@ -1656,6 +1643,8 @@ async function loadMessages() {
   if (!currentChatRoomId) return;
 
   const container = document.getElementById('chatMessages');
+  if (!container) return;
+  
   container.innerHTML = '<div class="text-center text-slate-500 py-8">Memuat pesan...</div>';
 
   try {
@@ -1682,36 +1671,29 @@ async function loadMessages() {
 
 function renderMessages(messages) {
   const container = document.getElementById('chatMessages');
+  if (!container) return;
   
-  container.innerHTML = messages.map(msg => {
+  container.innerHTML = messages.map(function(msg) {
     const isMe = msg.sender_id === session.id;
     const time = new Date(msg.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
     
     let content = '';
     if (msg.message_text) {
-      content += `<p class="text-sm">${msg.message_text}</p>`;
+      content += '<p class="text-sm">' + msg.message_text + '</p>';
     }
     if (msg.attachment_url) {
       if (msg.attachment_type === 'image') {
-        content += `<img src="${msg.attachment_url}" class="mt-2 rounded-lg max-w-full cursor-pointer" onclick="window.open('${msg.attachment_url}', '_blank')">`;
+        content += '<img src="' + msg.attachment_url + '" class="mt-2 rounded-lg max-w-full cursor-pointer" onclick="window.open(\'' + msg.attachment_url + '\', \'_blank\')">';
       } else if (msg.attachment_type === 'video') {
-        content += `<video src="${msg.attachment_url}" controls class="mt-2 rounded-lg max-w-full"></video>`;
+        content += '<video src="' + msg.attachment_url + '" controls class="mt-2 rounded-lg max-w-full"></video>';
       } else {
-        content += `<a href="${msg.attachment_url}" target="_blank" class="mt-2 inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 px-3 py-2 rounded-lg text-sm"><span>📎</span><span>${msg.attachment_name || 'File'}</span></a>`;
+        content += '<a href="' + msg.attachment_url + '" target="_blank" class="mt-2 inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 px-3 py-2 rounded-lg text-sm"><span>📎</span><span>' + (msg.attachment_name || 'File') + '</span></a>';
       }
     }
 
-    return `
-      <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
-        <div class="max-w-[75%] ${isMe ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white'} rounded-2xl px-4 py-2 shadow-sm">
-          ${content}
-          <p class="text-[10px] ${isMe ? 'text-blue-100' : 'text-slate-500'} mt-1 text-right">${time}</p>
-        </div>
-      </div>
-    `;
+    return '<div class="flex ' + (isMe ? 'justify-end' : 'justify-start') + '"><div class="message-bubble ' + (isMe ? 'me' : 'other') + '">' + content + '<p class="text-[10px] ' + (isMe ? 'text-blue-100' : 'text-slate-500') + ' mt-1 text-right">' + time + '</p></div></div>';
   }).join('');
 
-  // Scroll to bottom
   container.scrollTop = container.scrollHeight;
 }
 
@@ -1721,22 +1703,16 @@ function subscribeToMessages() {
   }
 
   chatSubscription = _supabase
-    .channel(`chat-room-${currentChatRoomId}`)
+    .channel('chat-room-' + currentChatRoomId)
     .on('postgres_changes', 
       { 
         event: 'INSERT', 
         schema: 'public', 
         table: 'chat_messages',
-        filter: `room_id=eq.${currentChatRoomId}`
+        filter: 'room_id=eq.' + currentChatRoomId
       }, 
-      (payload) => {
-        const newMsg = payload.new;
-        if (newMsg.sender_id !== session.id) {
-          // Play notification sound
-          playNotifSound();
-          // Show notification
-          addNotifAdmin('💬 Pesan Baru', `${newMsg.sender_name}: ${newMsg.message_text || 'Mengirim file'}`, 'info');
-        }
+      function(payload) {
+        console.log('📥 New message:', payload);
         loadMessages();
       }
     )
@@ -1745,12 +1721,15 @@ function subscribeToMessages() {
 
 function handleChatKeypress(event) {
   if (event.key === 'Enter') {
+    event.preventDefault();
     sendMessage();
   }
 }
 
 async function sendMessage() {
   const input = document.getElementById('chatInput');
+  if (!input) return;
+  
   const messageText = input.value.trim();
 
   if (!messageText && !selectedFile) {
@@ -1767,12 +1746,11 @@ async function sendMessage() {
   let attachmentName = null;
   let attachmentSize = null;
 
-  // Upload file if selected
   if (selectedFile) {
     try {
       const fileExt = selectedFile.name.split('.').pop();
-      const fileName = `${Date.now()}.${fileExt}`;
-      const filePath = `${currentChatRoomId}/${fileName}`;
+      const fileName = Date.now() + '.' + fileExt;
+      const filePath = currentChatRoomId + '/' + fileName;
 
       const { error: uploadError } = await _supabase.storage
         .from('chat-attachments')
@@ -1798,7 +1776,8 @@ async function sendMessage() {
     }
   }
 
-  // Insert message
+  console.log('📤 Sending message:', { room_id: currentChatRoomId, message_text: messageText });
+
   const { error } = await _supabase.from('chat_messages').insert([{
     room_id: currentChatRoomId,
     sender_id: session.id,
@@ -1812,35 +1791,43 @@ async function sendMessage() {
   }]);
 
   if (error) {
+    console.error('❌ Error sending message:', error);
     alert('Gagal mengirim pesan: ' + error.message);
     return;
   }
 
-  // Clear input
+  console.log('✅ Message sent successfully');
   input.value = '';
   removeAttachment();
+  await loadMessages();
 }
 
 function handleFileSelect(event) {
   const file = event.target.files[0];
   if (!file) return;
 
-  // Check file size (max 10MB)
   if (file.size > 10 * 1024 * 1024) {
     alert('File terlalu besar! Maksimal 10MB');
     return;
   }
 
   selectedFile = file;
-  document.getElementById('attachmentName').textContent = file.name;
-  document.getElementById('attachmentSize').textContent = formatFileSize(file.size);
-  document.getElementById('attachmentPreview').classList.remove('hidden');
+  const attachmentName = document.getElementById('attachmentName');
+  const attachmentSize = document.getElementById('attachmentSize');
+  const attachmentPreview = document.getElementById('attachmentPreview');
+  
+  if (attachmentName) attachmentName.textContent = file.name;
+  if (attachmentSize) attachmentSize.textContent = formatFileSize(file.size);
+  if (attachmentPreview) attachmentPreview.style.display = 'flex';
 }
 
 function removeAttachment() {
   selectedFile = null;
-  document.getElementById('fileInput').value = '';
-  document.getElementById('attachmentPreview').classList.add('hidden');
+  const fileInput = document.getElementById('fileInput');
+  const attachmentPreview = document.getElementById('attachmentPreview');
+  
+  if (fileInput) fileInput.value = '';
+  if (attachmentPreview) attachmentPreview.style.display = 'none';
 }
 
 function formatFileSize(bytes) {
@@ -1851,15 +1838,49 @@ function formatFileSize(bytes) {
   return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
 }
 
-// Search contacts
-document.getElementById('searchContacts')?.addEventListener('input', function(e) {
-  const searchTerm = e.target.value.toLowerCase();
-  const contacts = document.querySelectorAll('#contactsList > div');
-  contacts.forEach(contact => {
-    const name = contact.querySelector('p.font-semibold').textContent.toLowerCase();
-    contact.style.display = name.includes(searchTerm) ? 'flex' : 'none';
+const searchInput = document.getElementById('searchContacts');
+if (searchInput) {
+  searchInput.addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    const contacts = document.querySelectorAll('#contactsList > div');
+    contacts.forEach(function(contact) {
+      const nameElement = contact.querySelector('p.font-semibold');
+      if (nameElement) {
+        const name = nameElement.textContent.toLowerCase();
+        contact.style.display = name.includes(searchTerm) ? 'flex' : 'none';
+      }
+    });
   });
+}
+
+// ==========================================
+// REFRESH
+// ==========================================
+async function refreshAllData() {
+  const icon = document.getElementById('refreshIcon');
+  icon.classList.add('spinning');
+  if (currentPage === 'statistik') { await loadStatistik(); await loadKaryawanProgressChart(); }
+  else if (currentPage === 'absensi') { await loadAbsensi(); }
+  else if (currentPage === 'karyawan') { await loadKaryawan(); }
+  else if (currentPage === 'jobdesk') { await loadKaryawanFilter(); await loadJobdesk(); }
+  else if (currentPage === 'pd-nameserver') { await loadPD(); }
+  else if (currentPage === 'pengumuman') { await loadPengumuman(); }
+  else if (currentPage === 'izin') { await loadIzin(); }
+  else if (currentPage === 'admin-management') { await loadAdmins(); }
+  setTimeout(function() { icon.classList.remove('spinning'); }, 1000);
+}
+
+function logout() { localStorage.removeItem('session'); location.href = '/index.html'; }
+
+document.addEventListener('click', function(e) {
+  const dropdown = document.getElementById('adminNotifDropdown');
+  const btn = e.target.closest('button[onclick*="toggleAdminNotifDropdown"]');
+  if (dropdown && dropdown.style.display !== 'none' && !dropdown.contains(e.target) && !btn) { dropdown.style.display = 'none'; }
 });
+
+console.log('✅ Admin dashboard loaded');
+navigateTo('statistik');
+subscribeToKaryawanChanges();
 </script>
 </body>
 </html>

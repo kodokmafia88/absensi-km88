@@ -1230,86 +1230,371 @@ document.addEventListener('visibilitychange', function() {
 });
 console.log('✅ Dashboard karyawan loaded. Session:', session.nama);
 </script>
-<!-- LIVE CHAT WIDGET (KARYAWAN) -->
-<div id="chatWidget" class="fixed bottom-4 right-4 z-50">
-  <button onclick="toggleChatWindow()" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg flex items-center gap-2 px-4 py-3 transition-all transform hover:scale-105">
-    <span class="relative">
-      💬
-      <span id="chatNotifBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center" style="display:none;">0</span>
-    </span>
-    <span class="text-sm font-semibold">ONLINE</span>
-  </button>
-
-  <div id="chatWindow" class="hidden absolute bottom-16 right-0 w-96 h-[600px] bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden">
-    <!-- Chat Header -->
-    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-4 flex justify-between items-center">
-      <div>
-        <h3 class="font-bold text-lg">💬 Live Chat</h3>
-        <p class="text-xs opacity-90" id="chatStatus">Online</p>
-      </div>
-      <button onclick="toggleChatWindow()" class="text-white hover:bg-white/20 rounded-full p-1">✕</button>
-    </div>
-
-    <!-- Chat Content -->
-    <div class="flex-1 flex flex-col overflow-hidden">
-      <div class="flex border-b border-slate-200 dark:border-slate-700">
-        <button onclick="switchChatTab('contacts')" id="tabContacts" class="flex-1 py-3 text-sm font-semibold text-blue-600 border-b-2 border-blue-600 bg-blue-50 dark:bg-blue-900/20">Kontak</button>
-        <button onclick="switchChatTab('chat')" id="tabChat" class="flex-1 py-3 text-sm font-semibold text-slate-600 dark:text-slate-400">Chat</button>
-      </div>
-
-      <div id="contactsTab" class="flex-1 overflow-y-auto p-4">
-        <div class="mb-4">
-          <input type="text" id="searchContacts" placeholder="🔍 Cari kontak..." class="w-full bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500">
-        </div>
-        <div id="contactsList" class="space-y-2">
-          <div class="text-center text-slate-500 py-8">Memuat kontak...</div>
-        </div>
-      </div>
-
-      <div id="chatTab" class="hidden flex-1 flex flex-col">
-        <div class="bg-slate-100 dark:bg-slate-700 p-3 flex items-center gap-3 border-b border-slate-200 dark:border-slate-600">
-          <button onclick="backToContacts()" class="text-blue-600 hover:text-blue-700">←</button>
-          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold" id="chatAvatar">?</div>
-          <div class="flex-1">
-            <p class="font-semibold text-sm text-slate-900 dark:text-white" id="chatContactName">Pilih Kontak</p>
-            <p class="text-xs text-slate-500" id="chatContactStatus">Online</p>
-          </div>
-        </div>
-
-        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50 dark:bg-slate-900">
-          <div class="text-center text-slate-500 py-8">Pilih kontak untuk mulai chat</div>
-        </div>
-
-        <div id="attachmentPreview" class="hidden bg-slate-100 dark:bg-slate-700 p-3 border-t border-slate-200 dark:border-slate-600">
-          <div class="flex items-center gap-3">
-            <div class="flex-1">
-              <p class="text-sm font-medium text-slate-900 dark:text-white" id="attachmentName">file.jpg</p>
-              <p class="text-xs text-slate-500" id="attachmentSize">0 KB</p>
-            </div>
-            <button onclick="removeAttachment()" class="text-red-500 hover:text-red-700">✕</button>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-slate-800 p-3 border-t border-slate-200 dark:border-slate-700">
-          <div class="flex items-center gap-2">
-            <label class="cursor-pointer text-slate-500 hover:text-blue-600 transition-colors">
-              📎
-              <input type="file" id="fileInput" class="hidden" accept="image/*,video/*,.pdf,.doc,.docx" onchange="handleFileSelect(event)">
-            </label>
-            <input type="text" id="chatInput" placeholder="Ketik pesan..." class="flex-1 bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white rounded-full px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" onkeypress="handleChatKeypress(event)">
-            <button onclick="sendMessage()" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-2 transition-colors">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script>
-// Copy semua JavaScript chat dari admin ke sini (sama persis)
-// ... (paste semua code chat dari admin di sini)
+// ==========================================
+// LIVE CHAT SYSTEM (KARYAWAN)
+// ==========================================
+let chatWindowOpen = false;
+let currentChatTab = 'contacts';
+let currentChatRoomId = null;
+let currentChatContact = null;
+let chatSubscription = null;
+let selectedFile = null;
+
+function toggleChatWindow() {
+  console.log('🔍 toggleChatWindow called');
+  chatWindowOpen = !chatWindowOpen;
+  const chatWindow = document.getElementById('chatWindow');
+  if (chatWindow) {
+    chatWindow.classList.toggle('hidden', !chatWindowOpen);
+    if (chatWindowOpen) {
+      loadContacts();
+    }
+  } else {
+    console.error('❌ chatWindow element not found!');
+  }
+}
+
+function switchChatTab(tab) {
+  currentChatTab = tab;
+  const contactsTab = document.getElementById('contactsTab');
+  const chatTab = document.getElementById('chatTab');
+  const tabContacts = document.getElementById('tabContacts');
+  const tabChat = document.getElementById('tabChat');
+  
+  if (contactsTab && chatTab) {
+    contactsTab.classList.toggle('hidden', tab !== 'contacts');
+    chatTab.classList.toggle('hidden', tab !== 'chat');
+  }
+  
+  if (tabContacts && tabChat) {
+    tabContacts.className = tab === 'contacts' ? 'flex-1 py-3 text-sm font-semibold text-blue-600 border-b-2 border-blue-600 bg-blue-50 dark:bg-blue-900/20' : 'flex-1 py-3 text-sm font-semibold text-slate-600 dark:text-slate-400';
+    tabChat.className = tab === 'chat' ? 'flex-1 py-3 text-sm font-semibold text-blue-600 border-b-2 border-blue-600 bg-blue-50 dark:bg-blue-900/20' : 'flex-1 py-3 text-sm font-semibold text-slate-600 dark:text-slate-400';
+  }
+}
+
+function backToContacts() {
+  switchChatTab('contacts');
+  currentChatRoomId = null;
+  currentChatContact = null;
+  if (chatSubscription) {
+    chatSubscription.unsubscribe();
+    chatSubscription = null;
+  }
+}
+
+async function loadContacts() {
+  const container = document.getElementById('contactsList');
+  if (!container) return;
+  
+  container.innerHTML = '<div class="text-center text-slate-500 py-8">Memuat kontak...</div>';
+
+  try {
+    const { data: admins } = await _supabase.from('admin').select('id, nama, username').order('nama');
+    const { data: karyawan } = await _supabase.from('karyawan').select('id, nama, jabatan').eq('status', 'aktif').order('nama');
+
+    let contacts = [];
+    
+    if (admins) {
+      admins.forEach(admin => {
+        if (admin.id !== session.id) {
+          contacts.push({
+            id: admin.id,
+            name: admin.nama,
+            role: 'admin',
+            subtitle: admin.username,
+            avatar: admin.nama.charAt(0).toUpperCase()
+          });
+        }
+      });
+    }
+
+    if (karyawan) {
+      karyawan.forEach(k => {
+        contacts.push({
+          id: k.id,
+          name: k.nama,
+          role: 'karyawan',
+          subtitle: k.jabatan || 'Karyawan',
+          avatar: k.nama.charAt(0).toUpperCase()
+        });
+      });
+    }
+
+    contacts.sort((a, b) => a.name.localeCompare(b.name));
+
+    if (contacts.length === 0) {
+      container.innerHTML = '<div class="text-center text-slate-500 py-8">Tidak ada kontak</div>';
+      return;
+    }
+
+    container.innerHTML = contacts.map(contact => `
+      <div onclick="openChatWith(${contact.id}, '${contact.name}', '${contact.role}', '${contact.avatar}')" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer transition-colors">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-lg">${contact.avatar}</div>
+        <div class="flex-1">
+          <p class="font-semibold text-sm text-slate-900 dark:text-white">${contact.name}</p>
+          <p class="text-xs text-slate-500">${contact.subtitle} • ${contact.role === 'admin' ? '👑 Admin' : '👷 Karyawan'}</p>
+        </div>
+        <div class="w-2 h-2 rounded-full bg-green-500"></div>
+      </div>
+    `).join('');
+  } catch (error) {
+    console.error('Error loading contacts:', error);
+    container.innerHTML = '<div class="text-center text-red-500 py-8">Gagal memuat kontak</div>';
+  }
+}
+
+async function openChatWith(userId, userName, userRole, userAvatar) {
+  currentChatContact = { id: userId, name: userName, role: userRole, avatar: userAvatar };
+  
+  const { data: roomId, error } = await _supabase.rpc('get_or_create_direct_room', {
+    p_user1_id: session.id,
+    p_user1_name: session.nama,
+    p_user1_role: session.role,
+    p_user2_id: userId,
+    p_user2_name: userName,
+    p_user2_role: userRole
+  });
+
+  if (error) {
+    alert('Gagal membuka chat: ' + error.message);
+    return;
+  }
+
+  currentChatRoomId = roomId;
+
+  const chatContactName = document.getElementById('chatContactName');
+  const chatContactStatus = document.getElementById('chatContactStatus');
+  const chatAvatar = document.getElementById('chatAvatar');
+  
+  if (chatContactName) chatContactName.textContent = userName;
+  if (chatContactStatus) chatContactStatus.textContent = userRole === 'admin' ? '👑 Admin' : '👷 Karyawan';
+  if (chatAvatar) chatAvatar.textContent = userAvatar;
+
+  switchChatTab('chat');
+  await loadMessages();
+  subscribeToMessages();
+}
+
+async function loadMessages() {
+  if (!currentChatRoomId) return;
+
+  const container = document.getElementById('chatMessages');
+  if (!container) return;
+  
+  container.innerHTML = '<div class="text-center text-slate-500 py-8">Memuat pesan...</div>';
+
+  try {
+    const { data: messages, error } = await _supabase
+      .from('chat_messages')
+      .select('*')
+      .eq('room_id', currentChatRoomId)
+      .eq('is_deleted', false)
+      .order('created_at', { ascending: true });
+
+    if (error) throw error;
+
+    if (!messages || messages.length === 0) {
+      container.innerHTML = '<div class="text-center text-slate-500 py-8">Belum ada pesan. Mulai chat!</div>';
+      return;
+    }
+
+    renderMessages(messages);
+  } catch (error) {
+    console.error('Error loading messages:', error);
+    container.innerHTML = '<div class="text-center text-red-500 py-8">Gagal memuat pesan</div>';
+  }
+}
+
+function renderMessages(messages) {
+  const container = document.getElementById('chatMessages');
+  if (!container) return;
+  
+  container.innerHTML = messages.map(msg => {
+    const isMe = msg.sender_id === session.id;
+    const time = new Date(msg.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    
+    let content = '';
+    if (msg.message_text) {
+      content += `<p class="text-sm">${msg.message_text}</p>`;
+    }
+    if (msg.attachment_url) {
+      if (msg.attachment_type === 'image') {
+        content += `<img src="${msg.attachment_url}" class="mt-2 rounded-lg max-w-full cursor-pointer" onclick="window.open('${msg.attachment_url}', '_blank')">`;
+      } else if (msg.attachment_type === 'video') {
+        content += `<video src="${msg.attachment_url}" controls class="mt-2 rounded-lg max-w-full"></video>`;
+      } else {
+        content += `<a href="${msg.attachment_url}" target="_blank" class="mt-2 inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 px-3 py-2 rounded-lg text-sm"><span>📎</span><span>${msg.attachment_name || 'File'}</span></a>`;
+      }
+    }
+
+    return `
+      <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+        <div class="max-w-[75%] ${isMe ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white'} rounded-2xl px-4 py-2 shadow-sm">
+          ${content}
+          <p class="text-[10px] ${isMe ? 'text-blue-100' : 'text-slate-500'} mt-1 text-right">${time}</p>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.scrollTop = container.scrollHeight;
+}
+
+function subscribeToMessages() {
+  if (chatSubscription) {
+    chatSubscription.unsubscribe();
+  }
+
+  chatSubscription = _supabase
+    .channel(`chat-room-${currentChatRoomId}`)
+    .on('postgres_changes', 
+      { 
+        event: 'INSERT', 
+        schema: 'public', 
+        table: 'chat_messages',
+        filter: `room_id=eq.${currentChatRoomId}`
+      }, 
+      (payload) => {
+        console.log('📥 New message:', payload);
+        loadMessages();
+      }
+    )
+    .subscribe();
+}
+
+function handleChatKeypress(event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    sendMessage();
+  }
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  if (!input) return;
+  
+  const messageText = input.value.trim();
+
+  if (!messageText && !selectedFile) {
+    return;
+  }
+
+  if (!currentChatRoomId) {
+    alert('Pilih kontak terlebih dahulu');
+    return;
+  }
+
+  let attachmentUrl = null;
+  let attachmentType = null;
+  let attachmentName = null;
+  let attachmentSize = null;
+
+  if (selectedFile) {
+    try {
+      const fileExt = selectedFile.name.split('.').pop();
+      const fileName = `${Date.now()}.${fileExt}`;
+      const filePath = `${currentChatRoomId}/${fileName}`;
+
+      const { error: uploadError } = await _supabase.storage
+        .from('chat-attachments')
+        .upload(filePath, selectedFile);
+
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = _supabase.storage
+        .from('chat-attachments')
+        .getPublicUrl(filePath);
+
+      attachmentUrl = urlData.publicUrl;
+      attachmentName = selectedFile.name;
+      attachmentSize = selectedFile.size;
+
+      if (selectedFile.type.startsWith('image/')) attachmentType = 'image';
+      else if (selectedFile.type.startsWith('video/')) attachmentType = 'video';
+      else attachmentType = 'file';
+
+    } catch (error) {
+      alert('Gagal upload file: ' + error.message);
+      return;
+    }
+  }
+
+  const { error } = await _supabase.from('chat_messages').insert([{
+    room_id: currentChatRoomId,
+    sender_id: session.id,
+    sender_name: session.nama,
+    sender_role: session.role,
+    message_text: messageText || null,
+    attachment_type: attachmentType,
+    attachment_url: attachmentUrl,
+    attachment_name: attachmentName,
+    attachment_size: attachmentSize
+  }]);
+
+  if (error) {
+    alert('Gagal mengirim pesan: ' + error.message);
+    return;
+  }
+
+  input.value = '';
+  removeAttachment();
+  await loadMessages();
+}
+
+function handleFileSelect(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (file.size > 10 * 1024 * 1024) {
+    alert('File terlalu besar! Maksimal 10MB');
+    return;
+  }
+
+  selectedFile = file;
+  const attachmentName = document.getElementById('attachmentName');
+  const attachmentSize = document.getElementById('attachmentSize');
+  const attachmentPreview = document.getElementById('attachmentPreview');
+  
+  if (attachmentName) attachmentName.textContent = file.name;
+  if (attachmentSize) attachmentSize.textContent = formatFileSize(file.size);
+  if (attachmentPreview) attachmentPreview.classList.remove('hidden');
+}
+
+function removeAttachment() {
+  selectedFile = null;
+  const fileInput = document.getElementById('fileInput');
+  const attachmentPreview = document.getElementById('attachmentPreview');
+  
+  if (fileInput) fileInput.value = '';
+  if (attachmentPreview) attachmentPreview.classList.add('hidden');
+}
+
+function formatFileSize(bytes) {
+  if (bytes === 0) return '0 Bytes';
+  const k = 1024;
+  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+}
+
+// Search contacts
+const searchInput = document.getElementById('searchContacts');
+if (searchInput) {
+  searchInput.addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    const contacts = document.querySelectorAll('#contactsList > div');
+    contacts.forEach(contact => {
+      const nameElement = contact.querySelector('p.font-semibold');
+      if (nameElement) {
+        const name = nameElement.textContent.toLowerCase();
+        contact.style.display = name.includes(searchTerm) ? 'flex' : 'none';
+      }
+    });
+  });
+}
+
+console.log('✅ Chat system loaded for karyawan');
 </script>
 </body>
 </html>
