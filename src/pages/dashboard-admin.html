@@ -115,6 +115,9 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
             </div>
           </div>
         </div>
+        <button onclick="openAdminSoundSettings()" class="bg-slate-500/10 hover:bg-slate-500/20 text-main p-2 rounded-xl" title="Pengaturan Suara">
+          <span class="text-xl">⚙️</span>
+        </button>
         <button onclick="refreshAllData()" class="bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 p-2 rounded-xl" title="Refresh">
           <span id="refreshIcon">🔄</span>
         </button>
@@ -352,12 +355,151 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
   </div>
 </div>
 
+<!-- MODAL SETTINGS SUARA ADMIN -->
+<div id="modalAdminSoundSettings" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
+  <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto">
+    <div class="p-6 md:p-8">
+      <div class="flex justify-between items-center mb-6">
+        <div><h3 class="font-bold text-xl md:text-2xl text-main">🔊 Pengaturan Suara Notifikasi</h3><p class="text-xs text-muted mt-1">Pilih suara favorit untuk notifikasi admin</p></div>
+        <button onclick="closeAdminSoundSettings()" class="text-main text-2xl hover:text-red-500">✕</button>
+      </div>
+      <div class="space-y-2" id="adminSoundList"></div>
+      <div class="mt-6 pt-6 border-t border-color">
+        <div class="flex items-center justify-between">
+          <div><p class="font-semibold text-main text-sm">🔕 Mode Senyap</p><p class="text-xs text-muted">Matikan semua suara notifikasi</p></div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="adminToggleSilent" onchange="toggleAdminSilentMode()" class="sr-only peer">
+            <div class="w-11 h-6 bg-slate-300 peer-focus:ring-2 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-slate-600"></div>
+          </label>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 mt-6">
+        <button onclick="closeAdminSoundSettings()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main font-semibold text-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 const supabaseUrl = 'https://upwuakrzoiinwpgeeiyh.supabase.co';
 const supabaseKey = 'sb_publishable_je89Iq2LMg1CVdpL2FD6Cw_23b81oEO';
 const _supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
 const session = JSON.parse(localStorage.getItem('session'));
 if (!session || session.role !== 'admin') { location.href = '/index.html'; }
+
+// ==========================================
+// SISTEM SUARA NOTIFIKASI ADMIN
+// ==========================================
+let adminAudioCtx = null;
+function getAdminAudioContext() {
+  if (!adminAudioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    adminAudioCtx = new AudioContext();
+  }
+  if (adminAudioCtx.state === 'suspended') adminAudioCtx.resume();
+  return adminAudioCtx;
+}
+
+// Unlock audio saat first interaction
+document.addEventListener('click', function unlockAdminAudio() {
+  getAdminAudioContext();
+  document.removeEventListener('click', unlockAdminAudio);
+}, { once: true });
+document.addEventListener('keydown', function unlockAdminAudioKey() {
+  getAdminAudioContext();
+  document.removeEventListener('keydown', unlockAdminAudioKey);
+}, { once: true });
+
+const adminSoundOptions = [
+  { id: 'classic', name: 'Classic Beep', desc: '3 nada naek (default)', icon: '🎵', play: () => adminPlayTones([880, 1100, 1320], [0.15, 0.15, 0.3], 'sine', 0.3) },
+  { id: 'double-ding', name: 'Double Ding', desc: '2 nada lembut', icon: '🔔', play: () => adminPlayTones([1200, 1600], [0.2, 0.4], 'sine', 0.25) },
+  { id: 'chime', name: 'Chime', desc: '4 nada lembut ala lonceng angin', icon: '🎐', play: () => adminPlayTones([1047, 1319, 1568, 2093], [0.2, 0.2, 0.2, 0.5], 'sine', 0.2) },
+  { id: 'alert', name: 'Alert', desc: 'Nada turun (seperti alarm)', icon: '🚨', play: () => adminPlayTones([1000, 700, 500], [0.2, 0.2, 0.4], 'square', 0.2) },
+  { id: 'pop', name: 'Pop', desc: '1 nada pendek & tajam', icon: '💥', play: () => adminPlayTones([600], [0.15], 'sine', 0.4) },
+  { id: 'bell', name: 'Bell', desc: 'Simulasi lonceng gereja', icon: '⛪', play: () => adminPlayTones([830, 830], [0.1, 0.8], 'sine', 0.3) },
+  { id: 'ios', name: 'iOS Style', desc: 'Mirip notifikasi iPhone', icon: '🍎', play: () => adminPlayTones([1000, 1200, 1000], [0.1, 0.1, 0.3], 'sine', 0.2) },
+  { id: 'whatsapp', name: 'WhatsApp Style', desc: 'Mirip pesan masuk WA', icon: '💬', play: () => adminPlayTones([800, 1000], [0.08, 0.15], 'sine', 0.25) },
+  { id: 'urgent', name: 'Urgent', desc: '5 nada cepat (untuk penting)', icon: '⚡', play: () => adminPlayTones([800, 900, 1000, 1100, 1200], [0.1, 0.1, 0.1, 0.1, 0.3], 'sawtooth', 0.2) },
+  { id: 'mandarin', name: 'Mandarin Style', desc: 'Nada khas Asia (3 nada)', icon: '🀄', play: () => adminPlayTones([523, 659, 784, 1047], [0.15, 0.15, 0.15, 0.4], 'sine', 0.25) }
+];
+
+function adminPlayTones(frequencies, durations, type, volume) {
+  try {
+    const ctx = getAdminAudioContext();
+    let startTime = ctx.currentTime;
+    frequencies.forEach(function(freq, i) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = freq;
+      osc.type = type;
+      gain.gain.setValueAtTime(volume, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, startTime + durations[i]);
+      osc.start(startTime);
+      osc.stop(startTime + durations[i]);
+      startTime += durations[i];
+    });
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function adminPlayNotifSound(type) {
+  const silent = localStorage.getItem('adminSoundSilent') === 'true';
+  if (silent) return false;
+  const soundId = localStorage.getItem('adminSelectedSound') || 'classic';
+  const sound = adminSoundOptions.find(function(s) { return s.id === soundId; });
+  if (sound) {
+    if (type === 'urgent') {
+      const urgentSound = adminSoundOptions.find(function(s) { return s.id === 'urgent'; });
+      if (urgentSound) return urgentSound.play();
+    }
+    return sound.play();
+  }
+  return false;
+}
+
+function openAdminSoundSettings() {
+  const list = document.getElementById('adminSoundList');
+  const selectedId = localStorage.getItem('adminSelectedSound') || 'classic';
+  const silent = localStorage.getItem('adminSoundSilent') === 'true';
+  document.getElementById('adminToggleSilent').checked = silent;
+  list.innerHTML = adminSoundOptions.map(function(s) {
+    const isSelected = s.id === selectedId;
+    const disabled = silent ? 'opacity-50 pointer-events-none' : '';
+    return '<div class="flex items-center justify-between p-3 rounded-xl border ' + (isSelected ? 'border-blue-500 bg-blue-500/10' : 'border-color bg-main') + ' ' + disabled + ' transition-all"><div class="flex items-center gap-3 flex-1 min-w-0"><span class="text-2xl">' + s.icon + '</span><div class="flex-1 min-w-0"><p class="font-semibold text-sm text-main truncate">' + s.name + '</p><p class="text-xs text-muted truncate">' + s.desc + '</p></div></div><div class="flex items-center gap-2 ml-2"><button onclick="previewAdminSound(\'' + s.id + '\')" class="bg-slate-500/10 hover:bg-slate-500/20 text-main px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1"><span id="admin-preview-icon-' + s.id + '">▶️</span> Preview</button><button onclick="selectAdminSound(\'' + s.id + '\')" class="' + (isSelected ? 'bg-blue-600 text-white' : 'bg-slate-500/10 hover:bg-slate-500/20 text-main') + ' px-3 py-1.5 rounded-lg text-xs font-medium transition-all">' + (isSelected ? '✓ Dipilih' : 'Pilih') + '</button></div></div>';
+  }).join('');
+  document.getElementById('modalAdminSoundSettings').style.display = 'flex';
+}
+
+function closeAdminSoundSettings() {
+  document.getElementById('modalAdminSoundSettings').style.display = 'none';
+}
+
+function previewAdminSound(soundId) {
+  const sound = adminSoundOptions.find(function(s) { return s.id === soundId; });
+  if (!sound) return;
+  const icon = document.getElementById('admin-preview-icon-' + soundId);
+  icon.textContent = '🔊';
+  icon.parentElement.classList.add('spinning');
+  sound.play();
+  setTimeout(function() { icon.textContent = '▶️'; icon.parentElement.classList.remove('spinning'); }, 1000);
+}
+
+function selectAdminSound(soundId) {
+  localStorage.setItem('adminSelectedSound', soundId);
+  const sound = adminSoundOptions.find(function(s) { return s.id === soundId; });
+  if (sound) sound.play();
+  openAdminSoundSettings();
+}
+
+function toggleAdminSilentMode() {
+  const silent = document.getElementById('adminToggleSilent').checked;
+  localStorage.setItem('adminSoundSilent', silent);
+  openAdminSoundSettings();
+}
 
 let currentPage = 'statistik';
 let isNavigating = false;
@@ -942,6 +1084,7 @@ function addNotifAdmin(title, message, type) {
   adminNotifData.unshift(notif);
   adminUnreadCount++;
   updateAdminNotifUI();
+  adminPlayNotifSound(type); // ← INI YANG BUNYIKAN SUARA!
   const icon = document.getElementById('adminIconLonceng');
   if (icon) { icon.classList.add('bell-ring'); setTimeout(function() { icon.classList.remove('bell-ring'); }, 800); }
 }
