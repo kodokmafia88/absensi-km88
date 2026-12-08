@@ -7,25 +7,17 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- PWA Meta Tags -->
 <meta name="theme-color" content="#3b82f6">
-<meta name="description" content="Dashboard Karyawan - Absensi KM88">
 <link rel="manifest" href="/favicon/manifest.json">
 <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
 <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Karyawan">
 <meta name="mobile-web-app-capable" content="yes">
-
 <style>
 body { font-family: 'Inter', sans-serif; transition: background-color 0.3s; }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 :root { --bg-main:#f8fafc; --bg-card:#fff; --text-main:#0f172a; --text-muted:#64748b; --border-color:#f1f5f9; }
 body.theme-dark { --bg-main:#0f172a; --bg-card:#1e293b; --text-main:#f8fafc; --text-muted:#94a3b8; --border-color:#334155; }
 body.theme-emerald { --bg-main:#ecfdf5; --bg-card:#fff; --text-main:#064e3b; --text-muted:#047857; --border-color:#d1fae5; }
@@ -42,28 +34,50 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .spinning { animation: spin 0.6s ease-in-out; }
 
-/* Chat Widget Styles */
+/* CHAT WIDGET - FIXED */
 .chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 100; }
 .chat-button { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; border-radius: 50px; padding: 12px 20px; box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4); display: flex; align-items: center; gap: 8px; cursor: pointer; border: none; font-weight: 600; transition: all 0.3s; font-size: 14px; }
-.chat-button:hover { transform: scale(1.05); box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5); }
-.chat-window { position: absolute; bottom: 70px; right: 0; width: 380px; height: 550px; background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: flex; flex-direction: column; overflow: hidden; }
+.chat-button:hover { transform: scale(1.05); }
+.chat-window { position: absolute; bottom: 70px; right: 0; width: 380px; height: 550px; background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; }
+body.theme-dark .chat-window { background: #1e293b; }
 .chat-header { background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; padding: 16px; display: flex; justify-content: space-between; align-items: center; }
 .chat-tabs { display: flex; border-bottom: 1px solid #e2e8f0; }
-.chat-tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.2s; border: none; background: none; }
+body.theme-dark .chat-tabs { border-bottom-color: #334155; }
+.chat-tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.2s; border: none; background: none; color: #64748b; }
+body.theme-dark .chat-tab { color: #94a3b8; }
 .chat-tab.active { color: #3b82f6; border-bottom: 2px solid #3b82f6; background: #eff6ff; }
+body.theme-dark .chat-tab.active { background: #1e3a8a; color: #60a5fa; }
 .chat-messages { flex: 1; overflow-y: auto; padding: 16px; background: #f8fafc; }
-.message-bubble { max-width: 75%; padding: 10px 14px; border-radius: 16px; margin-bottom: 8px; word-wrap: break-word; }
+body.theme-dark .chat-messages { background: #0f172a; }
+.message-bubble { max-width: 75%; padding: 10px 14px; border-radius: 16px; margin-bottom: 8px; word-wrap: break-word; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
 .message-bubble.me { background: #3b82f6; color: white; margin-left: auto; border-bottom-right-radius: 4px; }
-.message-bubble.other { background: white; color: #0f172a; border-bottom-left-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.message-bubble.other { background: white; color: #0f172a; border-bottom-left-radius: 4px; }
+body.theme-dark .message-bubble.other { background: #334155; color: #f8fafc; }
+.message-bubble p { margin: 0; }
+.message-bubble .msg-time { font-size: 10px; opacity: 0.7; margin-top: 4px; text-align: right; }
 .chat-input-area { padding: 12px; border-top: 1px solid #e2e8f0; display: flex; gap: 8px; align-items: center; background: white; }
-.chat-input { flex: 1; padding: 10px 14px; border-radius: 20px; border: 1px solid #e2e8f0; outline: none; font-size: 14px; }
-.chat-input:focus { border-color: #3b82f6; }
+body.theme-dark .chat-input-area { background: #1e293b; border-top-color: #334155; }
+.chat-input { flex: 1; padding: 10px 14px; border-radius: 20px; border: 1px solid #e2e8f0; outline: none; font-size: 14px; background: white; color: #0f172a; }
+body.theme-dark .chat-input { background: #334155; border-color: #475569; color: #f8fafc; }
+.chat-input::placeholder { color: #94a3b8; }
 .send-button { background: #3b82f6; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
 .send-button:hover { background: #2563eb; }
 .contact-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
 .contact-item:hover { background: #f1f5f9; }
-.contact-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; flex-shrink: 0; }
+body.theme-dark .contact-item:hover { background: #334155; }
+.contact-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; }
+.contact-item .contact-name { font-weight: 600; font-size: 14px; color: #0f172a; }
+body.theme-dark .contact-item .contact-name { color: #f8fafc; }
+.contact-item .contact-subtitle { font-size: 12px; color: #64748b; }
+body.theme-dark .contact-item .contact-subtitle { color: #94a3b8; }
 .attachment-preview { background: #f1f5f9; padding: 8px 12px; border-radius: 8px; display: flex; align-items: center; gap: 8px; font-size: 12px; border-top: 1px solid #e2e8f0; }
+body.theme-dark .attachment-preview { background: #334155; border-top-color: #475569; color: #f8fafc; }
+.chat-contact-header { background: #f1f5f9; padding: 12px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #e2e8f0; }
+body.theme-dark .chat-contact-header { background: #334155; border-bottom-color: #475569; }
+.chat-contact-header .name { font-weight: 600; color: #0f172a; }
+body.theme-dark .chat-contact-header .name { color: #f8fafc; }
+.chat-contact-header .status { font-size: 12px; color: #64748b; }
+body.theme-dark .chat-contact-header .status { color: #94a3b8; }
 </style>
 </head>
 <body class="bg-main text-main min-h-screen">
@@ -188,70 +202,29 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 <!-- LIVE CHAT WIDGET -->
 <div class="chat-widget">
   <button onclick="toggleChatWindow()" class="chat-button">
-    <span class="relative">
-      💬
-      <span id="chatNotifBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center" style="display:none;">0</span>
-    </span>
+    <span class="relative">💬<span id="chatNotifBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center" style="display:none;">0</span></span>
     <span class="text-sm font-semibold">ONLINE</span>
   </button>
-
-  <div id="chatWindow" class="chat-window" style="display:none;">
-    <div class="chat-header">
-      <div>
-        <h3 class="font-bold text-lg">💬 Live Chat</h3>
-        <p class="text-xs opacity-90" id="chatStatus">Online</p>
-      </div>
-      <button onclick="toggleChatWindow()" class="text-white hover:bg-white/20 rounded-full p-1 text-xl">✕</button>
-    </div>
-
+  <div id="chatWindow" class="chat-window">
+    <div class="chat-header"><div><h3 class="font-bold text-lg">💬 Live Chat</h3><p class="text-xs opacity-90">Online</p></div><button onclick="toggleChatWindow()" class="text-white text-xl px-2">✕</button></div>
     <div class="flex-1 flex flex-col overflow-hidden">
-      <div class="chat-tabs">
-        <button onclick="switchChatTab('contacts')" id="tabContacts" class="chat-tab active">Kontak</button>
-        <button onclick="switchChatTab('chat')" id="tabChat" class="chat-tab">Chat</button>
-      </div>
-
+      <div class="chat-tabs"><button onclick="switchChatTab('contacts')" id="tabContacts" class="chat-tab active">Kontak</button><button onclick="switchChatTab('chat')" id="tabChat" class="chat-tab">Chat</button></div>
       <div id="contactsTab" class="flex-1 overflow-y-auto p-4">
-        <div class="mb-4">
-          <input type="text" id="searchContacts" placeholder="🔍 Cari kontak..." class="w-full bg-slate-100 text-slate-900 rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500">
-        </div>
-        <div id="contactsList" class="space-y-2">
-          <div class="text-center text-slate-500 py-8">Memuat kontak...</div>
-        </div>
+        <div class="mb-4"><input type="text" id="searchContacts" placeholder="🔍 Cari kontak..." class="w-full bg-slate-100 text-slate-900 rounded-lg px-4 py-2 text-sm outline-none"></div>
+        <div id="contactsList" class="space-y-2"><div class="text-center text-slate-500 py-8">Memuat kontak...</div></div>
       </div>
-
       <div id="chatTab" class="hidden flex-1 flex flex-col">
-        <div class="bg-slate-100 p-3 flex items-center gap-3 border-b border-slate-200">
-          <button onclick="backToContacts()" class="text-blue-600 hover:text-blue-700 font-bold">←</button>
+        <div class="chat-contact-header">
+          <button onclick="backToContacts()" class="text-blue-600 font-bold">←</button>
           <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold" id="chatAvatar">?</div>
-          <div class="flex-1 min-w-0">
-            <p class="font-semibold text-sm text-slate-900 truncate" id="chatContactName">Pilih Kontak</p>
-            <p class="text-xs text-slate-500" id="chatContactStatus">Online</p>
-          </div>
+          <div class="flex-1 min-w-0"><p class="name truncate" id="chatContactName">Pilih Kontak</p><p class="status truncate" id="chatContactStatus">Online</p></div>
         </div>
-
-        <div id="chatMessages" class="chat-messages">
-          <div class="text-center text-slate-500 py-8">Pilih kontak untuk mulai chat</div>
-        </div>
-
-        <div id="attachmentPreview" class="attachment-preview" style="display:none;">
-          <div class="flex items-center gap-3 flex-1 min-w-0">
-            <div class="flex-1 min-w-0">
-              <p class="text-sm font-medium text-slate-900 truncate" id="attachmentName">file.jpg</p>
-              <p class="text-xs text-slate-500" id="attachmentSize">0 KB</p>
-            </div>
-            <button onclick="removeAttachment()" class="text-red-500 hover:text-red-700 flex-shrink-0">✕</button>
-          </div>
-        </div>
-
+        <div id="chatMessages" class="chat-messages"><div class="text-center text-slate-500 py-8">Pilih kontak untuk mulai chat</div></div>
+        <div id="attachmentPreview" class="attachment-preview" style="display:none;"><div class="flex items-center gap-3 flex-1 min-w-0"><div class="flex-1 min-w-0"><p class="text-sm font-medium text-slate-900 truncate" id="attachmentName">file.jpg</p><p class="text-xs text-slate-500" id="attachmentSize">0 KB</p></div><button onclick="removeAttachment()" class="text-red-500">✕</button></div></div>
         <div class="chat-input-area">
-          <label class="cursor-pointer text-slate-500 hover:text-blue-600 transition-colors flex-shrink-0">
-            📎
-            <input type="file" id="fileInput" class="hidden" accept="image/*,video/*,.pdf,.doc,.docx" onchange="handleFileSelect(event)">
-          </label>
+          <label class="cursor-pointer text-slate-500 hover:text-blue-600">📎<input type="file" id="fileInput" class="hidden" accept="image/*,video/*,.pdf,.doc,.docx" onchange="handleFileSelect(event)"></label>
           <input type="text" id="chatInput" placeholder="Ketik pesan..." class="chat-input" onkeypress="handleChatKeypress(event)">
-          <button onclick="sendMessage()" class="send-button flex-shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
-          </button>
+          <button onclick="sendMessage()" class="send-button"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg></button>
         </div>
       </div>
     </div>
@@ -262,10 +235,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 <div id="modalPDList" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[900px] max-h-[90vh] overflow-hidden flex flex-col">
     <div class="p-5 md:p-6 border-b border-color flex justify-between items-center">
-      <div>
-        <h3 class="font-bold text-lg md:text-xl text-main">🌐 PD Nameserver (Registrar)</h3>
-        <p class="text-xs text-muted mt-0.5">Kelola request pindah nameserver</p>
-      </div>
+      <div><h3 class="font-bold text-lg md:text-xl text-main">🌐 PD Nameserver (Registrar)</h3><p class="text-xs text-muted mt-0.5">Kelola request pindah nameserver</p></div>
       <button onclick="closeModalPDList()" class="text-main text-2xl hover:text-red-500 leading-none">✕</button>
     </div>
     <div class="overflow-y-auto flex-1 p-5 md:p-6">
@@ -533,16 +503,7 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 </div>
 
 <script>
-// ==========================================
-// PWA - Register Service Worker
-// ==========================================
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('/sw.js')
-      .then(function(registration) { console.log('✅ SW registered:', registration.scope); })
-      .catch(function(error) { console.log('❌ SW registration failed:', error); });
-  });
-}
+if ('serviceWorker' in navigator) { window.addEventListener('load', function() { navigator.serviceWorker.register('/sw.js').then(function(r){console.log('✅ SW registered:',r.scope);}).catch(function(e){console.log('❌ SW failed:',e);}); }); }
 
 const supabaseUrl = 'https://upwuakrzoiinwpgeeiyh.supabase.co';
 const supabaseKey = 'sb_publishable_je89Iq2LMg1CVdpL2FD6Cw_23b81oEO';
@@ -838,12 +799,8 @@ function renderPDList() {
     const isReceiver = p.ke_role === 'karyawan' && p.ke_id === session.id;
     const isSender = p.dari_role === 'karyawan' && p.dari_id === session.id;
     let actionBtns = '<button onclick="openDetailPD(' + p.id + ')" class="text-blue-500 hover:text-blue-700 bg-blue-500/10 hover:bg-blue-500/20 px-3 py-1.5 rounded-lg text-xs font-medium">📋 Detail</button>';
-    if (isReceiver && p.status === 'wait') {
-      actionBtns += '<button onclick="updatePDStatus(' + p.id + ', \'done\')" class="text-green-500 hover:text-green-700 bg-green-500/10 hover:bg-green-500/20 px-3 py-1.5 rounded-lg text-xs font-medium">✅ Done</button>';
-      actionBtns += '<button onclick="updatePDStatus(' + p.id + ', \'wait\')" class="text-yellow-500 hover:text-yellow-700 bg-yellow-500/10 hover:bg-yellow-500/20 px-3 py-1.5 rounded-lg text-xs font-medium">⏳ Wait</button>';
-    } else if (isSender) {
-      actionBtns += '<span class="text-xs text-muted">' + (p.status === 'done' ? '✅ Selesai' : '⏳ Menunggu') + '</span>';
-    }
+    if (isReceiver && p.status === 'wait') { actionBtns += '<button onclick="updatePDStatus(' + p.id + ', \'done\')" class="text-green-500 hover:text-green-700 bg-green-500/10 hover:bg-green-500/20 px-3 py-1.5 rounded-lg text-xs font-medium">✅ Done</button>'; actionBtns += '<button onclick="updatePDStatus(' + p.id + ', \'wait\')" class="text-yellow-500 hover:text-yellow-700 bg-yellow-500/10 hover:bg-yellow-500/20 px-3 py-1.5 rounded-lg text-xs font-medium">⏳ Wait</button>'; }
+    else if (isSender) { actionBtns += '<span class="text-xs text-muted">' + (p.status === 'done' ? '✅ Selesai' : '⏳ Menunggu') + '</span>'; }
     return '<div class="border border-color rounded-xl p-4 bg-card hover:shadow-md transition-all"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '<span class="text-[10px] text-muted">' + waktu + '</span></div><h3 class="font-bold text-main text-base mb-1">Registrar: ' + p.provider + '</h3>' + (p.domain ? '<p class="text-xs text-muted mb-2">Domain: ' + p.domain + '</p>' : '') + '<div class="grid grid-cols-2 gap-2 mb-2"><div class="bg-slate-500/5 rounded-lg p-2"><p class="text-[10px] text-muted">NS1</p><p class="text-xs font-mono font-semibold text-main break-all">' + p.nameserver1 + '</p></div><div class="bg-slate-500/5 rounded-lg p-2"><p class="text-[10px] text-muted">NS2</p><p class="text-xs font-mono font-semibold text-main break-all">' + p.nameserver2 + '</p></div></div><div class="text-xs text-muted mb-3"><span class="font-semibold">📤 Dari:</span> ' + p.dari_nama + ' (' + p.dari_role + ') → <span class="font-semibold">📥 Ke:</span> ' + p.ke_nama + ' (' + p.ke_role + ') | <span class="font-semibold">🏢 Registrar:</span> ' + p.provider + '</div>' + (p.catatan ? '<div class="text-xs text-muted mb-3 bg-slate-500/5 rounded-lg p-2"><span class="font-semibold">📝 Catatan:</span> ' + p.catatan + '</div>' : '') + '<div class="flex gap-2 flex-wrap">' + actionBtns + '</div></div>';
   }).join('');
 }
@@ -919,7 +876,7 @@ async function openDetailPD(id) {
 function closeModalDetailPD() { document.getElementById('modalDetailPD').style.display = 'none'; }
 
 // ==========================================
-// LIVE CHAT SYSTEM (KARYAWAN)
+// LIVE CHAT SYSTEM (FIXED)
 // ==========================================
 let chatWindowOpen = false;
 let currentChatTab = 'contacts';
@@ -927,6 +884,7 @@ let currentChatRoomId = null;
 let currentChatContact = null;
 let chatSubscription = null;
 let selectedFile = null;
+let lastMessageCount = 0;
 
 function toggleChatWindow() {
   console.log('🔍 toggleChatWindow called');
@@ -954,7 +912,7 @@ function switchChatTab(tab) {
     chatTab.style.display = tab === 'chat' ? 'flex' : 'none';
   }
   
-  if (tabContacts && tabChat) {
+  if (tabContacts && tabTab) {
     tabContacts.className = tab === 'contacts' ? 'chat-tab active' : 'chat-tab';
     tabChat.className = tab === 'chat' ? 'chat-tab active' : 'chat-tab';
   }
@@ -964,6 +922,7 @@ function backToContacts() {
   switchChatTab('contacts');
   currentChatRoomId = null;
   currentChatContact = null;
+  lastMessageCount = 0;
   if (chatSubscription) {
     chatSubscription.unsubscribe();
     chatSubscription = null;
@@ -984,27 +943,27 @@ async function loadContacts() {
     
     if (admins) {
       admins.forEach(function(admin) {
-        if (admin.id !== session.id) {
-          contacts.push({
-            id: admin.id,
-            name: admin.nama,
-            role: 'admin',
-            subtitle: admin.username,
-            avatar: admin.nama.charAt(0).toUpperCase()
-          });
-        }
+        contacts.push({
+          id: admin.id,
+          name: admin.nama,
+          role: 'admin',
+          subtitle: admin.username,
+          avatar: admin.nama.charAt(0).toUpperCase()
+        });
       });
     }
 
     if (karyawan) {
       karyawan.forEach(function(k) {
-        contacts.push({
-          id: k.id,
-          name: k.nama,
-          role: 'karyawan',
-          subtitle: k.jabatan || 'Karyawan',
-          avatar: k.nama.charAt(0).toUpperCase()
-        });
+        if (k.id !== session.id) {
+          contacts.push({
+            id: k.id,
+            name: k.nama,
+            role: 'karyawan',
+            subtitle: k.jabatan || 'Karyawan',
+            avatar: k.nama.charAt(0).toUpperCase()
+          });
+        }
       });
     }
 
@@ -1016,7 +975,7 @@ async function loadContacts() {
     }
 
     container.innerHTML = contacts.map(function(contact) {
-      return '<div onclick="openChatWith(' + contact.id + ', \'' + contact.name + '\', \'' + contact.role + '\', \'' + contact.avatar + '\')" class="contact-item"><div class="contact-avatar">' + contact.avatar + '</div><div class="flex-1 min-w-0"><p class="font-semibold text-sm text-slate-900 truncate">' + contact.name + '</p><p class="text-xs text-slate-500 truncate">' + contact.subtitle + ' • ' + (contact.role === 'admin' ? '👑 Admin' : '👷 Karyawan') + '</p></div><div class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></div></div>';
+      return '<div onclick="openChatWith(' + contact.id + ', \'' + contact.name + '\', \'' + contact.role + '\', \'' + contact.avatar + '\')" class="contact-item"><div class="contact-avatar">' + contact.avatar + '</div><div class="flex-1 min-w-0"><p class="contact-name truncate">' + contact.name + '</p><p class="contact-subtitle truncate">' + contact.subtitle + ' • ' + (contact.role === 'admin' ? '👑 Admin' : '👷 Karyawan') + '</p></div><div class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></div></div>';
     }).join('');
   } catch (error) {
     console.error('Error loading contacts:', error);
@@ -1042,6 +1001,7 @@ async function openChatWith(userId, userName, userRole, userAvatar) {
   }
 
   currentChatRoomId = roomId;
+  lastMessageCount = 0;
 
   const chatContactName = document.getElementById('chatContactName');
   const chatContactStatus = document.getElementById('chatContactStatus');
@@ -1076,9 +1036,11 @@ async function loadMessages() {
 
     if (!messages || messages.length === 0) {
       container.innerHTML = '<div class="text-center text-slate-500 py-8">Belum ada pesan. Mulai chat!</div>';
+      lastMessageCount = 0;
       return;
     }
 
+    lastMessageCount = messages.length;
     renderMessages(messages);
   } catch (error) {
     console.error('Error loading messages:', error);
@@ -1096,7 +1058,7 @@ function renderMessages(messages) {
     
     let content = '';
     if (msg.message_text) {
-      content += '<p class="text-sm">' + msg.message_text + '</p>';
+      content += '<p>' + msg.message_text + '</p>';
     }
     if (msg.attachment_url) {
       if (msg.attachment_type === 'image') {
@@ -1108,7 +1070,7 @@ function renderMessages(messages) {
       }
     }
 
-    return '<div class="flex ' + (isMe ? 'justify-end' : 'justify-start') + '"><div class="message-bubble ' + (isMe ? 'me' : 'other') + '">' + content + '<p class="text-[10px] ' + (isMe ? 'text-blue-100' : 'text-slate-500') + ' mt-1 text-right">' + time + '</p></div></div>';
+    return '<div class="flex ' + (isMe ? 'justify-end' : 'justify-start') + '"><div class="message-bubble ' + (isMe ? 'me' : 'other') + '">' + content + '<p class="msg-time">' + time + '</p></div></div>';
   }).join('');
 
   container.scrollTop = container.scrollHeight;
@@ -1118,6 +1080,8 @@ function subscribeToMessages() {
   if (chatSubscription) {
     chatSubscription.unsubscribe();
   }
+
+  if (!currentChatRoomId) return;
 
   chatSubscription = _supabase
     .channel('chat-room-' + currentChatRoomId)
@@ -1129,11 +1093,18 @@ function subscribeToMessages() {
         filter: 'room_id=eq.' + currentChatRoomId
       }, 
       function(payload) {
-        console.log('📥 New message:', payload);
+        console.log('📥 New chat message:', payload);
+        const newMsg = payload.new;
+        if (newMsg.sender_id !== session.id) {
+          playChatSound();
+          addNotif('💬 Pesan Baru', newMsg.sender_name + ': ' + (newMsg.message_text || 'Mengirim file'), 'info');
+        }
         loadMessages();
       }
     )
-    .subscribe();
+    .subscribe(function(status) {
+      console.log('📡 Chat subscription status:', status);
+    });
 }
 
 function handleChatKeypress(event) {
@@ -1255,13 +1226,32 @@ function formatFileSize(bytes) {
   return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
 }
 
+function playChatSound() {
+  if (localStorage.getItem('soundSilent') === 'true') return;
+  try {
+    const ctx = getAudioContext();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.value = 800;
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.3);
+  } catch (e) {
+    console.error('Failed to play chat sound:', e);
+  }
+}
+
 const searchInput = document.getElementById('searchContacts');
 if (searchInput) {
   searchInput.addEventListener('input', function(e) {
     const searchTerm = e.target.value.toLowerCase();
     const contacts = document.querySelectorAll('#contactsList > div');
     contacts.forEach(function(contact) {
-      const nameElement = contact.querySelector('p.font-semibold');
+      const nameElement = contact.querySelector('.contact-name');
       if (nameElement) {
         const name = nameElement.textContent.toLowerCase();
         contact.style.display = name.includes(searchTerm) ? 'flex' : 'none';
