@@ -1230,5 +1230,86 @@ document.addEventListener('visibilitychange', function() {
 });
 console.log('✅ Dashboard karyawan loaded. Session:', session.nama);
 </script>
+<!-- LIVE CHAT WIDGET (KARYAWAN) -->
+<div id="chatWidget" class="fixed bottom-4 right-4 z-50">
+  <button onclick="toggleChatWindow()" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg flex items-center gap-2 px-4 py-3 transition-all transform hover:scale-105">
+    <span class="relative">
+      💬
+      <span id="chatNotifBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center" style="display:none;">0</span>
+    </span>
+    <span class="text-sm font-semibold">ONLINE</span>
+  </button>
+
+  <div id="chatWindow" class="hidden absolute bottom-16 right-0 w-96 h-[600px] bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col overflow-hidden">
+    <!-- Chat Header -->
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-4 flex justify-between items-center">
+      <div>
+        <h3 class="font-bold text-lg">💬 Live Chat</h3>
+        <p class="text-xs opacity-90" id="chatStatus">Online</p>
+      </div>
+      <button onclick="toggleChatWindow()" class="text-white hover:bg-white/20 rounded-full p-1">✕</button>
+    </div>
+
+    <!-- Chat Content -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+      <div class="flex border-b border-slate-200 dark:border-slate-700">
+        <button onclick="switchChatTab('contacts')" id="tabContacts" class="flex-1 py-3 text-sm font-semibold text-blue-600 border-b-2 border-blue-600 bg-blue-50 dark:bg-blue-900/20">Kontak</button>
+        <button onclick="switchChatTab('chat')" id="tabChat" class="flex-1 py-3 text-sm font-semibold text-slate-600 dark:text-slate-400">Chat</button>
+      </div>
+
+      <div id="contactsTab" class="flex-1 overflow-y-auto p-4">
+        <div class="mb-4">
+          <input type="text" id="searchContacts" placeholder="🔍 Cari kontak..." class="w-full bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <div id="contactsList" class="space-y-2">
+          <div class="text-center text-slate-500 py-8">Memuat kontak...</div>
+        </div>
+      </div>
+
+      <div id="chatTab" class="hidden flex-1 flex flex-col">
+        <div class="bg-slate-100 dark:bg-slate-700 p-3 flex items-center gap-3 border-b border-slate-200 dark:border-slate-600">
+          <button onclick="backToContacts()" class="text-blue-600 hover:text-blue-700">←</button>
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold" id="chatAvatar">?</div>
+          <div class="flex-1">
+            <p class="font-semibold text-sm text-slate-900 dark:text-white" id="chatContactName">Pilih Kontak</p>
+            <p class="text-xs text-slate-500" id="chatContactStatus">Online</p>
+          </div>
+        </div>
+
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50 dark:bg-slate-900">
+          <div class="text-center text-slate-500 py-8">Pilih kontak untuk mulai chat</div>
+        </div>
+
+        <div id="attachmentPreview" class="hidden bg-slate-100 dark:bg-slate-700 p-3 border-t border-slate-200 dark:border-slate-600">
+          <div class="flex items-center gap-3">
+            <div class="flex-1">
+              <p class="text-sm font-medium text-slate-900 dark:text-white" id="attachmentName">file.jpg</p>
+              <p class="text-xs text-slate-500" id="attachmentSize">0 KB</p>
+            </div>
+            <button onclick="removeAttachment()" class="text-red-500 hover:text-red-700">✕</button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800 p-3 border-t border-slate-200 dark:border-slate-700">
+          <div class="flex items-center gap-2">
+            <label class="cursor-pointer text-slate-500 hover:text-blue-600 transition-colors">
+              📎
+              <input type="file" id="fileInput" class="hidden" accept="image/*,video/*,.pdf,.doc,.docx" onchange="handleFileSelect(event)">
+            </label>
+            <input type="text" id="chatInput" placeholder="Ketik pesan..." class="flex-1 bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white rounded-full px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500" onkeypress="handleChatKeypress(event)">
+            <button onclick="sendMessage()" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-2 transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Copy semua JavaScript chat dari admin ke sini (sama persis)
+// ... (paste semua code chat dari admin di sini)
+</script>
 </body>
 </html>
