@@ -188,8 +188,8 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
       </div>
       <div class="space-y-4">
         <div><label class="text-sm font-medium text-muted mb-1 block">Kirim Ke (Admin) <span class="text-red-500">*</span></label><select id="inPDAdmin" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"><option value="admin" data-nama="Admin">Admin</option></select></div>
-        <div><label class="text-sm font-medium text-muted mb-1 block">Pilih Provider <span class="text-red-500">*</span></label><select id="inPDProvider" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm">
-          <option value="">-- Pilih Provider --</option>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Pilih registrar <span class="text-red-500">*</span></label><select id="inPDregistrar" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm">
+          <option value="">-- Pilih registrar --</option>
           <optgroup label="GODADDY">
             <option value="GODADDY-1">GODADDY-1</option><option value="GODADDY-2">GODADDY-2</option><option value="GODADDY-3">GODADDY-3</option>
             <option value="GODADDY-4">GODADDY-4</option><option value="GODADDY-5">GODADDY-5</option><option value="GODADDY-6">GODADDY-6</option>
@@ -728,7 +728,7 @@ function renderPDList() {
     } else if (isSender) {
       actionBtns += '<span class="text-xs text-muted">' + (p.status === 'done' ? '✅ Selesai' : '⏳ Menunggu') + '</span>';
     }
-    return '<div class="border border-color rounded-xl p-4 bg-card hover:shadow-md transition-all"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '<span class="text-[10px] text-muted">' + waktu + '</span></div><h3 class="font-bold text-main text-base mb-1">' + p.provider + '</h3>' + (p.domain ? '<p class="text-xs text-muted mb-2">Domain: ' + p.domain + '</p>' : '') + '<div class="grid grid-cols-2 gap-2 mb-2"><div class="bg-slate-500/5 rounded-lg p-2"><p class="text-[10px] text-muted">NS1</p><p class="text-xs font-mono font-semibold text-main break-all">' + p.nameserver1 + '</p></div><div class="bg-slate-500/5 rounded-lg p-2"><p class="text-[10px] text-muted">NS2</p><p class="text-xs font-mono font-semibold text-main break-all">' + p.nameserver2 + '</p></div></div><div class="text-xs text-muted mb-3"><span class="font-semibold">📤 Dari:</span> ' + p.dari_nama + ' (' + p.dari_role + ') → <span class="font-semibold">📥 Ke:</span> ' + p.ke_nama + ' (' + p.ke_role + ')</div>' + (p.catatan ? '<div class="text-xs text-muted mb-3 bg-slate-500/5 rounded-lg p-2"><span class="font-semibold">📝 Catatan:</span> ' + p.catatan + '</div>' : '') + '<div class="flex gap-2 flex-wrap">' + actionBtns + '</div></div>';
+    return '<div class="border border-color rounded-xl p-4 bg-card hover:shadow-md transition-all"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '<span class="text-[10px] text-muted">' + waktu + '</span></div><h3 class="font-bold text-main text-base mb-1">' + p.registrar + '</h3>' + (p.domain ? '<p class="text-xs text-muted mb-2">Domain: ' + p.domain + '</p>' : '') + '<div class="grid grid-cols-2 gap-2 mb-2"><div class="bg-slate-500/5 rounded-lg p-2"><p class="text-[10px] text-muted">NS1</p><p class="text-xs font-mono font-semibold text-main break-all">' + p.nameserver1 + '</p></div><div class="bg-slate-500/5 rounded-lg p-2"><p class="text-[10px] text-muted">NS2</p><p class="text-xs font-mono font-semibold text-main break-all">' + p.nameserver2 + '</p></div></div><div class="text-xs text-muted mb-3"><span class="font-semibold">📤 Dari:</span> ' + p.dari_nama + ' (' + p.dari_role + ') → <span class="font-semibold">📥 Ke:</span> ' + p.ke_nama + ' (' + p.ke_role + ')</div>' + (p.catatan ? '<div class="text-xs text-muted mb-3 bg-slate-500/5 rounded-lg p-2"><span class="font-semibold">📝 Catatan:</span> ' + p.catatan + '</div>' : '') + '<div class="flex gap-2 flex-wrap">' + actionBtns + '</div></div>';
   }).join('');
 }
 
@@ -740,7 +740,7 @@ function updatePDBadge() {
 }
 
 async function openModalPD() {
-  document.getElementById('inPDProvider').value = '';
+  document.getElementById('inPDregistrar').value = '';
   document.getElementById('inPDDomain').value = '';
   document.getElementById('inPDNS1').value = '';
   document.getElementById('inPDNS2').value = '';
@@ -751,19 +751,19 @@ async function openModalPD() {
 function closeModalPD() { document.getElementById('modalPD').style.display = 'none'; }
 
 async function simpanPD() {
-  const provider = document.getElementById('inPDProvider').value;
+  const registrar = document.getElementById('inPDregistrar').value;
   const domain = document.getElementById('inPDDomain').value.trim();
   const ns1 = document.getElementById('inPDNS1').value.trim();
   const ns2 = document.getElementById('inPDNS2').value.trim();
   const catatan = document.getElementById('inPDCatatan').value.trim();
   const sudahSesuai = document.getElementById('inPDSudahSesuai').checked;
-  if (!provider) return alert('Pilih provider!');
+  if (!registrar) return alert('Pilih registrar!');
   if (!ns1) return alert('Nameserver 1 wajib diisi!');
   if (!ns2) return alert('Nameserver 2 wajib diisi!');
-  const payload = { dari_role: 'karyawan', dari_id: session.id, dari_nama: session.nama, ke_role: 'admin', ke_id: 1, ke_nama: 'Admin', provider: provider, domain: domain || null, nameserver1: ns1, nameserver2: ns2, sudah_sesuai: sudahSesuai, catatan: catatan || null, status: 'wait' };
+  const payload = { dari_role: 'karyawan', dari_id: session.id, dari_nama: session.nama, ke_role: 'admin', ke_id: 1, ke_nama: 'Admin', registrar: registrar, domain: domain || null, nameserver1: ns1, nameserver2: ns2, sudah_sesuai: sudahSesuai, catatan: catatan || null, status: 'wait' };
   const { data, error } = await _supabase.from('pd_nameserver').insert([payload]).select().single();
   if (error) return alert('Gagal: ' + error.message);
-  await _supabase.rpc('log_pd_history', { p_pd_id: data.id, p_action: 'create', p_performed_by: session.nama, p_role: 'karyawan', p_note: 'Request PD Nameserver ke Admin - Provider: ' + provider });
+  await _supabase.rpc('log_pd_history', { p_pd_id: data.id, p_action: 'create', p_performed_by: session.nama, p_role: 'karyawan', p_note: 'Request PD Nameserver ke Admin - registrar: ' + registrar });
   alert('🌐 Request PD Nameserver terkirim ke admin!');
   closeModalPD();
   await loadPDData();
@@ -797,7 +797,7 @@ async function openDetailPD(id) {
     const noteHtml = h.note ? '<div class="mt-1 text-[10px] text-muted italic">💬 ' + h.note + '</div>' : '';
     return '<div class="flex items-start gap-2 py-2 border-b border-color last:border-0"><div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-semibold text-xs text-main">' + h.action + '</span>' + roleBadge + '</div><p class="text-[10px] text-muted mt-0.5">oleh <span class="font-medium">' + h.performed_by + '</span> • ' + hWaktu + '</p>' + noteHtml + '</div></div>';
   }).join('');
-  document.getElementById('detailPDContent').innerHTML = '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '</div><h2 class="font-bold text-base md:text-lg text-main mb-1">' + data.provider + '</h2>' + (data.domain ? '<p class="text-xs text-muted">Domain: <span class="font-semibold text-main">' + data.domain + '</span></p>' : '') + '<p class="text-xs text-muted mt-1">Dibuat: ' + waktu + '</p></div><div class="grid grid-cols-2 gap-3"><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📤 Dari</p><p class="text-sm font-semibold text-main">' + data.dari_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.dari_role + '</p></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📥 Ke</p><p class="text-sm font-semibold text-main">' + data.ke_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.ke_role + '</p></div></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-2">🌐 Nameserver</h4><div class="space-y-2"><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS1</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver1 + '</p></div><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS2</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver2 + '</p></div></div></div>' + (data.catatan ? '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-1">📝 Catatan</h4><p class="text-xs text-main whitespace-pre-wrap">' + data.catatan + '</p></div>' : '') + '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-2">📜 Riwayat (' + (historyData ? historyData.length : 0) + ')</h4><div class="max-h-48 overflow-y-auto space-y-0">' + (historyData && historyData.length > 0 ? historyHtml : '<p class="text-xs text-muted text-center py-2">Belum ada riwayat</p>') + '</div></div>';
+  document.getElementById('detailPDContent').innerHTML = '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '</div><h2 class="font-bold text-base md:text-lg text-main mb-1">' + data.registrar + '</h2>' + (data.domain ? '<p class="text-xs text-muted">Domain: <span class="font-semibold text-main">' + data.domain + '</span></p>' : '') + '<p class="text-xs text-muted mt-1">Dibuat: ' + waktu + '</p></div><div class="grid grid-cols-2 gap-3"><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📤 Dari</p><p class="text-sm font-semibold text-main">' + data.dari_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.dari_role + '</p></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📥 Ke</p><p class="text-sm font-semibold text-main">' + data.ke_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.ke_role + '</p></div></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-2">🌐 Nameserver</h4><div class="space-y-2"><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS1</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver1 + '</p></div><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS2</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver2 + '</p></div></div></div>' + (data.catatan ? '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-1">📝 Catatan</h4><p class="text-xs text-main whitespace-pre-wrap">' + data.catatan + '</p></div>' : '') + '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-2">📜 Riwayat (' + (historyData ? historyData.length : 0) + ')</h4><div class="max-h-48 overflow-y-auto space-y-0">' + (historyData && historyData.length > 0 ? historyHtml : '<p class="text-xs text-muted text-center py-2">Belum ada riwayat</p>') + '</div></div>';
   document.getElementById('modalDetailPD').style.display = 'flex';
 }
 function closeModalDetailPD() { document.getElementById('modalDetailPD').style.display = 'none'; }
@@ -825,7 +825,7 @@ function subscribeToJobdesk() {
       console.log('📥 Realtime PD INSERT:', payload);
       const newPD = payload.new;
       if (newPD.ke_role === 'karyawan' && newPD.ke_id === session.id) {
-        addNotif('🌐 Request PD Nameserver', 'Admin meminta pindah nameserver: ' + newPD.provider, 'info');
+        addNotif('🌐 Request PD Nameserver', 'Admin meminta pindah nameserver: ' + newPD.registrar, 'info');
         loadPDData().then(function() { renderPDList(); updatePDBadge(); });
       }
     })
@@ -835,7 +835,7 @@ function subscribeToJobdesk() {
       const oldPD = payload.old;
       if (updatedPD.ke_role === 'karyawan' && updatedPD.ke_id === session.id && updatedPD.status !== oldPD.status) {
         if (updatedPD.status === 'done') {
-          addNotif('✅ PD Nameserver Selesai', 'Request ' + updatedPD.provider + ' sudah diselesaikan admin', 'info');
+          addNotif('✅ PD Nameserver Selesai', 'Request ' + updatedPD.registrar + ' sudah diselesaikan admin', 'info');
         }
         loadPDData().then(function() { renderPDList(); updatePDBadge(); });
       }
