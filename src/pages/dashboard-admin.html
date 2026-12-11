@@ -260,7 +260,7 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
       <div class="bg-card rounded-xl shadow-sm border border-color p-4 mb-6">
         <div class="flex flex-col md:flex-row gap-4">
           <div class="flex-1">
-            <label class="text-xs text-muted mb-1 block">📅 Filter Periode</label>
+            <label class="text-xs text-muted mb-1 block">📅 Filter Periode (berdasarkan Deadline)</label>
             <div class="flex flex-wrap gap-2">
               <button onclick="setFilterTanggal('today')" id="ft-today" class="px-3 py-2 rounded-lg text-xs font-semibold bg-blue-600 text-white">Hari Ini</button>
               <button onclick="setFilterTanggal('yesterday')" id="ft-yesterday" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-500/10 text-main">Kemarin</button>
@@ -659,7 +659,6 @@ async function loadKaryawanProgressChart(){
   const selesaiHarian=karyawanDataHarian.reduce(function(s,k){return s+k.selesai;},0);
   const topHarian=karyawanDataHarian[0];
   
-  // Update label tanggal
   const labelTanggal=chartHarianFilterMode==='today'?formatTanggalIndo(todayLocal):chartHarianFilterMode==='yesterday'?formatTanggalIndo(getLocalDate(new Date(Date.now()-86400000))):chartHarianFilterMode==='7days'?'7 Hari Terakhir':chartHarianFilterMode==='30days'?'30 Hari Terakhir':chartHarianFilterMode==='custom'?(chartHarianDari?formatTanggalIndo(chartHarianDari)+' - '+formatTanggalIndo(chartHarianSampai):'Custom'):'Semua';
   document.getElementById('chartHarianTanggal').textContent='('+labelTanggal+')';
   
@@ -678,7 +677,6 @@ async function loadKaryawanProgressChart(){
   chartTotal=new Chart(ctxT,{type:'bar',data:{labels:karyawanDataTotal.map(function(k){return k.nama;}),datasets:[{label:'% Selesai',data:karyawanDataTotal.map(function(k){return k.persentase;}),backgroundColor:karyawanDataTotal.map(function(k){return getColorForPercentage(k.persentase).bg;}),borderColor:karyawanDataTotal.map(function(k){return getColorForPercentage(k.persentase).border;}),borderWidth:2,borderRadius:6,barPercentage:0.7}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,max:100,ticks:{callback:function(v){return v+'%';}}},y:{ticks:{font:{size:11,weight:'600'}}}}}});
 }
 
-// FIX: Fungsi untuk handle tombol filter chart
 function setChartHarianFilter(mode) {
   chartHarianFilterMode = mode;
   ['today','yesterday','7days','30days','custom','all'].forEach(function(x) {
@@ -724,7 +722,52 @@ function applyKaryawanFilter(){filterKaryawanId=document.getElementById('filterK
 function setFilterTanggal(mode){['today','yesterday','7days','30days','custom','all'].forEach(function(x){const btn=document.getElementById('ft-'+x);if(btn)btn.className=x===mode?'px-3 py-2 rounded-lg text-xs font-semibold bg-blue-600 text-white':'px-3 py-2 rounded-lg text-xs font-semibold bg-slate-500/10 text-main';});const customRange=document.getElementById('customDateRange');if(mode==='custom'){customRange.style.display='flex';}else{customRange.style.display='none';}const today=new Date();if(mode==='today'){filterTanggalDari=getLocalDate(today);filterTanggalSampai=getLocalDate(today);}else if(mode==='yesterday'){const y=new Date(today);y.setDate(y.getDate()-1);filterTanggalDari=getLocalDate(y);filterTanggalSampai=getLocalDate(y);}else if(mode==='7days'){const s=new Date(today);s.setDate(s.getDate()-7);filterTanggalDari=getLocalDate(s);filterTanggalSampai=getLocalDate(today);}else if(mode==='30days'){const t=new Date(today);t.setDate(t.getDate()-30);filterTanggalDari=getLocalDate(t);filterTanggalSampai=getLocalDate(today);}else if(mode==='all'){filterTanggalDari=null;filterTanggalSampai=null;}loadJobdesk();}
 function applyTanggalFilter(){filterTanggalDari=document.getElementById('filterTanggalDari').value||null;filterTanggalSampai=document.getElementById('filterTanggalSampai').value||null;loadJobdesk();}
 
-async function loadJobdesk(){let query=_supabase.from('jobdesk').select('*, karyawan(nama, jabatan)').order('created_at',{ascending:false});if(filterTanggalDari&&filterTanggalSampai){const dariUTC=localDateToUTCRange(filterTanggalDari).start;const sampaiUTC=localDateToUTCRange(filterTanggalSampai).end;query=query.gte('created_at',dariUTC).lte('created_at',sampaiUTC);}if(filterKaryawanId!=='all')query=query.eq('karyawan_id',filterKaryawanId);const {data,error}=await query;if(error){console.error(error);return;}const f=filterJobdeskStatus==='semua'?data:(data||[]).filter(function(j){return j.status===filterJobdeskStatus;});if(!f||f.length===0){document.getElementById('tblJobdesk').innerHTML='<tr><td colspan="7" class="px-6 py-10 text-center text-muted">Belum ada jobdesk.</td></tr>';return;}document.getElementById('tblJobdesk').innerHTML=f.map(function(j){const bc={antrian:'bg-yellow-500/20 text-yellow-500',proses:'bg-blue-500/20 text-blue-500',revisi:'bg-orange-500/20 text-orange-500',selesai:'bg-green-500/20 text-green-500',menunggu_acc:'bg-purple-500/20 text-purple-500'}[j.status]||'bg-slate-500/20 text-muted';const ub=j.prioritas==='urgent'?'<span class="bg-red-500/20 text-red-500 px-2 py-0.5 rounded text-[10px] font-bold ml-2">🔥 URGENT</span>':'';const createdBy=j.created_by_admin||'Unknown';const namaKaryawan=j.karyawan?j.karyawan.nama:'Unknown';const judulJobdesk=j.judul||'-';let accColumn='-';if(j.is_self_assigned&&!j.approved_by_admin){accColumn='<button onclick="accJobdesk('+j.id+')" class="bg-green-500 text-white px-2 py-1 rounded text-[10px] font-semibold block mb-1">✅ ACC</button><button onclick="tolakJobdesk('+j.id+')" class="bg-red-500 text-white px-2 py-1 rounded text-[10px] font-semibold">❌ Tolak</button>';}else if(j.approved_by_admin&&j.approved_by_admin!=='DITOLAK'){accColumn='<span class="text-green-500 text-[10px] font-semibold">✅ '+j.approved_by_admin+'</span>';}else if(j.approved_by_admin==='DITOLAK'){accColumn='<span class="text-red-500 text-[10px] font-semibold">❌ Ditolak</span>';}let revisiBtn='';if(j.status==='selesai'){revisiBtn='<button onclick="revisiJobdesk('+j.id+')" class="text-orange-500 bg-orange-500/10 px-2 py-1.5 rounded-lg text-xs font-medium">Revisi</button>';}else if(j.status==='revisi'){revisiBtn='<button onclick="openBatalRevisi('+j.id+')" class="text-green-500 bg-green-500/10 px-2 py-1.5 rounded-lg text-xs font-medium">Batal Revisi</button>';}return'<tr class="hover:bg-slate-500/5"><td class="px-4 py-3 font-semibold text-main text-xs clickable-link" onclick="openDetailJobdesk('+j.id+')">'+namaKaryawan+'</td><td class="px-4 py-3 text-muted text-xs clickable-link" onclick="openDetailJobdesk('+j.id+')">'+judulJobdesk+' '+ub+'</td><td class="px-4 py-3 text-muted text-xs">'+(j.deadline||'-')+'</td><td class="px-4 py-3"><span class="px-2 py-1 rounded-full text-xs font-semibold '+bc+'">'+j.status.replace('_',' ').toUpperCase()+'</span></td><td class="px-4 py-3">'+accColumn+'</td><td class="px-4 py-3 text-xs text-muted"><span class="text-blue-500 font-medium">👤 '+createdBy+'</span></td><td class="px-4 py-3 text-center flex justify-center gap-1 flex-wrap">'+revisiBtn+'<button onclick="editJobdesk('+j.id+')" class="text-blue-500 bg-blue-500/10 px-2 py-1.5 rounded-lg text-xs font-medium">Edit</button><button onclick="hapusJobdesk('+j.id+')" class="text-red-500 bg-red-500/10 px-2 py-1.5 rounded-lg text-xs font-medium">Hapus</button></td></tr>';}).join('');}
+// ✅ FIX: loadJobdesk() filter berdasarkan DEADLINE, bukan created_at
+async function loadJobdesk() {
+  let query = _supabase.from('jobdesk').select('*, karyawan(nama, jabatan)').order('created_at', { ascending: false });
+  if (filterKaryawanId !== 'all') query = query.eq('karyawan_id', filterKaryawanId);
+  const { data, error } = await query;
+  if (error) { console.error(error); return; }
+  
+  let f = data || [];
+  
+  // FIX: Filter berdasarkan DEADLINE, bukan created_at
+  if (filterTanggalDari && filterTanggalSampai) {
+    f = f.filter(function(j) {
+      // Jobdesk tanpa deadline = selalu aktif, tampilkan
+      if (!j.deadline) return true;
+      // Tampilkan jika deadline ada di rentang tanggal filter
+      return j.deadline >= filterTanggalDari && j.deadline <= filterTanggalSampai;
+    });
+  }
+  
+  // Filter status
+  if (filterJobdeskStatus !== 'semua') {
+    f = f.filter(function(j) { return j.status === filterJobdeskStatus; });
+  }
+  
+  if (f.length === 0) {
+    document.getElementById('tblJobdesk').innerHTML = '<tr><td colspan="7" class="px-6 py-10 text-center text-muted">Belum ada jobdesk.</td></tr>';
+    return;
+  }
+  
+  document.getElementById('tblJobdesk').innerHTML = f.map(function(j) {
+    const bc = { antrian: 'bg-yellow-500/20 text-yellow-500', proses: 'bg-blue-500/20 text-blue-500', revisi: 'bg-orange-500/20 text-orange-500', selesai: 'bg-green-500/20 text-green-500', menunggu_acc: 'bg-purple-500/20 text-purple-500' }[j.status] || 'bg-slate-500/20 text-muted';
+    const ub = j.prioritas === 'urgent' ? '<span class="bg-red-500/20 text-red-500 px-2 py-0.5 rounded text-[10px] font-bold ml-2">🔥 URGENT</span>' : '';
+    const createdBy = j.created_by_admin || 'Unknown';
+    const namaKaryawan = j.karyawan ? j.karyawan.nama : 'Unknown';
+    const judulJobdesk = j.judul || '-';
+    let accColumn = '-';
+    if (j.is_self_assigned && !j.approved_by_admin) { accColumn = '<button onclick="accJobdesk(' + j.id + ')" class="bg-green-500 text-white px-2 py-1 rounded text-[10px] font-semibold block mb-1">✅ ACC</button><button onclick="tolakJobdesk(' + j.id + ')" class="bg-red-500 text-white px-2 py-1 rounded text-[10px] font-semibold">❌ Tolak</button>'; }
+    else if (j.approved_by_admin && j.approved_by_admin !== 'DITOLAK') { accColumn = '<span class="text-green-500 text-[10px] font-semibold">✅ ' + j.approved_by_admin + '</span>'; }
+    else if (j.approved_by_admin === 'DITOLAK') { accColumn = '<span class="text-red-500 text-[10px] font-semibold">❌ Ditolak</span>'; }
+    let revisiBtn = '';
+    if (j.status === 'selesai') { revisiBtn = '<button onclick="revisiJobdesk(' + j.id + ')" class="text-orange-500 bg-orange-500/10 px-2 py-1.5 rounded-lg text-xs font-medium">Revisi</button>'; }
+    else if (j.status === 'revisi') { revisiBtn = '<button onclick="openBatalRevisi(' + j.id + ')" class="text-green-500 bg-green-500/10 px-2 py-1.5 rounded-lg text-xs font-medium">Batal Revisi</button>'; }
+    return '<tr class="hover:bg-slate-500/5"><td class="px-4 py-3 font-semibold text-main text-xs clickable-link" onclick="openDetailJobdesk(' + j.id + ')">' + namaKaryawan + '</td><td class="px-4 py-3 text-muted text-xs clickable-link" onclick="openDetailJobdesk(' + j.id + ')">' + judulJobdesk + ' ' + ub + '</td><td class="px-4 py-3 text-muted text-xs">' + (j.deadline || '-') + '</td><td class="px-4 py-3"><span class="px-2 py-1 rounded-full text-xs font-semibold ' + bc + '">' + j.status.replace('_', ' ').toUpperCase() + '</span></td><td class="px-4 py-3">' + accColumn + '</td><td class="px-4 py-3 text-xs text-muted"><span class="text-blue-500 font-medium">👤 ' + createdBy + '</span></td><td class="px-4 py-3 text-center flex justify-center gap-1 flex-wrap">' + revisiBtn + '<button onclick="editJobdesk(' + j.id + ')" class="text-blue-500 bg-blue-500/10 px-2 py-1.5 rounded-lg text-xs font-medium">Edit</button><button onclick="hapusJobdesk(' + j.id + ')" class="text-red-500 bg-red-500/10 px-2 py-1.5 rounded-lg text-xs font-medium">Hapus</button></td></tr>';
+  }).join('');
+}
+
 function setFilterJobdesk(s){filterJobdeskStatus=s;['semua','antrian','proses','revisi','selesai','menunggu_acc'].forEach(function(x){const b=document.getElementById('fj-'+x);if(b)b.className=x===s?'px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white':'px-4 py-2 rounded-lg text-sm font-semibold text-muted';});loadJobdesk();}
 
 async function accJobdesk(id){if(!confirm('ACC jobdesk ini?'))return;const {error}=await _supabase.from('jobdesk').update({approved_by_admin:session.nama,approved_at:new Date().toISOString(),status:'antrian'}).eq('id',id);if(error)return alert('Gagal: '+error.message);await _supabase.rpc('log_jobdesk_history',{p_jobdesk_id:id,p_action:'admin_approve',p_performed_by:session.nama,p_role:'admin',p_new_value:JSON.stringify({approved_by:session.nama,status:'antrian'}),p_note:'Jobdesk di-ACC'});alert('✅ Jobdesk di-ACC!');loadJobdesk();}
