@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard Karyawan</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta name="theme-color" content="#3b82f6">
 <link rel="manifest" href="/favicon/manifest.json">
@@ -19,14 +19,151 @@ body { font-family: 'Inter', sans-serif; transition: background-color 0.3s; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
 ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-:root { --bg-main:#f8fafc; --bg-card:#fff; --text-main:#0f172a; --text-muted:#64748b; --border-color:#e2e8f0; }
+:root { --bg-main:#f8fafc; --bg-card:#fff; --text-main:#0f172a; --text-muted:#64748b; --border-color:#f1f5f9; }
 body.theme-dark { --bg-main:#0f172a; --bg-card:#1e293b; --text-main:#f8fafc; --text-muted:#94a3b8; --border-color:#334155; }
 body.theme-emerald { --bg-main:#ecfdf5; --bg-card:#fff; --text-main:#064e3b; --text-muted:#047857; --border-color:#d1fae5; }
 body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text-muted:#b45309; --border-color:#fef3c7; }
+/* TEMA CLUB BOLA */
+body.theme-manchester-united { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#da291c; --border-color:#4a0e0e; }
+body.theme-liverpool { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#c8102e; --border-color:#4a0e0e; }
+body.theme-arsenal { --bg-main:#1a0a0a; --bg-card:#2d0f0f; --text-main:#ffffff; --text-muted:#ef0107; --border-color:#4a1515; }
+body.theme-chelsea { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#034694; --border-color:#0e2a4a; }
+body.theme-tottenham { --bg-main:#0a0a1a; --bg-card:#0f0f2d; --text-main:#ffffff; --text-muted:#132257; --border-color:#15154a; }
+body.theme-manchester-city { --bg-main:#001a2d; --bg-card:#0a2d4a; --text-main:#ffffff; --text-muted:#6cabdd; --border-color:#0e3a5a; }
+body.theme-real-madrid { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#febe10; --border-color:#4a4a4a; }
+body.theme-barcelona { --bg-main:#1a0a1a; --bg-card:#2d0f2d; --text-main:#ffffff; --text-muted:#a50044; --border-color:#4a0e3a; }
+body.theme-juventus { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#000000; --border-color:#4a4a4a; }
+body.theme-ac-milan { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#fb090b; --border-color:#4a0e0e; }
+body.theme-inter-milan { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#0068a8; --border-color:#0e2a4a; }
+body.theme-psg { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#004170; --border-color:#0e2a4a; }
+body.theme-bayern-munich { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#dc052d; --border-color:#4a0e0e; }
+body.theme-borussia-dortmund { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#fde100; --border-color:#4a4a0e; }
+body.theme-atletico-madrid { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#cb3524; --border-color:#4a0e0e; }
+body.theme-napoli { --bg-main:#001a2d; --bg-card:#0a2d4a; --text-main:#ffffff; --text-muted:#12a0d7; --border-color:#0e3a5a; }
+body.theme-roma { --bg-main:#1a0a00; --bg-card:#2d1a0a; --text-main:#ffffff; --text-muted:#8e1e20; --border-color:#4a2a0e; }
+body.theme-lazio { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#87d8f7; --border-color:#0e2a4a; }
+body.theme-ajax { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#d2122e; --border-color:#4a4a4a; }
+body.theme-benfica { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#ff0000; --border-color:#4a0e0e; }
+body.theme-porto { --bg-main:#001a2d; --bg-card:#0a2d4a; --text-main:#ffffff; --text-muted:#003da5; --border-color:#0e3a5a; }
+body.theme-celtic { --bg-main:#001a00; --bg-card:#0a2d0a; --text-main:#ffffff; --text-muted:#009a44; --border-color:#0e4a0e; }
+body.theme-rangers { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#0033a0; --border-color:#0e2a4a; }
+body.theme-galatasaray { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#fdb912; --border-color:#4a4a0e; }
+body.theme-fenerbahce { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#ffed00; --border-color:#4a4a0e; }
+body.theme-besiktas { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#000000; --border-color:#4a4a4a; }
+body.theme-olympique-marseille { --bg-main:#001a2d; --bg-card:#0a2d4a; --text-main:#ffffff; --text-muted:#2faee0; --border-color:#0e3a5a; }
+body.theme-olympique-lyon { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#002b5c; --border-color:#4a4a4a; }
+body.theme-monaco { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e7001c; --border-color:#4a0e0e; }
+body.theme-sevilla { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#d4021d; --border-color:#4a4a4a; }
+body.theme-valencia { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#ee3524; --border-color:#4a4a4a; }
+body.theme-villarreal { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#ffe667; --border-color:#4a4a0e; }
+body.theme-athletic-bilbao { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#ee2523; --border-color:#4a0e0e; }
+body.theme-real-sociedad { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#143c8b; --border-color:#0e2a4a; }
+body.theme-eintracht-frankfurt { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#e1000f; --border-color:#4a4a4a; }
+body.theme-wolfsburg { --bg-main:#001a00; --bg-card:#0a2d0a; --text-main:#ffffff; --text-muted:#65b32e; --border-color:#0e4a0e; }
+body.theme-leverkusen { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e32221; --border-color:#4a0e0e; }
+body.theme-leipzig { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#dd0741; --border-color:#4a4a4a; }
+body.theme-schalke { --bg-main:#001a2d; --bg-card:#0a2d4a; --text-main:#ffffff; --text-muted:#004d9d; --border-color:#0e3a5a; }
+body.theme-hertha-berlin { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#005ca9; --border-color:#0e2a4a; }
+body.theme-aston-villa { --bg-main:#1a0a00; --bg-card:#2d1a0a; --text-main:#ffffff; --text-muted:#95bfe5; --border-color:#4a2a0e; }
+body.theme-west-ham { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#7a263a; --border-color:#4a0e0e; }
+body.theme-leicester { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#003090; --border-color:#0e2a4a; }
+body.theme-everton { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#003399; --border-color:#0e2a4a; }
+body.theme-newcastle { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#241f20; --border-color:#4a4a4a; }
+body.theme-brighton { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#0057b8; --border-color:#0e2a4a; }
+body.theme-wolves { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#fdb913; --border-color:#4a4a0e; }
+body.theme-crystal-palace { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#1b458f; --border-color:#4a0e0e; }
+body.theme-bournemouth { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#da291c; --border-color:#4a0e0e; }
+body.theme-fulham { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#000000; --border-color:#4a4a4a; }
+body.theme-brentford { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-nottingham-forest { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#dd0000; --border-color:#4a0e0e; }
+body.theme-leeds-united { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#ffcd00; --border-color:#4a4a4a; }
+body.theme-sunderland { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#eb1923; --border-color:#4a0e0e; }
+body.theme-middlesbrough { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e20613; --border-color:#4a0e0e; }
+body.theme-norwich { --bg-main:#001a00; --bg-card:#0a2d0a; --text-main:#ffffff; --text-muted:#00a650; --border-color:#0e4a0e; }
+body.theme-watford { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#fbee23; --border-color:#4a4a0e; }
+body.theme-stoke-city { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e03a3e; --border-color:#4a0e0e; }
+body.theme-swansea { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#1a1a1a; --border-color:#4a4a4a; }
+body.theme-cardiff { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#0070b5; --border-color:#0e2a4a; }
+body.theme-hull-city { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f5a12d; --border-color:#4a4a0e; }
+body.theme-burnley { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#6c1d45; --border-color:#4a0e0e; }
+body.theme-sheffield-united { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#ee2737; --border-color:#4a0e0e; }
+body.theme-derby-county { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#000000; --border-color:#4a4a4a; }
+body.theme-ipswich { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#0033a0; --border-color:#0e2a4a; }
+body.theme-coventry { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#32a0d9; --border-color:#0e2a4a; }
+body.theme-preston { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#ffffff; --border-color:#4a4a4a; }
+body.theme-blackburn { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#0066b3; --border-color:#4a4a4a; }
+body.theme-queens-park-rangers { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#005ca9; --border-color:#0e2a4a; }
+body.theme-birmingham { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#0066b3; --border-color:#0e2a4a; }
+body.theme-bristol-city { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-charlton { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-millwall { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#003f7f; --border-color:#4a4a0e; }
+body.theme-reading { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#005ca9; --border-color:#4a0e0e; }
+body.theme-sheffield-wednesday { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#003da5; --border-color:#0e2a4a; }
+body.theme-west-brom { --bg-main:#001a00; --bg-card:#0a2d0a; --text-main:#ffffff; --text-muted:#122f67; --border-color:#0e4a0e; }
+body.theme-wigan { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#003087; --border-color:#0e2a4a; }
+body.theme-plymouth { --bg-main:#001a00; --bg-card:#0a2d0a; --text-main:#ffffff; --text-muted:#00573f; --border-color:#0e4a0e; }
+body.theme-portsmouth { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#001489; --border-color:#0e2a4a; }
+body.theme-oxford { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#fdb913; --border-color:#4a4a0e; }
+body.theme-luton { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-huddersfield { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#0e63ad; --border-color:#0e2a4a; }
+body.theme-blackpool { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-bolton { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#ffffff; --border-color:#4a4a4a; }
+body.theme-peterborough { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#003087; --border-color:#0e2a4a; }
+body.theme-barnsley { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-rotherham { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-exeter { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-lincoln { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-shrewsbury { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-wycombe { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#003087; --border-color:#0e2a4a; }
+body.theme-burton { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-cambridge { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#003087; --border-color:#0e2a4a; }
+body.theme-cheltenham { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-colchester { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-crawley { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-crewe { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#ffffff; --border-color:#4a4a4a; }
+body.theme-doncaster { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-fleetwood { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-gillingham { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#003087; --border-color:#0e2a4a; }
+body.theme-grimsby { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#ffffff; --border-color:#4a4a4a; }
+body.theme-harrogate { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-mansfield { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-morecambe { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-newport { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-notts-county { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#ffffff; --border-color:#4a4a4a; }
+body.theme-oldham { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#003087; --border-color:#0e2a4a; }
+body.theme-salford { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-scunthorpe { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-southend { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-stevenage { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-sutton { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-swindon { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-tranmere { --bg-main:#1a1a1a; --bg-card:#2d2d2d; --text-main:#ffffff; --text-muted:#ffffff; --border-color:#4a4a4a; }
+body.theme-walsall { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+/* TEMA TIM NASIONAL INDONESIA */
+body.theme-timnas { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#ff0000; --border-color:#4a0e0e; }
+body.theme-persib { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#0066b3; --border-color:#0e2a4a; }
+body.theme-persija { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-arema { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#0066b3; --border-color:#0e2a4a; }
+body.theme-bali-united { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-madura-united { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-persipura { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-psm-makassar { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-borneo-fc { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-persebaya { --bg-main:#001a00; --bg-card:#0a2d0a; --text-main:#ffffff; --text-muted:#009a44; --border-color:#0e4a0e; }
+body.theme-persita { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-persik-kediri { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-barito-putera { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-persis-solo { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-dewa-united { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-rans-nusantara { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#0066b3; --border-color:#0e2a4a; }
+body.theme-bhayangkara { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+body.theme-persikabo { --bg-main:#1a0000; --bg-card:#2d0a0a; --text-main:#ffffff; --text-muted:#e30613; --border-color:#4a0e0e; }
+body.theme-persela { --bg-main:#000a1a; --bg-card:#0a1a2d; --text-main:#ffffff; --text-muted:#0066b3; --border-color:#0e2a4a; }
+body.theme-pusamania { --bg-main:#1a1a00; --bg-card:#2d2d0a; --text-main:#ffffff; --text-muted:#f78f1e; --border-color:#4a4a0e; }
+
 .bg-main{background-color:var(--bg-main)} .bg-card{background-color:var(--bg-card);border-color:var(--border-color)}
 .text-main{color:var(--text-main)} .text-muted{color:var(--text-muted)}
 .divide-color{border-color:var(--border-color)} .border-color{border-color:var(--border-color)}
-
 @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
 .animate-slide-down { animation: slideDown 0.4s ease-out; }
 @keyframes pulse-urgent { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); } 50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); } }
@@ -35,13 +172,11 @@ body.theme-gold { --bg-main:#fffbeb; --bg-card:#fff; --text-main:#78350f; --text
 .bell-ring { animation: bellRing 0.8s ease-in-out; }
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 .spinning { animation: spin 0.6s ease-in-out; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.animate-fade-in { animation: fadeIn 0.5s ease-out; }
 
-/* CHAT WIDGET - MODERN */
+/* CHAT WIDGET */
 .chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 100; }
 .chat-button { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: white; border-radius: 50px; padding: 12px 20px; box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4); display: flex; align-items: center; gap: 8px; cursor: pointer; border: none; font-weight: 600; transition: all 0.3s; font-size: 14px; }
-.chat-button:hover { transform: scale(1.05); box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5); }
+.chat-button:hover { transform: scale(1.05); }
 .chat-window { position: absolute; bottom: 70px; right: 0; width: 380px; height: 550px; background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; }
 body.theme-dark .chat-window { background: #1e293b; }
 .chat-header { background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; padding: 16px; display: flex; justify-content: space-between; align-items: center; }
@@ -85,152 +220,171 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
 </style>
 </head>
 <body class="bg-main text-main min-h-screen">
-<div class="max-w-6xl mx-auto p-4 md:p-6">
-  
-  <!-- HEADER -->
-  <div class="bg-card rounded-2xl shadow-sm border border-color p-4 md:p-5 mb-5 transition-colors animate-fade-in">
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
-      <div>
-        <h1 class="text-2xl md:text-3xl font-extrabold text-main tracking-tight">Dashboard Karyawan</h1>
-        <p class="text-xs md:text-sm text-muted mt-1">Selamat datang, <span id="namaUser" class="font-bold text-blue-500"></span></p>
-      </div>
-      <div class="flex items-center gap-2 md:gap-3 w-full md:w-auto flex-wrap">
-        <div class="relative">
-          <button id="btnNotif" onclick="toggleNotifDropdown()" class="relative bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-main p-2.5 rounded-xl transition-all">
-            <span id="iconLonceng" class="text-xl">🔔</span>
-            <span id="badgeNotif" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center" style="display:none;">0</span>
-          </button>
-          <div id="notifDropdown" class="absolute right-0 mt-2 w-80 md:w-96 bg-card border border-color rounded-xl shadow-2xl z-50 max-h-96 overflow-y-auto" style="display:none;">
-            <div class="p-4 border-b border-color">
-              <div class="flex justify-between items-center">
-                <h3 class="font-bold text-main text-sm">Notifikasi</h3>
-                <button onclick="clearAllNotif()" class="text-xs text-blue-500 hover:text-blue-700 font-medium">Tandai Semua Dibaca</button>
-              </div>
-            </div>
-            <div id="notifList" class="divide-y divide-color">
-              <div class="p-4 text-center text-muted text-sm">Belum ada notifikasi</div>
+<div class="max-w-5xl mx-auto p-4 md:p-8">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 md:mb-6 bg-card p-4 rounded-2xl shadow-sm border border-color transition-colors gap-3">
+    <div>
+      <h1 class="text-xl md:text-2xl font-bold text-main">Dashboard Karyawan</h1>
+      <p class="text-xs md:text-sm text-muted mt-1">Selamat datang, <span id="namaUser" class="font-semibold text-blue-500"></span></p>
+    </div>
+    <div class="flex items-center gap-2 md:gap-3 w-full md:w-auto flex-wrap">
+      <div class="relative">
+        <button id="btnNotif" onclick="toggleNotifDropdown()" class="relative bg-slate-500/10 hover:bg-slate-500/20 text-main p-2 md:p-2.5 rounded-xl transition-all">
+          <span id="iconLonceng" class="text-xl md:text-2xl">🔔</span>
+          <span id="badgeNotif" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] md:text-xs font-bold rounded-full w-5 h-5 md:w-6 md:h-6 flex items-center justify-center" style="display:none;">0</span>
+        </button>
+        <div id="notifDropdown" class="absolute right-0 mt-2 w-80 md:w-96 bg-card border border-color rounded-xl shadow-2xl z-50 max-h-96 overflow-y-auto" style="display:none;">
+          <div class="p-4 border-b border-color">
+            <div class="flex justify-between items-center">
+              <h3 class="font-bold text-main text-sm">Notifikasi</h3>
+              <button onclick="clearAllNotif()" class="text-xs text-blue-500 hover:text-blue-700 font-medium">Tandai Semua Dibaca</button>
             </div>
           </div>
+          <div id="notifList" class="divide-y divide-color">
+            <div class="p-4 text-center text-muted text-sm">Belum ada notifikasi</div>
+          </div>
         </div>
-        <button onclick="openModalPDList()" class="bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/30 dark:hover:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 p-2.5 rounded-xl transition-all flex items-center gap-1" title="PD Nameserver (Registrar)">
-          <span class="text-xl">🌐</span>
-          <span id="pdBadge" class="bg-red-500 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center" style="display:none;">0</span>
-        </button>
-        <button onclick="openSoundSettings()" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-main p-2.5 rounded-xl transition-all" title="Pengaturan Suara">
-          <span class="text-xl">⚙️</span>
-        </button>
-        <select id="themeSelector" onchange="gantiTema(this.value)" class="bg-slate-100 dark:bg-slate-800 border border-color text-main text-xs md:text-sm rounded-xl px-3 py-2.5 shadow-sm outline-none cursor-pointer font-medium">
-          <option value="light">☀️ Light</option><option value="dark">🌙 Dark</option><option value="emerald">🌿 Emerald</option><option value="gold">🌟 Gold</option>
-        </select>
-        <button onclick="logout()" class="bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40 text-red-600 dark:text-red-400 px-4 py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all">Logout</button>
       </div>
+      <button onclick="openModalPDList()" class="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 p-2 md:p-2.5 rounded-xl transition-all flex items-center gap-1" title="PD Nameserver (Registrar)">
+        <span class="text-xl md:text-2xl">🌐</span>
+        <span id="pdBadge" class="bg-red-500 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center" style="display:none;">0</span>
+      </button>
+      <button onclick="openSoundSettings()" class="bg-slate-500/10 hover:bg-slate-500/20 text-main p-2 md:p-2.5 rounded-xl transition-all" title="Pengaturan Suara">
+        <span class="text-xl md:text-2xl">⚙️</span>
+      </button>
+      <select id="themeSelector" onchange="gantiTema(this.value)" class="flex-1 md:flex-none bg-main border border-color text-main text-xs md:text-sm rounded-xl focus:ring-blue-500 focus:border-blue-500 block p-2 md:p-2.5 shadow-sm outline-none cursor-pointer">
+        <option value="light">☀️ Light</option>
+        <option value="dark">🌙 Dark</option>
+        <option value="emerald">🌿 Emerald</option>
+        <option value="gold">🌟 Gold</option>
+        <optgroup label="⚽ Club Bola Internasional">
+          <option value="manchester-united">🔴 Manchester United</option>
+          <option value="liverpool">🔴 Liverpool</option>
+          <option value="arsenal">🔴 Arsenal</option>
+          <option value="chelsea">🔵 Chelsea</option>
+          <option value="tottenham">⚪ Tottenham</option>
+          <option value="manchester-city">🔵 Manchester City</option>
+          <option value="real-madrid">⚪ Real Madrid</option>
+          <option value="barcelona">🔵 Barcelona</option>
+          <option value="juventus">⚫ Juventus</option>
+          <option value="ac-milan">🔴 AC Milan</option>
+          <option value="inter-milan">🔵 Inter Milan</option>
+          <option value="psg">🔵 PSG</option>
+          <option value="bayern-munich">🔴 Bayern Munich</option>
+          <option value="borussia-dortmund">🟡 Borussia Dortmund</option>
+          <option value="atletico-madrid">🔴 Atletico Madrid</option>
+          <option value="napoli">🔵 Napoli</option>
+          <option value="roma">🟡 AS Roma</option>
+          <option value="lazio">🔵 Lazio</option>
+          <option value="ajax">🔴 Ajax</option>
+          <option value="benfica">🔴 Benfica</option>
+          <option value="porto">🔵 Porto</option>
+          <option value="celtic">🟢 Celtic</option>
+          <option value="rangers">🔵 Rangers</option>
+          <option value="galatasaray">🟡 Galatasaray</option>
+          <option value="fenerbahce">🟡 Fenerbahce</option>
+          <option value="besiktas">⚫ Besiktas</option>
+        </optgroup>
+        <optgroup label="🇮🇩 Timnas & Liga Indonesia">
+          <option value="timnas">🇮🇩 Timnas Indonesia</option>
+          <option value="persib">🔵 Persib Bandung</option>
+          <option value="persija">🟡 Persija Jakarta</option>
+          <option value="arema">🔵 Arema FC</option>
+          <option value="bali-united">🔴 Bali United</option>
+          <option value="madura-united">🔴 Madura United</option>
+          <option value="persipura">🔴 Persipura</option>
+          <option value="psm-makassar">🟡 PSM Makassar</option>
+          <option value="borneo-fc">🔴 Borneo FC</option>
+          <option value="persebaya">🟢 Persebaya</option>
+          <option value="persita">🟡 Persita</option>
+          <option value="persik-kediri">🔴 Persik Kediri</option>
+          <option value="barito-putera">🟡 Barito Putera</option>
+          <option value="persis-solo">🔴 Persis Solo</option>
+          <option value="dewa-united">🟡 Dewa United</option>
+          <option value="rans-nusantara">🔵 RANS Nusantara</option>
+          <option value="bhayangkara">🟡 Bhayangkara FC</option>
+          <option value="persikabo">🔴 Persikabo</option>
+          <option value="persela">🔵 Persela</option>
+          <option value="pusamania">🟡 Pusamania Borneo</option>
+        </optgroup>
+      </select>
+      <button onclick="logout()" class="bg-slate-500/10 hover:bg-red-500/20 text-main hover:text-red-500 px-3 md:px-5 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all">Logout</button>
     </div>
   </div>
 
-  <div id="notifContainer" class="space-y-2 md:space-y-3 mb-5"></div>
+  <div id="notifContainer" class="space-y-2 md:space-y-3 mb-4 md:mb-6"></div>
 
-  <!-- ATTENDANCE CARD - MODERN -->
-  <div class="bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 rounded-3xl shadow-xl p-6 md:p-8 mb-6 text-white relative overflow-hidden animate-fade-in">
-    <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -mr-20 -mt-20 blur-3xl"></div>
-    <div class="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-5 rounded-full -ml-10 -mb-10 blur-2xl"></div>
-    
-    <div class="flex flex-col md:flex-row items-center justify-between relative z-10 gap-6">
+  <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl md:rounded-3xl shadow-lg p-6 md:p-8 mb-6 md:mb-8 text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-48 md:w-64 h-48 md:h-64 bg-white opacity-5 rounded-full -mr-10 md:-mr-20 -mt-10 md:-mt-20 blur-2xl"></div>
+    <div class="absolute bottom-0 left-0 w-32 md:w-48 h-32 md:h-48 bg-white opacity-5 rounded-full -ml-5 md:-ml-10 -mb-5 md:-mb-10 blur-xl"></div>
+    <div class="flex flex-col md:flex-row items-center justify-between relative z-10 gap-4 md:gap-8">
       <div class="text-center md:text-left">
-        <div id="clock" class="text-5xl md:text-7xl font-black tracking-tight drop-shadow-lg">00:00:00</div>
-        <div id="tanggal" class="text-blue-100 mt-2 text-sm md:text-base font-medium"></div>
-        <div id="shiftInfo" class="text-blue-200 mt-2 text-xs font-medium bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full inline-block" style="display:none;"></div>
+        <div id="clock" class="text-4xl md:text-6xl font-extrabold tracking-tight">00:00:00</div>
+        <div id="tanggal" class="text-blue-200 mt-1 md:mt-2 text-xs md:text-base font-medium"></div>
+        <div id="shiftInfo" class="text-blue-200 mt-1 text-xs font-medium" style="display:none;"></div>
       </div>
-      
-      <div class="grid grid-cols-3 gap-4 md:gap-6 bg-white/10 backdrop-blur-md rounded-2xl p-4 md:p-6 border border-white/20 shadow-inner">
-        <div class="text-center">
-          <div class="text-blue-200 text-[10px] md:text-xs font-semibold mb-1 uppercase tracking-wider">Masuk</div>
-          <div id="jamMasuk" class="text-lg md:text-2xl font-bold text-green-300">-</div>
-        </div>
-        <div class="text-center border-x border-white/20 px-2 md:px-4">
-          <div class="text-blue-200 text-[10px] md:text-xs font-semibold mb-1 uppercase tracking-wider">Keluar</div>
-          <div id="jamKeluar" class="text-lg md:text-2xl font-bold text-orange-300">-</div>
-        </div>
-        <div class="text-center">
-          <div class="text-blue-200 text-[10px] md:text-xs font-semibold mb-1 uppercase tracking-wider">Status</div>
-          <div id="statusAbsen" class="text-lg md:text-2xl font-bold text-white">-</div>
-        </div>
+      <div class="grid grid-cols-3 gap-3 md:gap-6 bg-white/10 backdrop-blur-md rounded-xl md:rounded-2xl p-3 md:p-6 border border-white/20 shadow-inner">
+        <div class="text-center"><div class="text-blue-200 text-[10px] md:text-xs font-medium mb-1">MASUK</div><div id="jamMasuk" class="text-sm md:text-xl font-bold text-green-300">-</div></div>
+        <div class="text-center border-x border-white/20 px-2 md:px-6"><div class="text-blue-200 text-[10px] md:text-xs font-medium mb-1">KELUAR</div><div id="jamKeluar" class="text-sm md:text-xl font-bold text-orange-300">-</div></div>
+        <div class="text-center"><div class="text-blue-200 text-[10px] md:text-xs font-medium mb-1">STATUS</div><div id="statusAbsen" class="text-sm md:text-xl font-bold text-white">-</div></div>
       </div>
     </div>
 
-    <!-- Action Buttons -->
-    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mt-8 relative z-10">
-      <button id="btnMasuk" onclick="absenMasuk()" class="bg-white text-blue-700 hover:bg-blue-50 py-3.5 rounded-xl font-bold text-sm md:text-base shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">✅ Absen Masuk</button>
-      <button id="btnIstirahat" onclick="openModalIstirahat()" class="bg-yellow-400 text-yellow-900 hover:bg-yellow-300 py-3.5 rounded-xl font-bold text-sm md:text-base shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 hidden items-center justify-center gap-2">☕ Istirahat</button>
-      <button id="btnSelesaiIstirahat" onclick="selesaiIstirahat()" class="bg-indigo-400 text-white hover:bg-indigo-300 py-3.5 rounded-xl font-bold text-sm md:text-base shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 hidden items-center justify-center gap-2">🏃‍♂️ Selesai Istirahat</button>
-      <button id="btnKeluar" onclick="absenKeluar()" class="bg-orange-500 text-white hover:bg-orange-400 py-3.5 rounded-xl font-bold text-sm md:text-base shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">🏁 Absen Keluar</button>
-      <button id="btnChangeShift" onclick="openChangeShift()" class="bg-purple-500 text-white hover:bg-purple-600 py-3.5 rounded-xl font-bold text-sm md:text-base shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 hidden md:flex items-center justify-center gap-2">🔄 Change Shift</button>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 mt-6 md:mt-10 relative z-10">
+      <button id="btnMasuk" onclick="absenMasuk()" class="bg-white text-blue-700 hover:bg-blue-50 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">✅ Absen Masuk</button>
+      <button id="btnIstirahat" onclick="openModalIstirahat()" class="bg-yellow-400 text-yellow-900 hover:bg-yellow-300 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden flex items-center justify-center gap-2">☕ Istirahat</button>
+      <button id="btnSelesaiIstirahat" onclick="selesaiIstirahat()" class="bg-indigo-400 text-white hover:bg-indigo-300 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden flex items-center justify-center gap-2">🏃‍♂️ Selesai Istirahat</button>
+      <button id="btnKeluar" onclick="absenKeluar()" class="bg-orange-500 text-white hover:bg-orange-400 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">🏁 Absen Keluar</button>
+      <button id="btnChangeShift" onclick="openChangeShift()" class="bg-purple-500 text-white hover:bg-purple-600 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden md:flex items-center justify-center gap-2">🔄 Change Shift</button>
     </div>
 
-    <div class="grid grid-cols-2 gap-3 mt-3 relative z-10">
-      <button onclick="openModalOffDay()" class="bg-purple-500/90 text-white hover:bg-purple-500 py-3.5 rounded-xl font-bold text-sm md:text-base shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">🏖️ OFF DAY</button>
-      <button onclick="openModalIzin()" class="bg-orange-500/90 text-white hover:bg-orange-500 py-3.5 rounded-xl font-bold text-sm md:text-base shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">📝 IZIN</button>
+    <div class="grid grid-cols-2 gap-3 md:gap-4 mt-3 md:mt-4 relative z-10">
+      <button onclick="openModalOffDay()" class="bg-purple-500 text-white hover:bg-purple-600 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">🏖️ OFF DAY</button>
+      <button onclick="openModalIzin()" class="bg-orange-500 text-white hover:bg-orange-600 py-3 md:py-4 rounded-xl font-bold text-sm md:text-lg shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">📝 IZIN</button>
     </div>
   </div>
 
-  <!-- STATS GRID - MODERN -->
-  <div class="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4 mb-6 animate-fade-in">
-    <div class="bg-card rounded-2xl shadow-sm border border-color p-4 md:p-5 text-center transition-all hover:shadow-md hover:-translate-y-0.5">
-      <div class="text-muted text-[10px] md:text-xs font-bold uppercase tracking-wider mb-1">Total</div>
-      <div id="statTotal" class="text-2xl md:text-3xl font-extrabold text-main">0</div>
-    </div>
-    <div class="bg-gradient-to-br from-yellow-50 to-amber-50 dark:from-yellow-900/20 dark:to-amber-900/20 rounded-2xl shadow-sm border border-yellow-200 dark:border-yellow-800 p-4 md:p-5 text-center transition-all hover:shadow-md hover:-translate-y-0.5">
-      <div class="text-yellow-700 dark:text-yellow-400 text-[10px] md:text-xs font-bold uppercase tracking-wider mb-1">Antrian</div>
-      <div id="statAntrian" class="text-2xl md:text-3xl font-extrabold text-yellow-600">0</div>
-    </div>
-    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl shadow-sm border border-blue-200 dark:border-blue-800 p-4 md:p-5 text-center transition-all hover:shadow-md hover:-translate-y-0.5">
-      <div class="text-blue-700 dark:text-blue-400 text-[10px] md:text-xs font-bold uppercase tracking-wider mb-1">Proses</div>
-      <div id="statProses" class="text-2xl md:text-3xl font-extrabold text-blue-600">0</div>
-    </div>
-    <div class="bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20 rounded-2xl shadow-sm border border-orange-200 dark:border-orange-800 p-4 md:p-5 text-center transition-all hover:shadow-md hover:-translate-y-0.5">
-      <div class="text-orange-700 dark:text-orange-400 text-[10px] md:text-xs font-bold uppercase tracking-wider mb-1">Revisi</div>
-      <div id="statRevisi" class="text-2xl md:text-3xl font-extrabold text-orange-600">0</div>
-    </div>
-    <div class="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-2xl shadow-sm border border-green-200 dark:border-green-800 p-4 md:p-5 text-center transition-all hover:shadow-md hover:-translate-y-0.5">
-      <div class="text-green-700 dark:text-green-400 text-[10px] md:text-xs font-bold uppercase tracking-wider mb-1">Selesai</div>
-      <div id="statSelesai" class="text-2xl md:text-3xl font-extrabold text-green-600">0</div>
-    </div>
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4 mb-6 md:mb-8">
+    <div class="bg-card rounded-xl md:rounded-2xl shadow-sm border border-color p-3 md:p-5 text-center transition-colors"><div class="text-muted text-[10px] md:text-xs font-semibold mb-1 uppercase tracking-wider">Total</div><div id="statTotal" class="text-2xl md:text-3xl font-extrabold text-main">0</div></div>
+    <div class="bg-yellow-500/10 rounded-xl md:rounded-2xl border border-yellow-500/20 p-3 md:p-5 text-center transition-colors"><div class="text-yellow-600 text-[10px] md:text-xs font-semibold mb-1 uppercase tracking-wider">Antrian</div><div id="statAntrian" class="text-2xl md:text-3xl font-extrabold text-yellow-600">0</div></div>
+    <div class="bg-blue-500/10 rounded-xl md:rounded-2xl border border-blue-500/20 p-3 md:p-5 text-center transition-colors"><div class="text-blue-600 text-[10px] md:text-xs font-semibold mb-1 uppercase tracking-wider">Proses</div><div id="statProses" class="text-2xl md:text-3xl font-extrabold text-blue-600">0</div></div>
+    <div class="bg-orange-500/10 rounded-xl md:rounded-2xl border border-orange-500/20 p-3 md:p-5 text-center transition-colors"><div class="text-orange-600 text-[10px] md:text-xs font-semibold mb-1 uppercase tracking-wider">Revisi</div><div id="statRevisi" class="text-2xl md:text-3xl font-extrabold text-orange-600">0</div></div>
+    <div class="bg-green-500/10 rounded-xl md:rounded-2xl border border-green-500/20 p-3 md:p-5 text-center transition-colors"><div class="text-green-600 text-[10px] md:text-xs font-semibold mb-1 uppercase tracking-wider">Selesai</div><div id="statSelesai" class="text-2xl md:text-3xl font-extrabold text-green-600">0</div></div>
   </div>
 
-  <!-- JOBDESK SECTION - MODERN -->
-  <div class="bg-card rounded-3xl shadow-sm border border-color p-5 md:p-7 transition-colors animate-fade-in">
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-5 gap-4">
+  <div class="bg-card rounded-2xl md:rounded-3xl shadow-sm border border-color p-4 md:p-8 transition-colors">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 md:mb-6 gap-3 md:gap-4">
       <div class="flex items-center gap-3 flex-wrap w-full md:w-auto">
-        <h2 class="font-bold text-xl md:text-2xl text-main">📋 Jobdesk Saya</h2>
-        <button onclick="openModalJobdeskSendiri()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-semibold shadow-sm transition-all flex items-center gap-1 hover:shadow-md"><span>+</span> Tambah Jobdesk Sendiri</button>
+        <h2 class="font-bold text-lg md:text-xl text-main">📋 Jobdesk Saya</h2>
+        <button onclick="openModalJobdeskSendiri()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-semibold shadow-sm transition-all flex items-center gap-1"><span>+</span> Tambah Jobdesk Sendiri</button>
       </div>
-      <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl w-full md:w-auto">
-        <button onclick="setFilter('semua')" id="f-semua" class="filter-btn flex-1 md:flex-none px-3 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all bg-white dark:bg-slate-700 shadow-sm text-blue-600">Semua</button>
-        <button onclick="setFilter('antrian')" id="f-antrian" class="filter-btn flex-1 md:flex-none px-3 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main">Antrian</button>
-        <button onclick="setFilter('proses')" id="f-proses" class="filter-btn flex-1 md:flex-none px-3 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main">Proses</button>
-        <button onclick="setFilter('revisi')" id="f-revisi" class="filter-btn flex-1 md:flex-none px-3 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main">Revisi</button>
-        <button onclick="setFilter('selesai')" id="f-selesai" class="filter-btn flex-1 md:flex-none px-3 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main">Selesai</button>
+      <div class="flex bg-slate-500/10 p-1 rounded-xl w-full md:w-auto">
+        <button onclick="setFilter('semua')" id="f-semua" class="filter-btn flex-1 md:flex-none px-2 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all bg-card shadow-sm text-blue-500">Semua</button>
+        <button onclick="setFilter('antrian')" id="f-antrian" class="filter-btn flex-1 md:flex-none px-2 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all text-muted hover:text-main">Antrian</button>
+        <button onclick="setFilter('proses')" id="f-proses" class="filter-btn flex-1 md:flex-none px-2 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all text-muted hover:text-main">Proses</button>
+        <button onclick="setFilter('revisi')" id="f-revisi" class="filter-btn flex-1 md:flex-none px-2 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all text-muted hover:text-main">Revisi</button>
+        <button onclick="setFilter('selesai')" id="f-selesai" class="filter-btn flex-1 md:flex-none px-2 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all text-muted hover:text-main">Selesai</button>
       </div>
     </div>
 
-    <div class="bg-slate-50 dark:bg-slate-800/50 rounded-2xl p-4 md:p-5 mb-5 border border-color">
-      <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-end">
+    <div class="bg-slate-500/5 rounded-xl p-3 md:p-4 mb-4 border border-color">
+      <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-end">
         <div class="flex-1">
-          <label class="text-xs md:text-sm font-bold text-muted mb-2 block">📅 Filter Periode Jobdesk</label>
+          <label class="text-xs md:text-sm font-medium text-muted mb-1 block">📅 Filter Periode Jobdesk (berdasarkan Deadline)</label>
           <div class="flex flex-wrap gap-2">
             <button onclick="setJobdeskTanggal('today')" id="jt-today" class="jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-blue-600 text-white shadow-sm">Hari Ini</button>
-            <button onclick="setJobdeskTanggal('yesterday')" id="jt-yesterday" class="jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-white dark:bg-slate-700 text-main hover:bg-slate-100 dark:hover:bg-slate-600 shadow-sm">Kemarin</button>
-            <button onclick="setJobdeskTanggal('7days')" id="jt-7days" class="jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-white dark:bg-slate-700 text-main hover:bg-slate-100 dark:hover:bg-slate-600 shadow-sm">7 Hari</button>
-            <button onclick="setJobdeskTanggal('30days')" id="jt-30days" class="jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-white dark:bg-slate-700 text-main hover:bg-slate-100 dark:hover:bg-slate-600 shadow-sm">30 Hari</button>
-            <button onclick="setJobdeskTanggal('custom')" id="jt-custom" class="jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-white dark:bg-slate-700 text-main hover:bg-slate-100 dark:hover:bg-slate-600 shadow-sm">Custom</button>
-            <button onclick="setJobdeskTanggal('all')" id="jt-all" class="jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-white dark:bg-slate-700 text-main hover:bg-slate-100 dark:hover:bg-slate-600 shadow-sm">Semua</button>
+            <button onclick="setJobdeskTanggal('yesterday')" id="jt-yesterday" class="jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-500/10 text-main hover:bg-slate-500/20">Kemarin</button>
+            <button onclick="setJobdeskTanggal('7days')" id="jt-7days" class="jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-500/10 text-main hover:bg-slate-500/20">7 Hari</button>
+            <button onclick="setJobdeskTanggal('30days')" id="jt-30days" class="jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-500/10 text-main hover:bg-slate-500/20">30 Hari</button>
+            <button onclick="setJobdeskTanggal('custom')" id="jt-custom" class="jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-500/10 text-main hover:bg-slate-500/20">Custom</button>
+            <button onclick="setJobdeskTanggal('all')" id="jt-all" class="jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-500/10 text-main hover:bg-slate-500/20">Semua</button>
           </div>
         </div>
         <div id="customDateRangeJobdesk" class="hidden flex-col md:flex-row gap-2 flex-1">
-          <div class="flex-1"><label class="text-xs md:text-sm font-bold text-muted mb-1 block">Dari</label><input type="date" id="jobdeskTanggalDari" onchange="applyJobdeskTanggalFilter()" class="w-full bg-white dark:bg-slate-700 border border-color text-main rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"></div>
-          <div class="flex-1"><label class="text-xs md:text-sm font-bold text-muted mb-1 block">Sampai</label><input type="date" id="jobdeskTanggalSampai" onchange="applyJobdeskTanggalFilter()" class="w-full bg-white dark:bg-slate-700 border border-color text-main rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"></div>
+          <div class="flex-1"><label class="text-xs md:text-sm font-medium text-muted mb-1 block">Dari</label><input type="date" id="jobdeskTanggalDari" onchange="applyJobdeskTanggalFilter()" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm outline-none"></div>
+          <div class="flex-1"><label class="text-xs md:text-sm font-medium text-muted mb-1 block">Sampai</label><input type="date" id="jobdeskTanggalSampai" onchange="applyJobdeskTanggalFilter()" class="w-full bg-main border border-color text-main rounded-lg px-3 py-2 text-sm outline-none"></div>
         </div>
       </div>
-      <div id="jobdeskFilterInfo" class="mt-3 text-xs text-muted hidden"><span class="font-bold text-blue-500">📌 Filter Aktif:</span> <span id="jobdeskFilterText"></span><button onclick="setJobdeskTanggal('today')" class="ml-2 text-red-500 hover:text-red-700 font-bold">✕ Reset</button></div>
+      <div id="jobdeskFilterInfo" class="mt-2 text-xs text-muted" style="display:none;"><span class="font-semibold text-blue-500">📌 Filter Aktif:</span> <span id="jobdeskFilterText"></span><button onclick="setJobdeskTanggal('today')" class="ml-2 text-red-500 hover:text-red-700 font-semibold">✕ Reset</button></div>
     </div>
 
     <div id="jobdeskList" class="space-y-3 md:space-y-4"></div>
@@ -248,7 +402,7 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
     <div class="flex-1 flex flex-col overflow-hidden">
       <div class="chat-tabs"><button onclick="switchChatTab('contacts')" id="tabContacts" class="chat-tab active">Kontak</button><button onclick="switchChatTab('chat')" id="tabChat" class="chat-tab">Chat</button></div>
       <div id="contactsTab" class="flex-1 overflow-y-auto p-4">
-        <div class="mb-4"><input type="text" id="searchContacts" placeholder="🔍 Cari kontak..." class="w-full bg-slate-100 text-slate-900 rounded-lg px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"></div>
+        <div class="mb-4"><input type="text" id="searchContacts" placeholder="🔍 Cari kontak..." class="w-full bg-slate-100 text-slate-900 rounded-lg px-4 py-2 text-sm outline-none"></div>
         <div id="contactsList" class="space-y-2"><div class="text-center text-slate-500 py-8">Memuat kontak...</div></div>
       </div>
       <div id="chatTab" class="flex-1 flex flex-col" style="display:none;">
@@ -278,12 +432,12 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
     </div>
     <div class="overflow-y-auto flex-1 p-5 md:p-6">
       <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-3">
-        <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl w-full md:w-auto">
-          <button onclick="setFilterPD('semua')" id="fpd-semua" class="filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all bg-white dark:bg-slate-700 shadow-sm text-blue-600">Semua</button>
-          <button onclick="setFilterPD('wait')" id="fpd-wait" class="filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main">Menunggu</button>
-          <button onclick="setFilterPD('done')" id="fpd-done" class="filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main">Selesai</button>
-          <button onclick="setFilterPD('sent')" id="fpd-sent" class="filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main">Saya Kirim</button>
-          <button onclick="setFilterPD('received')" id="fpd-received" class="filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main">Saya Terima</button>
+        <div class="flex bg-slate-500/10 p-1 rounded-xl w-full md:w-auto">
+          <button onclick="setFilterPD('semua')" id="fpd-semua" class="filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all bg-card shadow-sm text-blue-500">Semua</button>
+          <button onclick="setFilterPD('wait')" id="fpd-wait" class="filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all text-muted hover:text-main">Menunggu</button>
+          <button onclick="setFilterPD('done')" id="fpd-done" class="filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all text-muted hover:text-main">Selesai</button>
+          <button onclick="setFilterPD('sent')" id="fpd-sent" class="filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all text-muted hover:text-main">Saya Kirim</button>
+          <button onclick="setFilterPD('received')" id="fpd-received" class="filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all text-muted hover:text-main">Saya Terima</button>
         </div>
         <button onclick="openModalPD()" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-semibold shadow-sm transition-all flex items-center gap-1"><span>+</span> Kirim Request PD</button>
       </div>
@@ -301,19 +455,28 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
         <button onclick="closeModalPD()" class="text-main text-2xl hover:text-red-500">✕</button>
       </div>
       <div class="space-y-4">
-        <div><label class="text-sm font-semibold text-muted mb-1 block">Kirim Ke (Admin) <span class="text-red-500">*</span></label><select id="inPDAdmin" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"><option value="admin" data-nama="Admin">Admin</option></select></div>
-        <div><label class="text-sm font-semibold text-muted mb-1 block">Pilih Registrar <span class="text-red-500">*</span></label><select id="inPDProvider" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm">
+        <div><label class="text-sm font-medium text-muted mb-1 block">Kirim Ke (Admin) <span class="text-red-500">*</span></label><select id="inPDAdmin" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"><option value="admin" data-nama="Admin">Admin</option></select></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Pilih Registrar <span class="text-red-500">*</span></label><select id="inPDProvider" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm">
           <option value="">-- Pilih Registrar --</option>
-          <optgroup label="GODADDY"><option value="GODADDY-1">GODADDY-1</option><option value="GODADDY-2">GODADDY-2</option><option value="GODADDY-3">GODADDY-3</option><option value="GODADDY-4">GODADDY-4</option><option value="GODADDY-5">GODADDY-5</option><option value="GODADDY-6">GODADDY-6</option><option value="GODADDY-7">GODADDY-7</option><option value="GODADDY-8">GODADDY-8</option><option value="GODADDY-9">GODADDY-9</option><option value="GODADDY-10">GODADDY-10</option><option value="GODADDY-11">GODADDY-11</option><option value="GODADDY-12">GODADDY-12</option><option value="GODADDY-13">GODADDY-13</option><option value="GODADDY-14">GODADDY-14</option><option value="GODADDY-15">GODADDY-15</option></optgroup>
-          <optgroup label="LAINNYA"><option value="NAMECHEAP XINQIAN338">NAMECHEAP XINQIAN338</option><option value="DYNADOT XINQIAN338">DYNADOT XINQIAN338</option></optgroup>
+          <optgroup label="GODADDY">
+            <option value="GODADDY-1">GODADDY-1</option><option value="GODADDY-2">GODADDY-2</option><option value="GODADDY-3">GODADDY-3</option>
+            <option value="GODADDY-4">GODADDY-4</option><option value="GODADDY-5">GODADDY-5</option><option value="GODADDY-6">GODADDY-6</option>
+            <option value="GODADDY-7">GODADDY-7</option><option value="GODADDY-8">GODADDY-8</option><option value="GODADDY-9">GODADDY-9</option>
+            <option value="GODADDY-10">GODADDY-10</option><option value="GODADDY-11">GODADDY-11</option><option value="GODADDY-12">GODADDY-12</option>
+            <option value="GODADDY-13">GODADDY-13</option><option value="GODADDY-14">GODADDY-14</option><option value="GODADDY-15">GODADDY-15</option>
+          </optgroup>
+          <optgroup label="LAINNYA">
+            <option value="NAMECHEAP XINQIAN338">NAMECHEAP XINQIAN338</option>
+            <option value="DYNADOT XINQIAN338">DYNADOT XINQIAN338</option>
+          </optgroup>
         </select></div>
-        <div><label class="text-sm font-semibold text-muted mb-1 block">Domain (opsional)</label><input id="inPDDomain" placeholder="Contoh: contoh.com" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Domain (opsional)</label><input id="inPDDomain" placeholder="Contoh: contoh.com" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div><label class="text-sm font-semibold text-muted mb-1 block">Nameserver 1 <span class="text-red-500">*</span></label><input id="inPDNS1" placeholder="ns1.example.com" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
-          <div><label class="text-sm font-semibold text-muted mb-1 block">Nameserver 2 <span class="text-red-500">*</span></label><input id="inPDNS2" placeholder="ns2.example.com" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
+          <div><label class="text-sm font-medium text-muted mb-1 block">Nameserver 1 <span class="text-red-500">*</span></label><input id="inPDNS1" placeholder="ns1.example.com" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
+          <div><label class="text-sm font-medium text-muted mb-1 block">Nameserver 2 <span class="text-red-500">*</span></label><input id="inPDNS2" placeholder="ns2.example.com" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
         </div>
-        <div><label class="text-sm font-semibold text-muted mb-1 block">Catatan (opsional)</label><textarea id="inPDCatatan" rows="2" placeholder="Catatan tambahan..." class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
-        <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4">
+        <div><label class="text-sm font-medium text-muted mb-1 block">Catatan (opsional)</label><textarea id="inPDCatatan" rows="2" placeholder="Catatan tambahan..." class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
+        <div class="bg-blue-500/5 border border-blue-500/20 rounded-xl p-4">
           <label class="flex items-center gap-3 cursor-pointer">
             <input type="checkbox" id="inPDSudahSesuai" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
             <div><p class="font-semibold text-sm text-main">✅ Sudah Sesuai</p><p class="text-xs text-muted">Centang jika nameserver sudah sesuai dengan yang diminta</p></div>
@@ -321,7 +484,7 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
         </div>
       </div>
       <div class="flex justify-end gap-2 mt-6">
-        <button onclick="closeModalPD()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-main font-semibold text-sm hover:bg-slate-300 dark:hover:bg-slate-600">Batal</button>
+        <button onclick="closeModalPD()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main font-semibold text-sm">Batal</button>
         <button onclick="simpanPD()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-md text-sm">Kirim Request</button>
       </div>
     </div>
@@ -348,16 +511,16 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
         <button onclick="closeModalJobdeskSendiri()" class="text-main text-2xl hover:text-red-500">✕</button>
       </div>
       <div class="space-y-4">
-        <div><label class="text-sm font-semibold text-muted mb-1 block">Judul Pekerjaan <span class="text-red-500">*</span></label><input id="inJudulSendiri" placeholder="Contoh: Update Artikel PBN" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
-        <div><label class="text-sm font-semibold text-muted mb-1 block">Detail Pekerjaan <span class="text-red-500">*</span></label><textarea id="inDeskripsiSendiri" rows="5" placeholder="Jelaskan detail pekerjaan yang akan dilakukan..." class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Judul Pekerjaan <span class="text-red-500">*</span></label><input id="inJudulSendiri" placeholder="Contoh: Update Artikel PBN" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Detail Pekerjaan <span class="text-red-500">*</span></label><textarea id="inDeskripsiSendiri" rows="5" placeholder="Jelaskan detail pekerjaan yang akan dilakukan..." class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
         <div class="grid grid-cols-2 gap-4">
-          <div><label class="text-sm font-semibold text-muted mb-1 block">Deadline</label><input id="inDeadlineSendiri" type="date" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
-          <div><label class="text-sm font-semibold text-muted mb-1 block">Prioritas</label><select id="inPrioritasSendiri" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"><option value="normal">Normal</option><option value="urgent">🔥 URGENT</option></select></div>
+          <div><label class="text-sm font-medium text-muted mb-1 block">Deadline</label><input id="inDeadlineSendiri" type="date" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
+          <div><label class="text-sm font-medium text-muted mb-1 block">Prioritas</label><select id="inPrioritasSendiri" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"><option value="normal">Normal</option><option value="urgent">🔥 URGENT</option></select></div>
         </div>
-        <div><label class="text-sm font-semibold text-muted mb-1 block">Alasan/Keterangan <span class="text-red-500">*</span></label><textarea id="inAlasanSendiri" rows="3" placeholder="Kenapa kamu butuh jobdesk ini? Jelaskan alasannya..." class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Alasan/Keterangan <span class="text-red-500">*</span></label><textarea id="inAlasanSendiri" rows="3" placeholder="Kenapa kamu butuh jobdesk ini? Jelaskan alasannya..." class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
       </div>
       <div class="flex justify-end gap-2 mt-6">
-        <button onclick="closeModalJobdeskSendiri()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-main font-semibold text-sm hover:bg-slate-300 dark:hover:bg-slate-600">Batal</button>
+        <button onclick="closeModalJobdeskSendiri()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main font-semibold text-sm">Batal</button>
         <button onclick="simpanJobdeskSendiri()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold shadow-md text-sm">Kirim ke Admin</button>
       </div>
     </div>
@@ -373,16 +536,16 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
         <button onclick="closeModalEditJobdesk()" class="text-main text-2xl hover:text-red-500">✕</button>
       </div>
       <div class="space-y-4">
-        <div><label class="text-sm font-semibold text-muted mb-1 block">Judul Pekerjaan <span class="text-red-500">*</span></label><input id="inEditJudul" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
-        <div><label class="text-sm font-semibold text-muted mb-1 block">Detail Pekerjaan <span class="text-red-500">*</span></label><textarea id="inEditDeskripsi" rows="5" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Judul Pekerjaan <span class="text-red-500">*</span></label><input id="inEditJudul" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Detail Pekerjaan <span class="text-red-500">*</span></label><textarea id="inEditDeskripsi" rows="5" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
         <div class="grid grid-cols-2 gap-4">
-          <div><label class="text-sm font-semibold text-muted mb-1 block">Deadline</label><input id="inEditDeadline" type="date" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
-          <div><label class="text-sm font-semibold text-muted mb-1 block">Prioritas</label><select id="inEditPrioritas" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"><option value="normal">Normal</option><option value="urgent">🔥 URGENT</option></select></div>
+          <div><label class="text-sm font-medium text-muted mb-1 block">Deadline</label><input id="inEditDeadline" type="date" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"></div>
+          <div><label class="text-sm font-medium text-muted mb-1 block">Prioritas</label><select id="inEditPrioritas" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none text-sm"><option value="normal">Normal</option><option value="urgent">🔥 URGENT</option></select></div>
         </div>
-        <div><label class="text-sm font-semibold text-muted mb-1 block">Alasan Edit <span class="text-red-500">*</span></label><textarea id="inEditAlasan" rows="3" placeholder="Kenapa jobdesk ini perlu diedit?" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Alasan Edit <span class="text-red-500">*</span></label><textarea id="inEditAlasan" rows="3" placeholder="Kenapa jobdesk ini perlu diedit?" class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
       </div>
       <div class="flex justify-end gap-2 mt-6">
-        <button onclick="closeModalEditJobdesk()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-main font-semibold text-sm hover:bg-slate-300 dark:hover:bg-slate-600">Batal</button>
+        <button onclick="closeModalEditJobdesk()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main font-semibold text-sm">Batal</button>
         <button onclick="simpanEditJobdesk()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md text-sm">Simpan Perubahan</button>
       </div>
     </div>
@@ -393,11 +556,21 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
 <div id="modalSelesaiChoice" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-[60] p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[450px]">
     <div class="p-6 md:p-8">
-      <div class="text-center mb-6"><div class="text-5xl mb-3">🎯</div><h3 class="font-bold text-xl md:text-2xl text-main">Status Pekerjaan</h3><p class="text-xs text-muted mt-1">Apakah jobdesk ini sudah selesai sepenuhnya?</p></div>
+      <div class="text-center mb-6">
+        <div class="text-5xl mb-3">🎯</div>
+        <h3 class="font-bold text-xl md:text-2xl text-main">Status Pekerjaan</h3>
+        <p class="text-xs text-muted mt-1">Apakah jobdesk ini sudah selesai sepenuhnya?</p>
+      </div>
       <div class="space-y-3">
-        <button onclick="pilihSelesaiSemua()" class="w-full bg-green-500 hover:bg-green-600 text-white py-4 rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2"><span class="text-2xl">✅</span><div class="text-left"><div class="font-bold">Selesai Semua</div><div class="text-xs opacity-90">Tugas 100% selesai</div></div></button>
-        <button onclick="pilihSelesaiSebagian()" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2"><span class="text-2xl">⏳</span><div class="text-left"><div class="font-bold">Selesai Sebagian</div><div class="text-xs opacity-90">Masih ada sisa pekerjaan</div></div></button>
-        <button onclick="closeModalSelesaiChoice()" class="w-full bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-main py-3 rounded-xl font-semibold transition-all">Batal</button>
+        <button onclick="pilihSelesaiSemua()" class="w-full bg-green-500 hover:bg-green-600 text-white py-4 rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2">
+          <span class="text-2xl">✅</span>
+          <div class="text-left"><div class="font-bold">Selesai Semua</div><div class="text-xs opacity-90">Tugas 100% selesai</div></div>
+        </button>
+        <button onclick="pilihSelesaiSebagian()" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-4 rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2">
+          <span class="text-2xl">⏳</span>
+          <div class="text-left"><div class="font-bold">Selesai Sebagian</div><div class="text-xs opacity-90">Masih ada sisa pekerjaan</div></div>
+        </button>
+        <button onclick="closeModalSelesaiChoice()" class="w-full bg-slate-500/20 hover:bg-slate-500/30 text-main py-3 rounded-xl font-semibold transition-all">Batal</button>
       </div>
     </div>
   </div>
@@ -407,13 +580,17 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
 <div id="modalKeteranganSebagian" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4" style="z-index: 9999 !important;">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto" style="position: relative; z-index: 10000;">
     <div class="p-6 md:p-8">
-      <div class="mb-6"><div class="text-4xl mb-2">📝</div><h3 class="font-bold text-xl md:text-2xl text-main">Keterangan Sisa Pekerjaan</h3><p class="text-xs text-muted mt-1">Jobdesk akan otomatis dijadwalkan ulang untuk besok</p></div>
+      <div class="mb-6">
+        <div class="text-4xl mb-2">📝</div>
+        <h3 class="font-bold text-xl md:text-2xl text-main">Keterangan Sisa Pekerjaan</h3>
+        <p class="text-xs text-muted mt-1">Jobdesk akan otomatis dijadwalkan ulang untuk besok</p>
+      </div>
       <div class="space-y-4">
-        <div><label class="text-sm font-semibold text-muted mb-1 block">Apa yang sudah selesai? <span class="text-red-500">*</span></label><textarea id="inSudahSelesai" rows="3" placeholder="Contoh: Sudah selesai 5 dari 10 domain..." class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
-        <div><label class="text-sm font-semibold text-muted mb-1 block">Apa yang masih tersisa? <span class="text-red-500">*</span></label><textarea id="inSisaPekerjaan" rows="3" placeholder="Contoh: Masih 5 domain lagi yang belum dikerjakan..." class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Apa yang sudah selesai? <span class="text-red-500">*</span></label><textarea id="inSudahSelesai" rows="3" placeholder="Contoh: Sudah selesai 5 dari 10 domain..." class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
+        <div><label class="text-sm font-medium text-muted mb-1 block">Apa yang masih tersisa? <span class="text-red-500">*</span></label><textarea id="inSisaPekerjaan" rows="3" placeholder="Contoh: Masih 5 domain lagi yang belum dikerjakan..." class="w-full bg-main border border-color text-main rounded-xl px-4 py-2.5 outline-none resize-none text-sm"></textarea></div>
       </div>
       <div class="flex justify-end gap-2 mt-6">
-        <button type="button" onclick="closeModalKeteranganSebagian()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-main font-semibold text-sm cursor-pointer hover:bg-slate-300 dark:hover:bg-slate-600" style="pointer-events: auto;">Batal</button>
+        <button type="button" onclick="closeModalKeteranganSebagian()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main font-semibold text-sm cursor-pointer" style="pointer-events: auto;">Batal</button>
         <button type="button" id="btnSimpanSebagian" onclick="konfirmasiSelesaiSebagian(event)" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-md text-sm cursor-pointer" style="pointer-events: auto; position: relative; z-index: 10001;">Simpan & Jadwalkan Ulang</button>
       </div>
     </div>
@@ -436,11 +613,11 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
 <!-- MODAL ISTIRAHAT -->
 <div id="modalIstirahat" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl p-6 md:p-8 w-full max-w-[400px]">
-    <h3 class="font-bold text-xl md:text-2xl text-main mb-2">☕ Istirahat Sebentar</h3>
+    <h3 class="font-bold text-xl md:text-2xl text-main mb-2">Istirahat Sebentar</h3>
     <p class="text-muted mb-4 md:mb-6 text-xs md:text-sm">Mau istirahat ngapain? (Makan, Sholat, Toilet, dll)</p>
     <input id="inAlasan" placeholder="Ketik alasan di sini..." class="w-full bg-main border border-color text-main rounded-xl px-4 py-3 mb-4 md:mb-6 focus:ring-2 focus:ring-yellow-400 outline-none transition-all text-sm">
     <div class="flex justify-end gap-2 md:gap-3">
-      <button onclick="closeModalIstirahat()" class="flex-1 md:flex-none px-4 md:px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-main font-semibold transition-all text-sm">Batal</button>
+      <button onclick="closeModalIstirahat()" class="flex-1 md:flex-none px-4 md:px-5 py-2.5 rounded-xl bg-slate-500/10 hover:bg-slate-500/20 text-main font-semibold transition-all text-sm">Batal</button>
       <button onclick="prosesIstirahat()" class="flex-1 md:flex-none px-4 md:px-5 py-2.5 rounded-xl bg-yellow-500 hover:bg-yellow-600 text-white font-semibold shadow-md shadow-yellow-500/30 transition-all text-sm">Mulai Istirahat</button>
     </div>
   </div>
@@ -451,7 +628,7 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
     <h3 class="font-bold text-xl md:text-2xl text-main mb-2">🏖️ Off Day</h3>
     <p class="text-muted mb-4 md:mb-6 text-xs md:text-sm">Konfirmasi off day hari ini? (Tanpa keterangan)</p>
     <div class="flex justify-end gap-2 md:gap-3">
-      <button onclick="closeModalOffDay()" class="flex-1 md:flex-none px-4 md:px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-main font-semibold transition-all text-sm">Batal</button>
+      <button onclick="closeModalOffDay()" class="flex-1 md:flex-none px-4 md:px-5 py-2.5 rounded-xl bg-slate-500/10 hover:bg-slate-500/20 text-main font-semibold transition-all text-sm">Batal</button>
       <button onclick="prosesOffDay()" class="flex-1 md:flex-none px-4 md:px-5 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-600 text-white font-semibold shadow-md shadow-purple-500/30 transition-all text-sm">Konfirmasi Off Day</button>
     </div>
   </div>
@@ -463,7 +640,7 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
     <p class="text-muted mb-4 md:mb-6 text-xs md:text-sm">Alasan izin hari ini? (Wajib diisi)</p>
     <textarea id="inAlasanIzin" rows="4" placeholder="Contoh: Sakit, ada keperluan keluarga, dll..." class="w-full bg-main border border-color text-main rounded-xl px-4 py-3 mb-4 md:mb-6 focus:ring-2 focus:ring-orange-400 outline-none transition-all resize-none text-sm"></textarea>
     <div class="flex justify-end gap-2 md:gap-3">
-      <button onclick="closeModalIzin()" class="flex-1 md:flex-none px-4 md:px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-main font-semibold transition-all text-sm">Batal</button>
+      <button onclick="closeModalIzin()" class="flex-1 md:flex-none px-4 md:px-5 py-2.5 rounded-xl bg-slate-500/10 hover:bg-slate-500/20 text-main font-semibold transition-all text-sm">Batal</button>
       <button onclick="prosesIzin()" class="flex-1 md:flex-none px-4 md:px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold shadow-md shadow-orange-500/30 transition-all text-sm">Kirim Izin</button>
     </div>
   </div>
@@ -473,13 +650,20 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
 <div id="modalChangeShift" style="display:none;" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm items-center justify-center z-50 p-4">
   <div class="bg-card border border-color rounded-2xl shadow-2xl w-full max-w-[450px]">
     <div class="p-6 md:p-8">
-      <div class="text-center mb-6"><div class="text-5xl mb-3">🔄</div><h3 class="font-bold text-xl md:text-2xl text-main">Change Shift</h3><p class="text-xs text-muted mt-1">Mulai shift baru (reset absen hari ini)</p></div>
-      <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-4 mb-6">
+      <div class="text-center mb-6">
+        <div class="text-5xl mb-3">🔄</div>
+        <h3 class="font-bold text-xl md:text-2xl text-main">Change Shift</h3>
+        <p class="text-xs text-muted mt-1">Mulai shift baru (reset absen hari ini)</p>
+      </div>
+      <div class="bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-4 mb-6">
         <p class="text-sm text-yellow-700 dark:text-yellow-300">⚠️ <strong>Perhatian:</strong> Tindakan ini akan mereset absen hari ini dan membuat record baru untuk shift berikutnya.</p>
       </div>
       <div class="space-y-3">
-        <button onclick="konfirmasiChangeShift()" class="w-full bg-purple-500 hover:bg-purple-600 text-white py-4 rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2"><span class="text-2xl">🔄</span><div class="text-left"><div class="font-bold">Mulai Shift Baru</div><div class="text-xs opacity-90">Reset absen & mulai dari awal</div></div></button>
-        <button onclick="closeModalChangeShift()" class="w-full bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-main py-3 rounded-xl font-semibold transition-all">Batal</button>
+        <button onclick="konfirmasiChangeShift()" class="w-full bg-purple-500 hover:bg-purple-600 text-white py-4 rounded-xl font-bold shadow-md transition-all flex items-center justify-center gap-2">
+          <span class="text-2xl">🔄</span>
+          <div class="text-left"><div class="font-bold">Mulai Shift Baru</div><div class="text-xs opacity-90">Reset absen & mulai dari awal</div></div>
+        </button>
+        <button onclick="closeModalChangeShift()" class="w-full bg-slate-500/20 hover:bg-slate-500/30 text-main py-3 rounded-xl font-semibold transition-all">Batal</button>
       </div>
     </div>
   </div>
@@ -504,7 +688,7 @@ body.theme-dark .chat-contact-header .status { color: #94a3b8; }
         </div>
       </div>
       <div class="flex justify-end gap-2 mt-6">
-        <button onclick="closeSoundSettings()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-main font-semibold text-sm hover:bg-slate-300 dark:hover:bg-slate-600">Tutup</button>
+        <button onclick="closeSoundSettings()" class="px-5 py-2.5 rounded-xl bg-slate-500/20 text-main font-semibold text-sm">Tutup</button>
       </div>
     </div>
   </div>
@@ -523,6 +707,25 @@ document.getElementById('namaUser').textContent = session.nama;
 function getLocalDate(date) { date = date || new Date(); const y = date.getFullYear(); const m = String(date.getMonth() + 1).padStart(2, '0'); const d = String(date.getDate()).padStart(2, '0'); return y + '-' + m + '-' + d; }
 function localDateToUTCRange(localDateStr) { const start = new Date(localDateStr + 'T00:00:00+07:00').toISOString(); const end = new Date(localDateStr + 'T23:59:59+07:00').toISOString(); return { start: start, end: end }; }
 function formatTanggalIndo(dateStr) { if (!dateStr) return '-'; const date = new Date(dateStr + 'T00:00:00+07:00'); return date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }); }
+
+// FIX: Handle Invalid Date
+function formatTgl(iso) {
+  if (!iso) return '-';
+  try {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    return d.toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  } catch (e) { return iso; }
+}
+
+function formatTglSaja(dateStr) {
+  if (!dateStr) return '-';
+  try {
+    const d = new Date(dateStr + 'T00:00:00+07:00');
+    if (isNaN(d.getTime())) return dateStr;
+    return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+  } catch (e) { return dateStr; }
+}
 
 let audioCtx = null;
 function getAudioContext() { if (!audioCtx) { const AudioContext = window.AudioContext || window.webkitAudioContext; audioCtx = new AudioContext(); } if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
@@ -572,7 +775,7 @@ function openSoundSettings() {
   list.innerHTML = soundOptions.map(function(s) {
     const isSelected = s.id === selectedId;
     const disabled = silent ? 'opacity-50 pointer-events-none' : '';
-    return '<div class="flex items-center justify-between p-3 rounded-xl border ' + (isSelected ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' : 'border-color bg-main') + ' ' + disabled + ' transition-all"><div class="flex items-center gap-3 flex-1 min-w-0"><span class="text-2xl">' + s.icon + '</span><div class="flex-1 min-w-0"><p class="font-semibold text-sm text-main truncate">' + s.name + '</p><p class="text-xs text-muted truncate">' + s.desc + '</p></div></div><div class="flex items-center gap-2 ml-2"><button onclick="previewSound(\'' + s.id + '\')" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-main px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1"><span id="preview-icon-' + s.id + '">▶️</span> Preview</button><button onclick="selectSound(\'' + s.id + '\')" class="' + (isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-main') + ' px-3 py-1.5 rounded-lg text-xs font-medium transition-all">' + (isSelected ? '✓ Dipilih' : 'Pilih') + '</button></div></div>';
+    return '<div class="flex items-center justify-between p-3 rounded-xl border ' + (isSelected ? 'border-blue-500 bg-blue-500/10' : 'border-color bg-main') + ' ' + disabled + ' transition-all"><div class="flex items-center gap-3 flex-1 min-w-0"><span class="text-2xl">' + s.icon + '</span><div class="flex-1 min-w-0"><p class="font-semibold text-sm text-main truncate">' + s.name + '</p><p class="text-xs text-muted truncate">' + s.desc + '</p></div></div><div class="flex items-center gap-2 ml-2"><button onclick="previewSound(\'' + s.id + '\')" class="bg-slate-500/10 hover:bg-slate-500/20 text-main px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1"><span id="preview-icon-' + s.id + '">▶️</span> Preview</button><button onclick="selectSound(\'' + s.id + '\')" class="' + (isSelected ? 'bg-blue-600 text-white' : 'bg-slate-500/10 hover:bg-slate-500/20 text-main') + ' px-3 py-1.5 rounded-lg text-xs font-medium transition-all">' + (isSelected ? '✓ Dipilih' : 'Pilih') + '</button></div></div>';
   }).join('');
   document.getElementById('modalSoundSettings').style.display = 'flex';
 }
@@ -581,24 +784,34 @@ function previewSound(soundId) { const sound = soundOptions.find(function(s) { r
 function selectSound(soundId) { localStorage.setItem('selectedSound', soundId); const sound = soundOptions.find(function(s) { return s.id === soundId; }); if (sound) sound.play(); openSoundSettings(); }
 function toggleSilentMode() { const silent = document.getElementById('toggleSilent').checked; localStorage.setItem('soundSilent', silent); openSoundSettings(); }
 
-function gantiTema(t){document.body.className='bg-main text-main min-h-screen';if(t!=='light')document.body.classList.add('theme-'+t);localStorage.setItem('appTheme',t);}
-const savedTheme=localStorage.getItem('appTheme')||'light';document.getElementById('themeSelector').value=savedTheme;gantiTema(savedTheme);
-setInterval(function(){const now=new Date();document.getElementById('clock').textContent=now.toLocaleTimeString('id-ID');document.getElementById('tanggal').textContent=now.toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});},1000);
+function gantiTema(t) {
+  document.body.className = 'bg-main text-main min-h-screen';
+  if (t !== 'light') document.body.classList.add('theme-' + t);
+  localStorage.setItem('appTheme', t);
+}
+const savedTheme = localStorage.getItem('appTheme') || 'light';
+document.getElementById('themeSelector').value = savedTheme;
+gantiTema(savedTheme);
+setInterval(function() {
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toLocaleTimeString('id-ID');
+  document.getElementById('tanggal').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+}, 1000);
 
-async function loadStatus(){
+async function loadStatus() {
   const today = getLocalDate();
-  const {data} = await _supabase.from('absensi').select('*').eq('karyawan_id', session.id).eq('tanggal', today).single();
+  const { data } = await _supabase.from('absensi').select('*').eq('karyawan_id', session.id).eq('tanggal', today).single();
   document.getElementById('jamMasuk').textContent = data?.jam_masuk || '-';
   document.getElementById('jamKeluar').textContent = data?.jam_keluar || '-';
   let st = data?.status || 'Belum absen';
-  if(st==='istirahat') st='Istirahat ☕'; if(st==='hadir') st='Bekerja 🟢'; if(st==='pulang') st='Pulang 🏠';
+  if (st === 'istirahat') st = 'Istirahat ☕'; if (st === 'hadir') st = 'Bekerja 🟢'; if (st === 'pulang') st = 'Pulang 🏠';
   document.getElementById('statusAbsen').textContent = st;
   const btnMasuk = document.getElementById('btnMasuk'); const btnKeluar = document.getElementById('btnKeluar'); const btnIstirahat = document.getElementById('btnIstirahat'); const btnSelesai = document.getElementById('btnSelesaiIstirahat'); const btnChangeShift = document.getElementById('btnChangeShift'); const shiftInfo = document.getElementById('shiftInfo');
   if (!data || data.tanggal !== today) {
     btnMasuk.disabled = false; btnMasuk.classList.remove('opacity-50', 'cursor-not-allowed');
     btnKeluar.disabled = true; btnKeluar.classList.add('opacity-50', 'cursor-not-allowed');
     btnIstirahat.classList.add('hidden'); btnSelesai.classList.add('hidden');
-    if (shiftInfo) { shiftInfo.textContent = '🆕 Shift baru - Belum absen hari ini'; shiftInfo.style.display = 'inline-block'; }
+    if (shiftInfo) { shiftInfo.textContent = '🆕 Shift baru - Belum absen hari ini'; shiftInfo.style.display = 'block'; }
   } else {
     if (shiftInfo) shiftInfo.style.display = 'none';
     btnMasuk.disabled = !!data.jam_masuk; if (data.jam_masuk) btnMasuk.classList.add('opacity-50', 'cursor-not-allowed'); else btnMasuk.classList.remove('opacity-50', 'cursor-not-allowed');
@@ -609,21 +822,21 @@ async function loadStatus(){
   }
 }
 
-async function absenMasuk(){ const today = getLocalDate(); const now = new Date().toTimeString().split(' ')[0]; const {error} = await _supabase.from('absensi').insert([{karyawan_id:session.id, tanggal:today, jam_masuk:now, status:'hadir'}]); if(error) alert('Gagal absen: '+error.message); else { alert('✅ Absen masuk berhasil!'); loadStatus(); } }
-async function absenKeluar(){ const today = getLocalDate(); const now = new Date().toTimeString().split(' ')[0]; const {error} = await _supabase.from('absensi').update({jam_keluar:now, status:'pulang'}).eq('karyawan_id', session.id).eq('tanggal', today); if(error) alert('Gagal: '+error.message); else { alert('🏁 Absen keluar berhasil!'); loadStatus(); } }
+async function absenMasuk() { const today = getLocalDate(); const now = new Date().toTimeString().split(' ')[0]; const { error } = await _supabase.from('absensi').insert([{ karyawan_id: session.id, tanggal: today, jam_masuk: now, status: 'hadir' }]); if (error) alert('Gagal absen: ' + error.message); else { alert('✅ Absen masuk berhasil!'); loadStatus(); } }
+async function absenKeluar() { const today = getLocalDate(); const now = new Date().toTimeString().split(' ')[0]; const { error } = await _supabase.from('absensi').update({ jam_keluar: now, status: 'pulang' }).eq('karyawan_id', session.id).eq('tanggal', today); if (error) alert('Gagal: ' + error.message); else { alert('🏁 Absen keluar berhasil!'); loadStatus(); } }
 
-function openModalIstirahat(){document.getElementById('inAlasan').value='';document.getElementById('modalIstirahat').style.display='flex';}
-function closeModalIstirahat(){document.getElementById('modalIstirahat').style.display='none';}
-async function prosesIstirahat(){ const alasan=document.getElementById('inAlasan').value.trim(); if(!alasan) return alert('Isi alasan istirahatnya dulu!'); const today=getLocalDate(); const {error}=await _supabase.from('absensi').update({status:'istirahat',keterangan:alasan}).eq('karyawan_id',session.id).eq('tanggal',today); if(error) alert('Gagal: '+error.message); else { alert('☕ Selamat istirahat!'); closeModalIstirahat(); loadStatus(); } }
-async function selesaiIstirahat(){ const today=getLocalDate(); const {error}=await _supabase.from('absensi').update({status:'hadir',keterangan:null}).eq('karyawan_id',session.id).eq('tanggal',today); if(error) alert('Gagal: '+error.message); else { alert('🏃‍♂️ Selamat bekerja kembali!'); loadStatus(); } }
+function openModalIstirahat() { document.getElementById('inAlasan').value = ''; document.getElementById('modalIstirahat').style.display = 'flex'; }
+function closeModalIstirahat() { document.getElementById('modalIstirahat').style.display = 'none'; }
+async function prosesIstirahat() { const alasan = document.getElementById('inAlasan').value.trim(); if (!alasan) return alert('Isi alasan istirahatnya dulu!'); const today = getLocalDate(); const { error } = await _supabase.from('absensi').update({ status: 'istirahat', keterangan: alasan }).eq('karyawan_id', session.id).eq('tanggal', today); if (error) alert('Gagal: ' + error.message); else { alert('☕ Selamat istirahat!'); closeModalIstirahat(); loadStatus(); } }
+async function selesaiIstirahat() { const today = getLocalDate(); const { error } = await _supabase.from('absensi').update({ status: 'hadir', keterangan: null }).eq('karyawan_id', session.id).eq('tanggal', today); if (error) alert('Gagal: ' + error.message); else { alert('🏃‍♂️ Selamat bekerja kembali!'); loadStatus(); } }
 
-function openModalOffDay(){document.getElementById('modalOffDay').style.display='flex';}
-function closeModalOffDay(){document.getElementById('modalOffDay').style.display='none';}
-async function prosesOffDay(){ const today=getLocalDate(); const {error}=await _supabase.from('log_izin').insert([{karyawan_id:session.id,tanggal:today,tipe:'off_day',keterangan:null}]); if(error) alert('Gagal: '+error.message); else { alert('🏖️ Off day tercatat!'); closeModalOffDay(); } }
+function openModalOffDay() { document.getElementById('modalOffDay').style.display = 'flex'; }
+function closeModalOffDay() { document.getElementById('modalOffDay').style.display = 'none'; }
+async function prosesOffDay() { const today = getLocalDate(); const { error } = await _supabase.from('log_izin').insert([{ karyawan_id: session.id, tanggal: today, tipe: 'off_day', keterangan: null }]); if (error) alert('Gagal: ' + error.message); else { alert('🏖️ Off day tercatat!'); closeModalOffDay(); } }
 
-function openModalIzin(){document.getElementById('inAlasanIzin').value='';document.getElementById('modalIzin').style.display='flex';}
-function closeModalIzin(){document.getElementById('modalIzin').style.display='none';}
-async function prosesIzin(){ const alasan=document.getElementById('inAlasanIzin').value.trim(); if(!alasan) return alert('Keterangan izin wajib diisi!'); const today=getLocalDate(); const {error}=await _supabase.from('log_izin').insert([{karyawan_id:session.id,tanggal:today,tipe:'izin',keterangan:alasan}]); if(error) alert('Gagal: '+error.message); else { alert('📝 Izin tercatat!'); closeModalIzin(); } }
+function openModalIzin() { document.getElementById('inAlasanIzin').value = ''; document.getElementById('modalIzin').style.display = 'flex'; }
+function closeModalIzin() { document.getElementById('modalIzin').style.display = 'none'; }
+async function prosesIzin() { const alasan = document.getElementById('inAlasanIzin').value.trim(); if (!alasan) return alert('Keterangan izin wajib diisi!'); const today = getLocalDate(); const { error } = await _supabase.from('log_izin').insert([{ karyawan_id: session.id, tanggal: today, tipe: 'izin', keterangan: alasan }]); if (error) alert('Gagal: ' + error.message); else { alert('📝 Izin tercatat!'); closeModalIzin(); } }
 
 function openChangeShift() { document.getElementById('modalChangeShift').style.display = 'flex'; }
 function closeModalChangeShift() { document.getElementById('modalChangeShift').style.display = 'none'; }
@@ -654,20 +867,20 @@ function updateNotifUI() {
   const badge = document.getElementById('badgeNotif'); const list = document.getElementById('notifList');
   if (unreadCount > 0) { badge.textContent = unreadCount > 99 ? '99+' : unreadCount; badge.style.display = 'flex'; } else { badge.style.display = 'none'; }
   if (notifData.length === 0) { list.innerHTML = '<div class="p-4 text-center text-muted text-sm">Belum ada notifikasi</div>'; }
-  else { list.innerHTML = notifData.map(function(n) { const bgColor = n.type === 'urgent' ? 'bg-red-50 dark:bg-red-900/20' : n.type === 'warning' ? 'bg-yellow-50 dark:bg-yellow-900/20' : 'bg-blue-50 dark:bg-blue-900/20'; const icon = n.type === 'urgent' ? '🚨' : n.type === 'warning' ? '⚠️' : '📋'; const readClass = n.read ? 'opacity-60' : ''; return '<div class="p-4 ' + bgColor + ' ' + readClass + ' hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer" onclick="markAsRead(' + n.id + ')"><div class="flex items-start gap-3"><span class="text-xl">' + icon + '</span><div class="flex-1"><div class="flex justify-between items-start mb-1"><h4 class="font-bold text-sm text-main">' + n.title + '</h4><span class="text-[10px] text-muted">' + n.time + '</span></div><p class="text-xs text-muted">' + n.message + '</p></div>' + (n.read ? '' : '<span class="w-2 h-2 bg-blue-500 rounded-full"></span>') + '</div></div>'; }).join(''); }
+  else { list.innerHTML = notifData.map(function(n) { const bgColor = n.type === 'urgent' ? 'bg-red-500/10' : n.type === 'warning' ? 'bg-yellow-500/10' : 'bg-blue-500/10'; const icon = n.type === 'urgent' ? '🚨' : n.type === 'warning' ? '⚠️' : '📋'; const readClass = n.read ? 'opacity-60' : ''; return '<div class="p-4 ' + bgColor + ' ' + readClass + ' hover:bg-slate-500/5 transition-colors cursor-pointer" onclick="markAsRead(' + n.id + ')"><div class="flex items-start gap-3"><span class="text-xl">' + icon + '</span><div class="flex-1"><div class="flex justify-between items-start mb-1"><h4 class="font-bold text-sm text-main">' + n.title + '</h4><span class="text-[10px] text-muted">' + n.time + '</span></div><p class="text-xs text-muted">' + n.message + '</p></div>' + (n.read ? '' : '<span class="w-2 h-2 bg-blue-500 rounded-full"></span>') + '</div></div>'; }).join(''); }
 }
 function markAsRead(id) { const notif = notifData.find(function(n) { return n.id === id; }); if (notif && !notif.read) { notif.read = true; unreadCount = Math.max(0, unreadCount - 1); updateNotifUI(); } }
 function clearAllNotif() { notifData.forEach(function(n) { n.read = true; }); unreadCount = 0; updateNotifUI(); }
 function toggleNotifDropdown() { const dropdown = document.getElementById('notifDropdown'); dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none'; }
 
-let filterStatus='semua'; let currentJobdeskIdForSelesai = null; let currentJobdeskIdForEdit = null;
+let filterStatus = 'semua'; let currentJobdeskIdForSelesai = null; let currentJobdeskIdForEdit = null;
 let jobdeskTanggalMode = 'today'; let jobdeskTanggalDari = null; let jobdeskTanggalSampai = null;
 
 function setJobdeskTanggal(mode) {
   jobdeskTanggalMode = mode;
-  ['today','yesterday','7days','30days','custom','all'].forEach(function(x) { const btn = document.getElementById('jt-'+x); if (btn) btn.className = x === mode ? 'jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-blue-600 text-white shadow-sm' : 'jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-white dark:bg-slate-700 text-main hover:bg-slate-100 dark:hover:bg-slate-600 shadow-sm'; });
+  ['today', 'yesterday', '7days', '30days', 'custom', 'all'].forEach(function(x) { const btn = document.getElementById('jt-' + x); if (btn) btn.className = x === mode ? 'jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-blue-600 text-white shadow-sm' : 'jt-btn flex-1 md:flex-none px-3 py-2 rounded-lg text-xs md:text-sm font-semibold bg-slate-500/10 text-main hover:bg-slate-500/20'; });
   const customRange = document.getElementById('customDateRangeJobdesk');
-  if (mode === 'custom') { customRange.classList.remove('hidden'); customRange.classList.add('flex'); } else { customRange.classList.add('hidden'); customRange.classList.remove('flex'); }
+  if (mode === 'custom') { customRange.style.display = 'flex'; } else { customRange.style.display = 'none'; }
   const today = new Date();
   if (mode === 'today') { jobdeskTanggalDari = getLocalDate(today); jobdeskTanggalSampai = getLocalDate(today); }
   else if (mode === 'yesterday') { const yesterday = new Date(today); yesterday.setDate(yesterday.getDate() - 1); jobdeskTanggalDari = getLocalDate(yesterday); jobdeskTanggalSampai = getLocalDate(yesterday); }
@@ -680,40 +893,53 @@ function applyJobdeskTanggalFilter() { jobdeskTanggalDari = document.getElementB
 function updateJobdeskFilterInfo() {
   const infoEl = document.getElementById('jobdeskFilterInfo'); const infoText = document.getElementById('jobdeskFilterText');
   const hasFilter = jobdeskTanggalMode !== 'all' || filterStatus !== 'semua';
-  if (!hasFilter) { infoEl.classList.add('hidden'); infoEl.classList.remove('block'); return; } infoEl.classList.remove('hidden'); infoEl.classList.add('block');
+  if (!hasFilter) { infoEl.style.display = 'none'; return; } infoEl.style.display = 'block';
   let text = ''; const modeLabels = { 'today': 'Hari Ini', 'yesterday': 'Kemarin', '7days': '7 Hari', '30days': '30 Hari', 'custom': 'Custom (' + (jobdeskTanggalDari || '?') + ' - ' + (jobdeskTanggalSampai || '?') + ')', 'all': 'Semua' };
   if (jobdeskTanggalMode !== 'all') text += '📅 ' + modeLabels[jobdeskTanggalMode];
   if (filterStatus !== 'semua') { if (text) text += ' • '; text += '📋 ' + filterStatus.charAt(0).toUpperCase() + filterStatus.slice(1); }
   infoText.textContent = text;
 }
 
-function badge(status){return {antrian:'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 border-yellow-200 dark:border-yellow-800',proses:'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800',revisi:'bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 border-orange-200 dark:border-orange-800',selesai:'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800',menunggu_acc:'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-800'}[status]||'bg-slate-100 dark:bg-slate-800 text-muted border-slate-200 dark:border-slate-700';}
-function formatTgl(iso){if(!iso)return'-';return new Date(iso).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
-function formatTglSaja(dateStr){if(!dateStr)return'-';return new Date(dateStr+'T00:00:00+07:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});}
+function badge(status) { return { antrian: 'bg-yellow-500/20 text-yellow-500 border-yellow-500/30', proses: 'bg-blue-500/20 text-blue-500 border-blue-500/30', revisi: 'bg-orange-500/20 text-orange-500 border-orange-500/30', selesai: 'bg-green-500/20 text-green-500 border-green-500/30', menunggu_acc: 'bg-purple-500/20 text-purple-500 border-purple-500/30' }[status] || 'bg-slate-500/20 text-muted border-slate-500/30'; }
 
-async function loadJobdesk(){
-  let query = _supabase.from('jobdesk').select('*').eq('karyawan_id', session.id).order('created_at', { ascending: false });
-  if (jobdeskTanggalDari && jobdeskTanggalSampai) { const { start: dariUTC } = localDateToUTCRange(jobdeskTanggalDari); const { end: sampaiUTC } = localDateToUTCRange(jobdeskTanggalSampai); query = query.gte('created_at', dariUTC).lte('created_at', sampaiUTC); }
-  const { data, error } = await query; if (error) { console.error(error); return; }
-  const filtered = filterStatus === 'semua' ? data : (data || []).filter(function(j) { return j.status === filterStatus; });
+async function loadJobdesk() {
+  // FIX: Ambil SEMUA jobdesk, filter berdasarkan deadline (bukan created_at)
+  const { data, error } = await _supabase.from('jobdesk').select('*').eq('karyawan_id', session.id).order('created_at', { ascending: false });
+  if (error) { console.error(error); return; }
+  
+  let filtered = data || [];
+  
+  // FIX: Filter berdasarkan DEADLINE
+  if (jobdeskTanggalDari && jobdeskTanggalSampai) {
+    filtered = filtered.filter(function(j) {
+      if (!j.deadline) return true; // Jobdesk tanpa deadline = selalu aktif
+      return j.deadline >= jobdeskTanggalDari && j.deadline <= jobdeskTanggalSampai;
+    });
+  }
+  
+  // Filter status
+  if (filterStatus !== 'semua') {
+    filtered = filtered.filter(function(j) { return j.status === filterStatus; });
+  }
+  
   const el = document.getElementById('jobdeskList');
-  if (!filtered || filtered.length === 0) { el.innerHTML = '<div class="text-center py-12 md:py-16 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border-2 border-dashed border-color"><p class="text-muted text-sm md:text-base font-medium">Belum ada jobdesk ' + (filterStatus !== 'semua' ? 'di status ini' : 'di periode ini') + '.</p></div>'; return; }
+  if (!filtered || filtered.length === 0) { el.innerHTML = '<div class="text-center py-8 md:py-12 bg-slate-500/5 rounded-xl md:rounded-2xl border border-dashed border-color"><p class="text-muted text-xs md:text-sm font-medium">Belum ada jobdesk ' + (filterStatus !== 'semua' ? 'di status ini' : 'di periode ini') + '.</p></div>'; return; }
   el.innerHTML = filtered.map(function(j) {
-    const ub = j.prioritas === 'urgent' ? '<span class="bg-red-500 text-white shadow-[0_0_10px_rgba(239,68,68,0.5)] animate-pulse px-2 md:px-3 py-1 rounded-full text-[10px] md:text-xs font-bold flex items-center gap-1">🔥 URGENT</span>' : '';
-    const selfAssignedBadge = j.is_self_assigned ? '<span class="bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 border border-purple-200 dark:border-purple-800 px-2 py-0.5 rounded-full text-[10px] font-bold">📝 BUAT SENDIRI</span>' : '';
-    const waitingAccBadge = (j.is_self_assigned && !j.approved_by_admin) ? '<span class="bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-800 px-2 py-0.5 rounded-full text-[10px] font-bold">⏳ MENUNGGU ACC</span>' : '';
-    const approvedBadge = j.approved_by_admin && j.approved_by_admin !== 'DITOLAK' ? '<span class="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800 px-2 py-0.5 rounded-full text-[10px] font-bold">✅ DIACC ' + j.approved_by_admin + '</span>' : '';
-    const rejectedBadge = j.approved_by_admin === 'DITOLAK' ? '<span class="bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800 px-2 py-0.5 rounded-full text-[10px] font-bold">❌ DITOLAK</span>' : '';
-    const createdByAdmin = j.created_by_admin ? '<div class="text-[10px] text-muted mt-2">Dibuat oleh: <span class="font-semibold text-blue-500">' + j.created_by_admin + '</span></div>' : '';
-    const rescheduledInfo = j.rescheduled_date ? '<div class="text-[10px] md:text-xs text-orange-500 mt-2 flex items-center gap-1 bg-orange-50 dark:bg-orange-900/20 px-2 py-1 rounded-lg inline-flex"><span>📅</span> Dijadwalkan ulang: ' + formatTglSaja(j.rescheduled_date) + '</div>' : '';
-    const remainingInfo = j.remaining_work ? '<div class="text-[10px] md:text-xs text-orange-600 dark:text-orange-400 mt-2 bg-orange-50 dark:bg-orange-900/20 px-3 py-2 rounded-lg border border-orange-200 dark:border-orange-800"><span class="font-bold">Sisa Pekerjaan:</span> ' + j.remaining_work + '</div>' : '';
+    const ub = j.prioritas === 'urgent' ? '<span class="bg-red-500 text-white shadow-[0_0_10px_rgba(239,68,68,0.5)] animate-pulse px-2 md:px-3 py-1 rounded-full text-[10px] md:text-xs font-bold border-none flex items-center gap-1">🔥 URGENT</span>' : '';
+    const selfAssignedBadge = j.is_self_assigned ? '<span class="bg-purple-500/20 text-purple-500 border border-purple-500/30 px-2 py-0.5 rounded text-[10px] font-bold">📝 BUAT SENDIRI</span>' : '';
+    const waitingAccBadge = (j.is_self_assigned && !j.approved_by_admin) ? '<span class="bg-yellow-500/20 text-yellow-600 border border-yellow-500/30 px-2 py-0.5 rounded text-[10px] font-bold">⏳ MENUNGGU ACC</span>' : '';
+    const approvedBadge = j.approved_by_admin && j.approved_by_admin !== 'DITOLAK' ? '<span class="bg-green-500/20 text-green-600 border border-green-500/30 px-2 py-0.5 rounded text-[10px] font-bold">✅ DIACC ' + j.approved_by_admin + '</span>' : '';
+    const rejectedBadge = j.approved_by_admin === 'DITOLAK' ? '<span class="bg-red-500/20 text-red-600 border border-red-500/30 px-2 py-0.5 rounded text-[10px] font-bold">❌ DITOLAK</span>' : '';
+    const createdByAdmin = j.created_by_admin ? '<span class="text-[10px] text-muted">Dibuat oleh: <span class="font-semibold text-blue-500">' + j.created_by_admin + '</span></span>' : '';
+    const rescheduledInfo = j.rescheduled_date ? '<div class="text-[10px] md:text-xs text-orange-500 mt-2 flex items-center gap-1"><span>📅</span> Dijadwalkan ulang: ' + formatTglSaja(j.rescheduled_date) + '</div>' : '';
+    const remainingInfo = j.remaining_work ? '<div class="text-[10px] md:text-xs text-orange-500 mt-1"><span class="font-semibold">Sisa:</span> ' + j.remaining_work + '</div>' : '';
     let tombolAksi = '';
-    if (j.status === 'menunggu_acc') { tombolAksi = '<div class="bg-purple-50 dark:bg-purple-900/20 px-4 py-2.5 rounded-xl border border-purple-200 dark:border-purple-800 text-xs md:text-sm text-purple-600 dark:text-purple-400 font-semibold text-center">⏳ Menunggu ACC Admin</div>'; }
-    else if (j.status === 'antrian') { tombolAksi = '<button onclick="mulaiKerjakan(' + j.id + ')" class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs md:text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-2 hover:shadow-md">▶ Mulai Kerjakan</button>'; }
-    else if (j.status === 'proses') { tombolAksi = '<div class="flex flex-col gap-2 w-full"><button onclick="openSelesaiChoice(' + j.id + ')" class="w-full bg-green-500 hover:bg-green-600 text-white px-4 py-2.5 rounded-xl text-xs md:text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-2 hover:shadow-md">✓ Tandai Selesai</button><button onclick="openEditJobdesk(' + j.id + ')" class="w-full bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/40 text-blue-600 dark:text-blue-400 px-4 py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all flex items-center justify-center gap-2 border border-blue-200 dark:border-blue-800">✏️ Edit</button></div>'; }
-    else if (j.status === 'revisi') { tombolAksi = '<div class="flex flex-col gap-2 w-full"><button onclick="mulaiKerjakan(' + j.id + ')" class="w-full bg-orange-500 hover:bg-orange-600 text-white px-4 py-2.5 rounded-xl text-xs md:text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-2 hover:shadow-md">🔄 Kerjakan Revisi</button><button onclick="openEditJobdesk(' + j.id + ')" class="w-full bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/40 text-blue-600 dark:text-blue-400 px-4 py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all flex items-center justify-center gap-2 border border-blue-200 dark:border-blue-800">✏️ Edit</button></div>'; }
-    else if (j.status === 'selesai') { tombolAksi = '<div class="bg-green-50 dark:bg-green-900/20 px-4 py-2.5 rounded-xl border border-green-200 dark:border-green-800 text-xs md:text-sm text-green-600 dark:text-green-400 font-semibold text-center">✅ Selesai</div>'; }
-    return '<div class="bg-card border border-color rounded-2xl p-4 md:p-5 hover:shadow-lg transition-all animate-fade-in ' + (j.status==='selesai'?'opacity-75':'') + ' ' + (j.prioritas==='urgent'&&j.status!=='selesai'?'border-red-300 dark:border-red-800 shadow-md':'') + '"><div class="flex flex-col gap-3"><div class="flex-1 w-full"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2.5 py-1 rounded-full text-[10px] md:text-xs font-bold border ' + badge(j.status) + '">' + j.status.toUpperCase().replace('_',' ') + '</span>' + selfAssignedBadge + ' ' + waitingAccBadge + ' ' + approvedBadge + ' ' + rejectedBadge + ' ' + ub + (j.deadline?'<span class="text-[10px] md:text-xs font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 px-2.5 py-1 rounded-full border border-red-200 dark:border-red-800">⏰ Deadline: ' + j.deadline + '</span>':'') + '</div><h3 class="font-bold text-main text-base md:text-lg mb-1 ' + (j.status==='selesai'?'line-through decoration-2 decoration-slate-400':'') + '">' + j.judul + '</h3>' + createdByAdmin + '<div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-color text-xs md:text-sm text-main whitespace-pre-wrap leading-relaxed mt-2">' + (j.deskripsi||'Tidak ada deskripsi') + '</div>' + remainingInfo + rescheduledInfo + (j.tanggal_mulai&&j.status!=='antrian'&&j.status!=='menunggu_acc'?'<div class="text-[10px] md:text-xs text-muted mt-2 flex items-center gap-2"><span>⏱️</span> Mulai: ' + formatTgl(j.tanggal_mulai) + '</div>':'') + '<div class="flex gap-2 mt-3"><button onclick="openHistoryJobdesk(' + j.id + ')" class="text-xs text-blue-500 hover:text-blue-700 font-semibold flex items-center gap-1">📜 Lihat History</button></div></div><div class="w-full">' + tombolAksi + '</div></div></div>';
+    if (j.status === 'menunggu_acc') { tombolAksi = '<div class="bg-purple-500/10 px-3 md:px-4 py-2 rounded-lg border border-purple-500/20 text-xs md:text-sm text-purple-500 font-medium text-center">⏳ Menunggu ACC Admin</div>'; }
+    else if (j.status === 'antrian') { tombolAksi = '<button onclick="mulaiKerjakan(' + j.id + ')" class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-2">▶ Mulai Kerjakan</button>'; }
+    else if (j.status === 'proses') { tombolAksi = '<div class="flex flex-col gap-2 w-full"><button onclick="openSelesaiChoice(' + j.id + ')" class="w-full bg-green-500 hover:bg-green-600 text-white px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-2">✓ Tandai Selesai</button><button onclick="openEditJobdesk(' + j.id + ')" class="w-full bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all flex items-center justify-center gap-2">✏️ Edit</button></div>'; }
+    else if (j.status === 'revisi') { tombolAksi = '<div class="flex flex-col gap-2 w-full"><button onclick="mulaiKerjakan(' + j.id + ')" class="w-full bg-orange-500 hover:bg-orange-600 text-white px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-2">🔄 Kerjakan Revisi</button><button onclick="openEditJobdesk(' + j.id + ')" class="w-full bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 px-4 md:px-5 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all flex items-center justify-center gap-2">✏️ Edit</button></div>'; }
+    else if (j.status === 'selesai') { tombolAksi = '<div class="bg-slate-500/10 px-3 md:px-4 py-2 rounded-lg border border-color text-xs md:text-sm text-muted font-medium text-center">✅ Selesai</div>'; }
+    return '<div class="border border-color rounded-xl md:rounded-2xl p-4 md:p-6 ' + (j.status === 'selesai' ? 'bg-slate-500/5 opacity-75' : 'bg-card hover:shadow-md') + ' ' + (j.prioritas === 'urgent' && j.status !== 'selesai' ? 'border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.1)]' : '') + ' transition-all"><div class="flex flex-col gap-4"><div class="flex-1 w-full"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2 md:px-3 py-1 rounded-full text-[10px] md:text-xs font-bold border ' + badge(j.status) + '">' + j.status.toUpperCase().replace('_', ' ') + '</span>' + selfAssignedBadge + ' ' + waitingAccBadge + ' ' + approvedBadge + ' ' + rejectedBadge + ' ' + ub + (j.deadline ? '<span class="text-[10px] md:text-xs font-medium text-red-500 bg-red-500/10 px-2 md:px-3 py-1 rounded-full border border-red-500/20">⏰ Deadline: ' + j.deadline + '</span>' : '') + '</div><h3 class="font-bold text-main text-base md:text-xl mb-2 ' + (j.status === 'selesai' ? 'line-through decoration-2 decoration-slate-400' : '') + '">' + j.judul + '</h3>' + createdByAdmin + '<div class="bg-slate-500/5 rounded-lg md:rounded-xl p-3 md:p-4 border border-color text-xs md:text-sm text-main whitespace-pre-wrap leading-relaxed mt-2">' + (j.deskripsi || 'Tidak ada deskripsi') + '</div>' + remainingInfo + rescheduledInfo + (j.tanggal_mulai && j.status !== 'antrian' && j.status !== 'menunggu_acc' ? '<div class="text-[10px] md:text-xs text-muted mt-3 flex items-center gap-2"><span>⏱️</span> Mulai: ' + formatTgl(j.tanggal_mulai) + '</div>' : '') + '<div class="flex gap-2 mt-3"><button onclick="openHistoryJobdesk(' + j.id + ')" class="text-xs text-blue-500 hover:text-blue-700 font-medium flex items-center gap-1">📜 Lihat History</button></div></div><div class="w-full">' + tombolAksi + '</div></div></div>';
   }).join('');
 }
 
@@ -735,7 +961,7 @@ async function konfirmasiSelesaiSebagian(event) {
   if (!sudahSelesai) { alert('Isi bagian yang sudah selesai!'); return; } if (!sisaPekerjaan) { alert('Isi bagian yang masih tersisa!'); return; }
   btn.disabled = true; btn.textContent = '⏳ Menyimpan...'; btn.style.opacity = '0.7';
   try {
-    const besok = new Date(); besok.setHours(besok.getHours() + 7); besok.setDate(besok.getDate() + 1); const besokStr = besok.getFullYear() + '-' + String(besok.getMonth()+1).padStart(2,'0') + '-' + String(besok.getDate()).padStart(2,'0');
+    const besok = new Date(); besok.setHours(besok.getHours() + 7); besok.setDate(besok.getDate() + 1); const besokStr = besok.getFullYear() + '-' + String(besok.getMonth() + 1).padStart(2, '0') + '-' + String(besok.getDate()).padStart(2, '0');
     const { data: jobdeskLama } = await _supabase.from('jobdesk').select('*').eq('id', currentJobdeskIdForSelesai).single(); if (!jobdeskLama) throw new Error('Jobdesk tidak ditemukan');
     const { error } = await _supabase.from('jobdesk').update({ status: 'selesai', tanggal_selesai: new Date().toISOString(), remaining_work: sisaPekerjaan, rescheduled_date: besokStr }).eq('id', currentJobdeskIdForSelesai).eq('karyawan_id', session.id); if (error) throw new Error('Gagal update jobdesk: ' + error.message);
     await _supabase.rpc('log_jobdesk_history', { p_jobdesk_id: currentJobdeskIdForSelesai, p_action: 'selesai_sebagian', p_performed_by: session.nama, p_role: 'karyawan', p_old_value: JSON.stringify({ status: jobdeskLama.status }), p_new_value: JSON.stringify({ status: 'selesai', rescheduled_date: besokStr, remaining_work: sisaPekerjaan }), p_note: 'Selesai sebagian. Yang sudah: ' + sudahSelesai + '. Sisa: ' + sisaPekerjaan });
@@ -750,16 +976,34 @@ async function openEditJobdesk(id) { const { data } = await _supabase.from('jobd
 function closeModalEditJobdesk() { document.getElementById('modalEditJobdesk').style.display = 'none'; currentJobdeskIdForEdit = null; }
 async function simpanEditJobdesk() { if (!currentJobdeskIdForEdit) return; const judul = document.getElementById('inEditJudul').value.trim(); const deskripsi = document.getElementById('inEditDeskripsi').value.trim(); const deadline = document.getElementById('inEditDeadline').value; const prioritas = document.getElementById('inEditPrioritas').value; const alasan = document.getElementById('inEditAlasan').value.trim(); if (!judul) return alert('Judul wajib diisi!'); if (!deskripsi) return alert('Detail wajib diisi!'); if (!alasan) return alert('Alasan edit wajib diisi!'); const { data: jobdeskLama } = await _supabase.from('jobdesk').select('*').eq('id', currentJobdeskIdForEdit).single(); const payload = { judul: judul, deskripsi: deskripsi, deadline: deadline || null, prioritas: prioritas }; const { error } = await _supabase.from('jobdesk').update(payload).eq('id', currentJobdeskIdForEdit).eq('karyawan_id', session.id); if (error) return alert('Gagal: ' + error.message); await _supabase.rpc('log_jobdesk_history', { p_jobdesk_id: currentJobdeskIdForEdit, p_action: 'edit', p_performed_by: session.nama, p_role: 'karyawan', p_old_value: JSON.stringify({ judul: jobdeskLama.judul, deskripsi: jobdeskLama.deskripsi, deadline: jobdeskLama.deadline, prioritas: jobdeskLama.prioritas }), p_new_value: JSON.stringify(payload), p_note: alasan }); alert('✅ Jobdesk berhasil diupdate! Perubahan dicatat di history.'); closeModalEditJobdesk(); loadJobdesk(); }
 
-async function openHistoryJobdesk(id) { const { data, error } = await _supabase.from('jobdesk_history').select('*').eq('jobdesk_id', id).order('created_at', { ascending: false }); if (error) { console.error(error); return alert('Gagal load history'); } const content = document.getElementById('historyContent'); if (!data || data.length === 0) { content.innerHTML = '<div class="text-center py-8 text-muted">Belum ada riwayat perubahan</div>'; } else { const actionLabels = { 'create': '📝 Dibuat', 'edit': '✏️ Diedit', 'status_change': '🔄 Status berubah', 'self_assign': '➕ Dibuat sendiri', 'admin_approve': '✅ Di-ACC admin', 'admin_reject': '❌ Ditolak admin', 'selesai_sebagian': '⏳ Selesai sebagian', 'create_lanjutan': '📋 Lanjutan' }; content.innerHTML = data.map(function(h) { const waktu = new Date(h.created_at).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); const label = actionLabels[h.action] || h.action; const roleBadge = h.performed_by_role === 'admin' ? '<span class="bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 px-2 py-0.5 rounded-full text-[10px] font-bold">ADMIN</span>' : '<span class="bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 px-2 py-0.5 rounded-full text-[10px] font-bold">KARYAWAN</span>'; const noteHtml = h.note ? '<div class="mt-2 p-2 bg-slate-50 dark:bg-slate-800/50 rounded-lg text-xs text-muted italic">💬 "' + h.note + '"</div>' : ''; return '<div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 border border-color"><div class="flex items-start justify-between gap-2 mb-2"><div class="flex items-center gap-2"><span class="font-bold text-sm text-main">' + label + '</span>' + roleBadge + '</div><span class="text-[10px] text-muted whitespace-nowrap">' + waktu + '</span></div><p class="text-xs text-muted">Oleh: <span class="font-semibold text-main">' + h.performed_by + '</span></p>' + noteHtml + '</div>'; }).join(''); } document.getElementById('modalHistory').style.display = 'flex'; }
+// FIX: Fungsi history yang lengkap
+async function openHistoryJobdesk(id) {
+  const { data, error } = await _supabase.from('jobdesk_history').select('*').eq('jobdesk_id', id).order('created_at', { ascending: false });
+  if (error) { console.error(error); return alert('Gagal load history'); }
+  const content = document.getElementById('historyContent');
+  if (!data || data.length === 0) {
+    content.innerHTML = '<div class="text-center py-8 text-muted">Belum ada riwayat perubahan</div>';
+  } else {
+    const actionLabels = { 'create': '📝 Dibuat', 'edit': '✏️ Diedit', 'status_change': '🔄 Status berubah', 'self_assign': '➕ Dibuat sendiri', 'admin_approve': '✅ Di-ACC admin', 'admin_reject': '❌ Ditolak admin', 'selesai_sebagian': '⏳ Selesai sebagian', 'create_lanjutan': '📋 Lanjutan', 'admin_revisi': '🔄 Revisi Admin', 'admin_batal_revisi': '✅ Batal Revisi Admin' };
+    content.innerHTML = data.map(function(h) {
+      const waktu = new Date(h.created_at).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const label = actionLabels[h.action] || h.action;
+      const roleBadge = h.performed_by_role === 'admin' ? '<span class="bg-blue-500/20 text-blue-500 px-2 py-0.5 rounded text-[10px] font-bold">ADMIN</span>' : '<span class="bg-green-500/20 text-green-500 px-2 py-0.5 rounded text-[10px] font-bold">KARYAWAN</span>';
+      const noteHtml = h.note ? '<div class="mt-2 p-2 bg-slate-500/5 rounded-lg text-xs text-muted italic">💬 "' + h.note + '"</div>' : '';
+      return '<div class="bg-slate-500/5 rounded-xl p-4 border border-color"><div class="flex items-start justify-between gap-2 mb-2"><div class="flex items-center gap-2"><span class="font-bold text-sm text-main">' + label + '</span>' + roleBadge + '</div><span class="text-[10px] text-muted whitespace-nowrap">' + waktu + '</span></div><p class="text-xs text-muted">Oleh: <span class="font-semibold text-main">' + h.performed_by + '</span></p>' + noteHtml + '</div>';
+    }).join('');
+  }
+  document.getElementById('modalHistory').style.display = 'flex';
+}
 function closeModalHistory() { document.getElementById('modalHistory').style.display = 'none'; }
 
-async function loadStatistik(){const {data}=await _supabase.from('jobdesk').select('status').eq('karyawan_id',session.id);const list=data||[];document.getElementById('statTotal').textContent=list.length;document.getElementById('statAntrian').textContent=list.filter(function(j){return j.status==='antrian';}).length;document.getElementById('statProses').textContent=list.filter(function(j){return j.status==='proses';}).length;document.getElementById('statRevisi').textContent=list.filter(function(j){return j.status==='revisi';}).length;document.getElementById('statSelesai').textContent=list.filter(function(j){return j.status==='selesai';}).length;}
-function setFilter(f){filterStatus=f;['semua','antrian','proses','revisi','selesai'].forEach(function(s){const btn=document.getElementById('f-'+s);if(s===f)btn.className='filter-btn flex-1 md:flex-none px-3 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all bg-white dark:bg-slate-700 shadow-sm text-blue-600';else btn.className='filter-btn flex-1 md:flex-none px-3 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main';});updateJobdeskFilterInfo();loadJobdesk();}
+async function loadStatistik() { const { data } = await _supabase.from('jobdesk').select('status').eq('karyawan_id', session.id); const list = data || []; document.getElementById('statTotal').textContent = list.length; document.getElementById('statAntrian').textContent = list.filter(function(j) { return j.status === 'antrian'; }).length; document.getElementById('statProses').textContent = list.filter(function(j) { return j.status === 'proses'; }).length; document.getElementById('statRevisi').textContent = list.filter(function(j) { return j.status === 'revisi'; }).length; document.getElementById('statSelesai').textContent = list.filter(function(j) { return j.status === 'selesai'; }).length; }
+function setFilter(f) { filterStatus = f; ['semua', 'antrian', 'proses', 'revisi', 'selesai'].forEach(function(s) { const btn = document.getElementById('f-' + s); if (s === f) btn.className = 'filter-btn flex-1 md:flex-none px-2 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all bg-card shadow-sm text-blue-500'; else btn.className = 'filter-btn flex-1 md:flex-none px-2 md:px-4 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all text-muted hover:text-main'; }); updateJobdeskFilterInfo(); loadJobdesk(); }
 
-async function loadPengumuman(){ const {data}=await _supabase.from('pengumuman').select('*').order('created_at',{ascending:false}).limit(5); const list=data||[]; const container=document.getElementById('notifContainer'); if(list.length===0){container.innerHTML='';return;} container.innerHTML=list.map(function(p){ const styles={info:'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-300',warning:'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-300 dark:border-yellow-800 text-yellow-900 dark:text-yellow-300',urgent:'bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-800 text-red-900 dark:text-red-300 pulse-urgent'}[p.tipe]||styles.info; const icons={info:'ℹ️',warning:'⚠️',urgent:'🚨'}[p.tipe]||'📢'; const waktu=new Date(p.created_at).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}); return '<div class="animate-slide-down border-l-4 ' + styles + ' rounded-xl p-3 md:p-4 shadow-sm"><div class="flex items-start gap-2 md:gap-3"><span class="text-xl md:text-2xl">' + icons + '</span><div class="flex-1"><div class="flex items-center gap-2 mb-1"><h4 class="font-bold text-xs md:text-sm">' + p.judul + '</h4><span class="text-[10px] md:text-xs opacity-70">• ' + waktu + '</span></div><p class="text-xs md:text-sm leading-relaxed whitespace-pre-wrap">' + p.isi + '</p></div></div></div>'; }).join(''); }
+async function loadPengumuman() { const { data } = await _supabase.from('pengumuman').select('*').order('created_at', { ascending: false }).limit(5); const list = data || []; const container = document.getElementById('notifContainer'); if (list.length === 0) { container.innerHTML = ''; return; } container.innerHTML = list.map(function(p) { const styles = { info: 'bg-blue-50 border-blue-200 text-blue-900', warning: 'bg-yellow-50 border-yellow-300 text-yellow-900', urgent: 'bg-red-50 border-red-300 text-red-900 pulse-urgent' }[p.tipe] || styles.info; const icons = { info: 'ℹ️', warning: '⚠️', urgent: '🚨' }[p.tipe] || '📢'; const waktu = new Date(p.created_at).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); return '<div class="animate-slide-down border-l-4 ' + styles + ' rounded-xl p-3 md:p-4 shadow-sm"><div class="flex items-start gap-2 md:gap-3"><span class="text-xl md:text-2xl">' + icons + '</span><div class="flex-1"><div class="flex items-center gap-2 mb-1"><h4 class="font-bold text-xs md:text-sm">' + p.judul + '</h4><span class="text-[10px] md:text-xs opacity-70">• ' + waktu + '</span></div><p class="text-xs md:text-sm leading-relaxed whitespace-pre-wrap">' + p.isi + '</p></div></div></div>'; }).join(''); }
 
 // ==========================================
-// PD NAMESERVER (MODAL POPUP)
+// PD NAMESERVER
 // ==========================================
 let filterPDStatus = 'semua';
 let pdDataCache = [];
@@ -782,9 +1026,9 @@ function closeModalPDList() { document.getElementById('modalPDList').style.displ
 
 function setFilterPD(s) {
   filterPDStatus = s;
-  ['semua','wait','done','sent','received'].forEach(function(x) {
-    const btn = document.getElementById('fpd-'+x);
-    if (btn) btn.className = x === s ? 'filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all bg-white dark:bg-slate-700 shadow-sm text-blue-600' : 'filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-semibold transition-all text-muted hover:text-main';
+  ['semua', 'wait', 'done', 'sent', 'received'].forEach(function(x) {
+    const btn = document.getElementById('fpd-' + x);
+    if (btn) btn.className = x === s ? 'filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all bg-card shadow-sm text-blue-500' : 'filter-btn flex-1 md:flex-none px-3 py-1.5 rounded-lg text-xs md:text-sm font-medium transition-all text-muted hover:text-main';
   });
   renderPDList();
 }
@@ -796,20 +1040,20 @@ function renderPDList() {
   else if (filterPDStatus === 'received') filtered = filtered.filter(function(p) { return p.ke_role === 'karyawan' && p.ke_id === session.id; });
   else if (filterPDStatus === 'wait') filtered = filtered.filter(function(p) { return p.status === 'wait'; });
   else if (filterPDStatus === 'done') filtered = filtered.filter(function(p) { return p.status === 'done'; });
-  
-  if (filtered.length === 0) { container.innerHTML = '<div class="text-center py-12 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border-2 border-dashed border-color"><p class="text-muted text-sm font-medium">Belum ada request PD Nameserver.</p></div>'; return; }
-  
+
+  if (filtered.length === 0) { container.innerHTML = '<div class="text-center py-8 bg-slate-500/5 rounded-xl border border-dashed border-color"><p class="text-muted text-sm font-medium">Belum ada request PD Nameserver.</p></div>'; return; }
+
   container.innerHTML = filtered.map(function(p) {
-    const statusBadge = p.status === 'done' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800' : 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 border-yellow-200 dark:border-yellow-800';
+    const statusBadge = p.status === 'done' ? 'bg-green-500/20 text-green-500 border-green-500/30' : 'bg-yellow-500/20 text-yellow-600 border-yellow-500/30';
     const statusLabel = p.status === 'done' ? '✅ Done' : '⏳ Wait';
-    const sudahBadge = p.sudah_sesuai ? '<span class="text-green-600 dark:text-green-400 text-xs font-semibold">✅ Sesuai</span>' : '<span class="text-red-600 dark:text-red-400 text-xs font-semibold">❌ Belum</span>';
+    const sudahBadge = p.sudah_sesuai ? '<span class="text-green-500 text-xs">✅ Sesuai</span>' : '<span class="text-red-500 text-xs">❌ Belum</span>';
     const waktu = new Date(p.created_at).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
     const isReceiver = p.ke_role === 'karyawan' && p.ke_id === session.id;
     const isSender = p.dari_role === 'karyawan' && p.dari_id === session.id;
-    let actionBtns = '<button onclick="openDetailPD(' + p.id + ')" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/40 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">📋 Detail</button>';
-    if (isReceiver && p.status === 'wait') { actionBtns += '<button onclick="updatePDStatus(' + p.id + ', \'done\')" class="text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 bg-green-50 dark:bg-green-900/20 hover:bg-green-100 dark:hover:bg-green-900/40 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">✅ Done</button>'; actionBtns += '<button onclick="updatePDStatus(' + p.id + ', \'wait\')" class="text-yellow-600 dark:text-yellow-400 hover:text-yellow-700 dark:hover:text-yellow-300 bg-yellow-50 dark:bg-yellow-900/20 hover:bg-yellow-100 dark:hover:bg-yellow-900/40 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">⏳ Wait</button>'; }
-    else if (isSender) { actionBtns += '<span class="text-xs text-muted font-semibold">' + (p.status === 'done' ? '✅ Selesai' : '⏳ Menunggu') + '</span>'; }
-    return '<div class="bg-card border border-color rounded-2xl p-4 hover:shadow-lg transition-all animate-fade-in"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '<span class="text-[10px] text-muted ml-auto">' + waktu + '</span></div><h3 class="font-bold text-main text-base mb-1">Registrar: ' + p.provider + '</h3>' + (p.domain ? '<p class="text-xs text-muted mb-2">Domain: ' + p.domain + '</p>' : '') + '<div class="grid grid-cols-2 gap-2 mb-2"><div class="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-2 border border-color"><p class="text-[10px] text-muted font-semibold">NS1</p><p class="text-xs font-mono font-semibold text-main break-all">' + p.nameserver1 + '</p></div><div class="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-2 border border-color"><p class="text-[10px] text-muted font-semibold">NS2</p><p class="text-xs font-mono font-semibold text-main break-all">' + p.nameserver2 + '</p></div></div><div class="text-xs text-muted mb-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg p-2"><span class="font-semibold">📤 Dari:</span> ' + p.dari_nama + ' (' + p.dari_role + ') → <span class="font-semibold">📥 Ke:</span> ' + p.ke_nama + ' (' + p.ke_role + ') | <span class="font-semibold">🏢 Registrar:</span> ' + p.provider + '</div>' + (p.catatan ? '<div class="text-xs text-muted mb-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg p-2 border border-blue-200 dark:border-blue-800"><span class="font-semibold">📝 Catatan:</span> ' + p.catatan + '</div>' : '') + '<div class="flex gap-2 flex-wrap">' + actionBtns + '</div></div>';
+    let actionBtns = '<button onclick="openDetailPD(' + p.id + ')" class="text-blue-500 hover:text-blue-700 bg-blue-500/10 hover:bg-blue-500/20 px-3 py-1.5 rounded-lg text-xs font-medium">📋 Detail</button>';
+    if (isReceiver && p.status === 'wait') { actionBtns += '<button onclick="updatePDStatus(' + p.id + ', \'done\')" class="text-green-500 hover:text-green-700 bg-green-500/10 hover:bg-green-500/20 px-3 py-1.5 rounded-lg text-xs font-medium">✅ Done</button>'; actionBtns += '<button onclick="updatePDStatus(' + p.id + ', \'wait\')" class="text-yellow-500 hover:text-yellow-700 bg-yellow-500/10 hover:bg-yellow-500/20 px-3 py-1.5 rounded-lg text-xs font-medium">⏳ Wait</button>'; }
+    else if (isSender) { actionBtns += '<span class="text-xs text-muted">' + (p.status === 'done' ? '✅ Selesai' : '⏳ Menunggu') + '</span>'; }
+    return '<div class="border border-color rounded-xl p-4 bg-card hover:shadow-md transition-all"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '<span class="text-[10px] text-muted">' + waktu + '</span></div><h3 class="font-bold text-main text-base mb-1">Registrar: ' + p.provider + '</h3>' + (p.domain ? '<p class="text-xs text-muted mb-2">Domain: ' + p.domain + '</p>' : '') + '<div class="grid grid-cols-2 gap-2 mb-2"><div class="bg-slate-500/5 rounded-lg p-2"><p class="text-[10px] text-muted">NS1</p><p class="text-xs font-mono font-semibold text-main break-all">' + p.nameserver1 + '</p></div><div class="bg-slate-500/5 rounded-lg p-2"><p class="text-[10px] text-muted">NS2</p><p class="text-xs font-mono font-semibold text-main break-all">' + p.nameserver2 + '</p></div></div><div class="text-xs text-muted mb-3"><span class="font-semibold">📤 Dari:</span> ' + p.dari_nama + ' (' + p.dari_role + ') → <span class="font-semibold">📥 Ke:</span> ' + p.ke_nama + ' (' + p.ke_role + ') | <span class="font-semibold">🏢 Registrar:</span> ' + p.provider + '</div>' + (p.catatan ? '<div class="text-xs text-muted mb-3 bg-slate-500/5 rounded-lg p-2"><span class="font-semibold">📝 Catatan:</span> ' + p.catatan + '</div>' : '') + '<div class="flex gap-2 flex-wrap">' + actionBtns + '</div></div>';
   }).join('');
 }
 
@@ -869,16 +1113,16 @@ async function openDetailPD(id) {
   if (error || !data) return alert('Request tidak ditemukan');
   const { data: historyData } = await _supabase.from('pd_nameserver_history').select('*').eq('pd_id', id).order('created_at', { ascending: false });
   const waktu = new Date(data.created_at).toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-  const statusBadge = data.status === 'done' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800' : 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 border-yellow-200 dark:border-yellow-800';
+  const statusBadge = data.status === 'done' ? 'bg-green-500/20 text-green-500 border-green-500/30' : 'bg-yellow-500/20 text-yellow-600 border-yellow-500/30';
   const statusLabel = data.status === 'done' ? '✅ Done' : '⏳ Wait';
-  const sudahBadge = data.sudah_sesuai ? '<span class="text-green-600 dark:text-green-400 text-sm font-semibold">✅ Sudah Sesuai</span>' : '<span class="text-red-600 dark:text-red-400 text-sm font-semibold">❌ Belum Sesuai</span>';
+  const sudahBadge = data.sudah_sesuai ? '<span class="text-green-500 text-sm font-semibold">✅ Sudah Sesuai</span>' : '<span class="text-red-500 text-sm font-semibold">❌ Belum Sesuai</span>';
   const historyHtml = (historyData || []).map(function(h) {
     const hWaktu = new Date(h.created_at).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-    const roleBadge = h.performed_by_role === 'admin' ? '<span class="bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 px-1.5 py-0.5 rounded-full text-[9px] font-bold">ADMIN</span>' : '<span class="bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 px-1.5 py-0.5 rounded-full text-[9px] font-bold">KARYAWAN</span>';
+    const roleBadge = h.performed_by_role === 'admin' ? '<span class="bg-blue-500/20 text-blue-500 px-1.5 py-0.5 rounded text-[9px] font-bold">ADMIN</span>' : '<span class="bg-green-500/20 text-green-500 px-1.5 py-0.5 rounded text-[9px] font-bold">KARYAWAN</span>';
     const noteHtml = h.note ? '<div class="mt-1 text-[10px] text-muted italic">💬 ' + h.note + '</div>' : '';
     return '<div class="flex items-start gap-2 py-2 border-b border-color last:border-0"><div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><span class="font-semibold text-xs text-main">' + h.action + '</span>' + roleBadge + '</div><p class="text-[10px] text-muted mt-0.5">oleh <span class="font-medium">' + h.performed_by + '</span> • ' + hWaktu + '</p>' + noteHtml + '</div></div>';
   }).join('');
-  document.getElementById('detailPDContent').innerHTML = '<div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 border border-color"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '</div><h2 class="font-bold text-base md:text-lg text-main mb-1">Registrar: ' + data.provider + '</h2>' + (data.domain ? '<p class="text-xs text-muted">Domain: <span class="font-semibold text-main">' + data.domain + '</span></p>' : '') + '<p class="text-xs text-muted mt-1">Dibuat: ' + waktu + '</p></div><div class="grid grid-cols-2 gap-3"><div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1 font-semibold">📤 Dari</p><p class="text-sm font-bold text-main">' + data.dari_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.dari_role + '</p></div><div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1 font-semibold">📥 Ke</p><p class="text-sm font-bold text-main">' + data.ke_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.ke_role + '</p></div></div><div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-color"><h4 class="font-bold text-xs text-main mb-2">🌐 Nameserver</h4><div class="space-y-2"><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted font-semibold">NS1</p><p class="text-xs font-mono font-bold text-main break-all">' + data.nameserver1 + '</p></div><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted font-semibold">NS2</p><p class="text-xs font-mono font-bold text-main break-all">' + data.nameserver2 + '</p></div></div></div>' + (data.catatan ? '<div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-color"><h4 class="font-bold text-xs text-main mb-1">📝 Catatan</h4><p class="text-xs text-main whitespace-pre-wrap">' + data.catatan + '</p></div>' : '') + '<div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-3 border border-color"><h4 class="font-bold text-xs text-main mb-2">📜 Riwayat (' + (historyData ? historyData.length : 0) + ')</h4><div class="max-h-48 overflow-y-auto space-y-0">' + (historyData && historyData.length > 0 ? historyHtml : '<p class="text-xs text-muted text-center py-2">Belum ada riwayat</p>') + '</div></div>';
+  document.getElementById('detailPDContent').innerHTML = '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><div class="flex flex-wrap items-center gap-2 mb-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold border ' + statusBadge + '">' + statusLabel + '</span>' + sudahBadge + '</div><h2 class="font-bold text-base md:text-lg text-main mb-1">Registrar: ' + data.provider + '</h2>' + (data.domain ? '<p class="text-xs text-muted">Domain: <span class="font-semibold text-main">' + data.domain + '</span></p>' : '') + '<p class="text-xs text-muted mt-1">Dibuat: ' + waktu + '</p></div><div class="grid grid-cols-2 gap-3"><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📤 Dari</p><p class="text-sm font-semibold text-main">' + data.dari_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.dari_role + '</p></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><p class="text-[10px] text-muted mb-1">📥 Ke</p><p class="text-sm font-semibold text-main">' + data.ke_nama + '</p><p class="text-[10px] text-muted capitalize">' + data.ke_role + '</p></div></div><div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-2">🌐 Nameserver</h4><div class="space-y-2"><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS1</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver1 + '</p></div><div class="bg-card rounded-lg p-2 border border-color"><p class="text-[10px] text-muted">NS2</p><p class="text-xs font-mono font-semibold text-main break-all">' + data.nameserver2 + '</p></div></div></div>' + (data.catatan ? '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-1">📝 Catatan</h4><p class="text-xs text-main whitespace-pre-wrap">' + data.catatan + '</p></div>' : '') + '<div class="bg-slate-500/5 rounded-xl p-3 border border-color"><h4 class="font-semibold text-xs text-main mb-2">📜 Riwayat (' + (historyData ? historyData.length : 0) + ')</h4><div class="max-h-48 overflow-y-auto space-y-0">' + (historyData && historyData.length > 0 ? historyHtml : '<p class="text-xs text-muted text-center py-2">Belum ada riwayat</p>') + '</div></div>';
   document.getElementById('modalDetailPD').style.display = 'flex';
 }
 function closeModalDetailPD() { document.getElementById('modalDetailPD').style.display = 'none'; }
@@ -900,12 +1144,8 @@ function toggleChatWindow() {
   const chatWindow = document.getElementById('chatWindow');
   if (chatWindow) {
     chatWindow.style.display = chatWindowOpen ? 'flex' : 'none';
-    if (chatWindowOpen) {
-      loadContacts();
-    }
-  } else {
-    console.error('❌ chatWindow element not found!');
-  }
+    if (chatWindowOpen) { loadContacts(); }
+  } else { console.error('❌ chatWindow element not found!'); }
 }
 
 function switchChatTab(tab) {
@@ -914,40 +1154,25 @@ function switchChatTab(tab) {
   const chatTab = document.getElementById('chatTab');
   const tabContacts = document.getElementById('tabContacts');
   const tabChat = document.getElementById('tabChat');
-  
+
   if (contactsTab && chatTab) {
     contactsTab.style.display = tab === 'contacts' ? 'block' : 'none';
     chatTab.style.display = tab === 'chat' ? 'flex' : 'none';
-    if (tab === 'chat') {
-      chatTab.classList.remove('hidden');
-      contactsTab.classList.add('hidden');
-    } else {
-      contactsTab.classList.remove('hidden');
-      chatTab.classList.add('hidden');
-    }
+    if (tab === 'chat') { chatTab.classList.remove('hidden'); contactsTab.classList.add('hidden'); }
+    else { contactsTab.classList.remove('hidden'); chatTab.classList.add('hidden'); }
   }
-  
+
   if (tabContacts && tabChat) {
     tabContacts.className = tab === 'contacts' ? 'chat-tab active' : 'chat-tab';
     tabChat.className = tab === 'chat' ? 'chat-tab active' : 'chat-tab';
   }
 }
 
-function backToContacts() {
-  switchChatTab('contacts');
-  currentChatRoomId = null;
-  currentChatContact = null;
-  lastMessageCount = 0;
-  if (chatSubscription) {
-    chatSubscription.unsubscribe();
-    chatSubscription = null;
-  }
-}
+function backToContacts() { switchChatTab('contacts'); currentChatRoomId = null; currentChatContact = null; lastMessageCount = 0; if (chatSubscription) { chatSubscription.unsubscribe(); chatSubscription = null; } }
 
 async function loadContacts() {
   const container = document.getElementById('contactsList');
   if (!container) return;
-  
   container.innerHTML = '<div class="text-center text-slate-500 py-8">Memuat kontak...</div>';
 
   try {
@@ -966,18 +1191,11 @@ async function loadContacts() {
     const { data: karyawan } = await _supabase.from('karyawan').select('id, nama, jabatan').eq('status', 'aktif').order('nama');
 
     let contacts = [];
-    
+
     if (admins) {
       admins.forEach(function(admin) {
         const isOnline = onlineUsers[admin.id + '_admin'] === true;
-        contacts.push({
-          id: admin.id,
-          name: admin.nama,
-          role: 'admin',
-          subtitle: admin.username,
-          avatar: admin.nama.charAt(0).toUpperCase(),
-          isOnline: isOnline
-        });
+        contacts.push({ id: admin.id, name: admin.nama, role: 'admin', subtitle: admin.username, avatar: admin.nama.charAt(0).toUpperCase(), isOnline: isOnline });
       });
     }
 
@@ -985,24 +1203,14 @@ async function loadContacts() {
       karyawan.forEach(function(k) {
         if (k.id !== session.id) {
           const isOnline = onlineUsers[k.id + '_karyawan'] === true;
-          contacts.push({
-            id: k.id,
-            name: k.nama,
-            role: 'karyawan',
-            subtitle: k.jabatan || 'Karyawan',
-            avatar: k.nama.charAt(0).toUpperCase(),
-            isOnline: isOnline
-          });
+          contacts.push({ id: k.id, name: k.nama, role: 'karyawan', subtitle: k.jabatan || 'Karyawan', avatar: k.nama.charAt(0).toUpperCase(), isOnline: isOnline });
         }
       });
     }
 
     contacts.sort(function(a, b) { return a.name.localeCompare(b.name); });
 
-    if (contacts.length === 0) {
-      container.innerHTML = '<div class="text-center text-slate-500 py-8">Tidak ada kontak</div>';
-      return;
-    }
+    if (contacts.length === 0) { container.innerHTML = '<div class="text-center text-slate-500 py-8">Tidak ada kontak</div>'; return; }
 
     container.innerHTML = contacts.map(function(contact) {
       const statusColor = contact.isOnline ? 'bg-green-500' : 'bg-red-500';
@@ -1017,20 +1225,13 @@ async function loadContacts() {
 
 async function openChatWith(userId, userName, userRole, userAvatar) {
   currentChatContact = { id: userId, name: userName, role: userRole, avatar: userAvatar };
-  
+
   const { data: roomId, error } = await _supabase.rpc('get_or_create_direct_room', {
-    p_user1_id: session.id,
-    p_user1_name: session.nama,
-    p_user1_role: session.role,
-    p_user2_id: userId,
-    p_user2_name: userName,
-    p_user2_role: userRole
+    p_user1_id: session.id, p_user1_name: session.nama, p_user1_role: session.role,
+    p_user2_id: userId, p_user2_name: userName, p_user2_role: userRole
   });
 
-  if (error) {
-    alert('Gagal membuka chat: ' + error.message);
-    return;
-  }
+  if (error) { alert('Gagal membuka chat: ' + error.message); return; }
 
   currentChatRoomId = roomId;
   lastMessageCount = 0;
@@ -1038,7 +1239,7 @@ async function openChatWith(userId, userName, userRole, userAvatar) {
   const chatContactName = document.getElementById('chatContactName');
   const chatContactStatus = document.getElementById('chatContactStatus');
   const chatAvatar = document.getElementById('chatAvatar');
-  
+
   if (chatContactName) chatContactName.textContent = userName;
   if (chatContactStatus) chatContactStatus.textContent = userRole === 'admin' ? '👑 Admin' : '👷 Karyawan';
   if (chatAvatar) chatAvatar.textContent = userAvatar;
@@ -1050,28 +1251,14 @@ async function openChatWith(userId, userName, userRole, userAvatar) {
 
 async function loadMessages() {
   if (!currentChatRoomId) return;
-
   const container = document.getElementById('chatMessages');
   if (!container) return;
-  
   container.innerHTML = '<div class="text-center text-slate-500 py-8">Memuat...</div>';
 
   try {
-    const { data: messages, error } = await _supabase
-      .from('chat_messages')
-      .select('*')
-      .eq('room_id', currentChatRoomId)
-      .eq('is_deleted', false)
-      .order('created_at', { ascending: true });
-
+    const { data: messages, error } = await _supabase.from('chat_messages').select('*').eq('room_id', currentChatRoomId).eq('is_deleted', false).order('created_at', { ascending: true });
     if (error) throw error;
-
-    if (!messages || messages.length === 0) {
-      container.innerHTML = '<div class="text-center text-slate-500 py-8">Belum ada pesan.</div>';
-      lastMessageCount = 0;
-      return;
-    }
-
+    if (!messages || messages.length === 0) { container.innerHTML = '<div class="text-center text-slate-500 py-8">Belum ada pesan.</div>'; lastMessageCount = 0; return; }
     lastMessageCount = messages.length;
     renderMessages(messages);
   } catch (error) {
@@ -1083,146 +1270,78 @@ async function loadMessages() {
 function renderMessages(messages) {
   const container = document.getElementById('chatMessages');
   if (!container) return;
-  
   container.innerHTML = messages.map(function(msg) {
     const isMe = msg.sender_id === session.id;
     const time = new Date(msg.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-    
     let content = '';
-    if (msg.message_text) {
-      content += '<p>' + msg.message_text + '</p>';
-    }
+    if (msg.message_text) content += '<p>' + msg.message_text + '</p>';
     if (msg.attachment_url) {
-      if (msg.attachment_type === 'image') {
-        content += '<img src="' + msg.attachment_url + '" class="mt-2 rounded-lg max-w-full cursor-pointer" onclick="window.open(\'' + msg.attachment_url + '\', \'_blank\')">';
-      } else if (msg.attachment_type === 'video') {
-        content += '<video src="' + msg.attachment_url + '" controls class="mt-2 rounded-lg max-w-full"></video>';
-      } else {
-        content += '<a href="' + msg.attachment_url + '" target="_blank" class="mt-2 inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 px-3 py-2 rounded-lg text-sm"><span>📎</span><span>' + (msg.attachment_name || 'File') + '</span></a>';
-      }
+      if (msg.attachment_type === 'image') content += '<img src="' + msg.attachment_url + '" class="mt-2 rounded-lg max-w-full cursor-pointer" onclick="window.open(\'' + msg.attachment_url + '\', \'_blank\')">';
+      else if (msg.attachment_type === 'video') content += '<video src="' + msg.attachment_url + '" controls class="mt-2 rounded-lg max-w-full"></video>';
+      else content += '<a href="' + msg.attachment_url + '" target="_blank" class="mt-2 inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 px-3 py-2 rounded-lg text-sm"><span>📎</span><span>' + (msg.attachment_name || 'File') + '</span></a>';
     }
-
     return '<div class="flex ' + (isMe ? 'justify-end' : 'justify-start') + '"><div class="message-bubble ' + (isMe ? 'me' : 'other') + '">' + content + '<p class="msg-time">' + time + '</p></div></div>';
   }).join('');
-
   container.scrollTop = container.scrollHeight;
 }
 
 function subscribeToMessages() {
-  if (chatSubscription) {
-    chatSubscription.unsubscribe();
-  }
-
+  if (chatSubscription) chatSubscription.unsubscribe();
   if (!currentChatRoomId) return;
-
   console.log('📡 Subscribing to chat room:', currentChatRoomId);
-
-  chatSubscription = _supabase
-    .channel('chat-room-' + currentChatRoomId)
-    .on('postgres_changes', 
-      { 
-        event: 'INSERT', 
-        schema: 'public', 
-        table: 'chat_messages',
-        filter: 'room_id=eq.' + currentChatRoomId
-      }, 
-      function(payload) {
-        console.log('📥 New chat message:', payload);
-        const newMsg = payload.new;
-        if (newMsg.sender_id !== session.id) {
-          playChatSound();
-          addNotif('💬 Pesan Baru', newMsg.sender_name + ': ' + (newMsg.message_text || 'Mengirim file'), 'info');
-        }
-        loadMessages();
+  chatSubscription = _supabase.channel('chat-room-' + currentChatRoomId)
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages', filter: 'room_id=eq.' + currentChatRoomId }, function(payload) {
+      console.log('📥 New chat message:', payload);
+      const newMsg = payload.new;
+      if (newMsg.sender_id !== session.id) {
+        playChatSound();
+        addNotif('💬 Pesan Baru', newMsg.sender_name + ': ' + (newMsg.message_text || 'Mengirim file'), 'info');
       }
-    )
+      loadMessages();
+    })
     .subscribe(function(status) {
       console.log('📡 Chat subscription status:', status);
-      if (status === 'SUBSCRIBED') {
-        console.log('✅ Real-time chat aktif untuk room:', currentChatRoomId);
-      } else if (status === 'CHANNEL_ERROR') {
-        console.error('❌ Channel error, coba refresh halaman');
-      }
+      if (status === 'SUBSCRIBED') console.log('✅ Real-time chat aktif untuk room:', currentChatRoomId);
+      else if (status === 'CHANNEL_ERROR') console.error('❌ Channel error, coba refresh halaman');
     });
 }
 
-function handleChatKeypress(event) {
-  if (event.key === 'Enter') {
-    event.preventDefault();
-    sendMessage();
-  }
-}
+function handleChatKeypress(event) { if (event.key === 'Enter') { event.preventDefault(); sendMessage(); } }
 
 async function sendMessage() {
   const input = document.getElementById('chatInput');
   if (!input) return;
-  
   const messageText = input.value.trim();
+  if (!messageText && !selectedFile) return;
+  if (!currentChatRoomId) return alert('Pilih kontak terlebih dahulu');
 
-  if (!messageText && !selectedFile) {
-    return;
-  }
-
-  if (!currentChatRoomId) {
-    alert('Pilih kontak terlebih dahulu');
-    return;
-  }
-
-  let attachmentUrl = null;
-  let attachmentType = null;
-  let attachmentName = null;
-  let attachmentSize = null;
+  let attachmentUrl = null, attachmentType = null, attachmentName = null, attachmentSize = null;
 
   if (selectedFile) {
     try {
       const fileExt = selectedFile.name.split('.').pop();
       const fileName = Date.now() + '.' + fileExt;
       const filePath = currentChatRoomId + '/' + fileName;
-
-      const { error: uploadError } = await _supabase.storage
-        .from('chat-attachments')
-        .upload(filePath, selectedFile);
-
+      const { error: uploadError } = await _supabase.storage.from('chat-attachments').upload(filePath, selectedFile);
       if (uploadError) throw uploadError;
-
-      const { data: urlData } = _supabase.storage
-        .from('chat-attachments')
-        .getPublicUrl(filePath);
-
+      const { data: urlData } = _supabase.storage.from('chat-attachments').getPublicUrl(filePath);
       attachmentUrl = urlData.publicUrl;
       attachmentName = selectedFile.name;
       attachmentSize = selectedFile.size;
-
       if (selectedFile.type.startsWith('image/')) attachmentType = 'image';
       else if (selectedFile.type.startsWith('video/')) attachmentType = 'video';
       else attachmentType = 'file';
-
-    } catch (error) {
-      alert('Gagal upload file: ' + error.message);
-      return;
-    }
+    } catch (error) { alert('Gagal upload file: ' + error.message); return; }
   }
 
   console.log('📤 Sending message:', { room_id: currentChatRoomId, message_text: messageText });
-
   const { error } = await _supabase.from('chat_messages').insert([{
-    room_id: currentChatRoomId,
-    sender_id: session.id,
-    sender_name: session.nama,
-    sender_role: session.role,
-    message_text: messageText || null,
-    attachment_type: attachmentType,
-    attachment_url: attachmentUrl,
-    attachment_name: attachmentName,
-    attachment_size: attachmentSize
+    room_id: currentChatRoomId, sender_id: session.id, sender_name: session.nama, sender_role: session.role,
+    message_text: messageText || null, attachment_type: attachmentType, attachment_url: attachmentUrl,
+    attachment_name: attachmentName, attachment_size: attachmentSize
   }]);
 
-  if (error) {
-    console.error('❌ Error sending message:', error);
-    alert('Gagal mengirim pesan: ' + error.message);
-    return;
-  }
-
+  if (error) { console.error('❌ Error sending message:', error); alert('Gagal mengirim pesan: ' + error.message); return; }
   console.log('✅ Message sent successfully');
   input.value = '';
   removeAttachment();
@@ -1232,17 +1351,11 @@ async function sendMessage() {
 function handleFileSelect(event) {
   const file = event.target.files[0];
   if (!file) return;
-
-  if (file.size > 10 * 1024 * 1024) {
-    alert('File terlalu besar! Maksimal 10MB');
-    return;
-  }
-
+  if (file.size > 10 * 1024 * 1024) return alert('File terlalu besar! Maksimal 10MB');
   selectedFile = file;
   const attachmentName = document.getElementById('attachmentName');
   const attachmentSize = document.getElementById('attachmentSize');
   const attachmentPreview = document.getElementById('attachmentPreview');
-  
   if (attachmentName) attachmentName.textContent = file.name;
   if (attachmentSize) attachmentSize.textContent = formatFileSize(file.size);
   if (attachmentPreview) attachmentPreview.style.display = 'flex';
@@ -1252,7 +1365,6 @@ function removeAttachment() {
   selectedFile = null;
   const fileInput = document.getElementById('fileInput');
   const attachmentPreview = document.getElementById('attachmentPreview');
-  
   if (fileInput) fileInput.value = '';
   if (attachmentPreview) attachmentPreview.style.display = 'none';
 }
@@ -1279,9 +1391,7 @@ function playChatSound() {
     gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
     osc.start(ctx.currentTime);
     osc.stop(ctx.currentTime + 0.3);
-  } catch (e) {
-    console.error('Failed to play chat sound:', e);
-  }
+  } catch (e) { console.error('Failed to play chat sound:', e); }
 }
 
 const searchInput = document.getElementById('searchContacts');
@@ -1304,45 +1414,18 @@ function startPresenceHeartbeat() {
   async function updatePresence() {
     try {
       console.log('💓 Updating presence for:', session.nama, session.role);
-      const { data, error } = await _supabase.rpc('update_chat_presence', {
-        p_user_id: session.id,
-        p_user_role: session.role,
-        p_user_name: session.nama
-      });
-      if (error) {
-        console.error('❌ Failed to update presence:', error);
-      } else {
-        console.log('✅ Presence updated successfully');
-      }
-    } catch (e) {
-      console.error('Failed to update presence:', e);
-    }
+      const { data, error } = await _supabase.rpc('update_chat_presence', { p_user_id: session.id, p_user_role: session.role, p_user_name: session.nama });
+      if (error) console.error('❌ Failed to update presence:', error);
+      else console.log('✅ Presence updated successfully');
+    } catch (e) { console.error('Failed to update presence:', e); }
   }
-  
   updatePresence();
   setInterval(updatePresence, 30000);
-  
-  window.addEventListener('beforeunload', function() {
-    console.log('👋 Setting offline before unload');
-    _supabase.rpc('set_chat_offline', {
-      p_user_id: session.id,
-      p_user_role: session.role
-    });
-  });
-  
+  window.addEventListener('beforeunload', function() { _supabase.rpc('set_chat_offline', { p_user_id: session.id, p_user_role: session.role }); });
   document.addEventListener('visibilitychange', function() {
-    if (document.hidden) {
-      console.log('👁️ Tab hidden, setting offline');
-      _supabase.rpc('set_chat_offline', {
-        p_user_id: session.id,
-        p_user_role: session.role
-      });
-    } else {
-      console.log('👁️ Tab visible, setting online');
-      updatePresence();
-    }
+    if (document.hidden) _supabase.rpc('set_chat_offline', { p_user_id: session.id, p_user_role: session.role });
+    else updatePresence();
   });
-  
   console.log('✅ Presence heartbeat started');
 }
 
@@ -1377,16 +1460,14 @@ function subscribeToJobdesk() {
       const updatedPD = payload.new;
       const oldPD = payload.old;
       if (updatedPD.ke_role === 'karyawan' && updatedPD.ke_id === session.id && updatedPD.status !== oldPD.status) {
-        if (updatedPD.status === 'done') {
-          addNotif('✅ PD Nameserver Selesai', 'Request registrar ' + updatedPD.provider + ' sudah diselesaikan admin', 'info');
-        }
+        if (updatedPD.status === 'done') addNotif('✅ PD Nameserver Selesai', 'Request registrar ' + updatedPD.provider + ' sudah diselesaikan admin', 'info');
         loadPDData().then(function() { renderPDList(); updatePDBadge(); });
       }
     })
     .subscribe(function(status) { console.log('📡 Realtime status:', status); });
 }
 
-function logout(){localStorage.removeItem('session');location.href='/index.html';}
+function logout() { localStorage.removeItem('session'); location.href = '/index.html'; }
 
 document.addEventListener('click', function(e) {
   const dropdown = document.getElementById('notifDropdown');
